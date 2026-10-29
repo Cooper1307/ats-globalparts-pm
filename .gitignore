@@ -1,0 +1,35 @@
+# ─────────────────────────────────────────────────────────────
+# ATS 独立站项目 · 隐私排除清单
+# 原则：宁可少提交，不可泄密。以下内容绝不进版本库。
+# ─────────────────────────────────────────────────────────────
+
+# 【最高敏感】含身份证号、银行账号、个人手机号、法人证件照片
+# 原始件只留本地，任何对外打包/分享前必须剔除
+公司资料/
+
+# 【大文件】录音原件（50 MB）
+*.mp3
+*.wav
+*.m4a
+
+# 【大文件】语音说话人模型（28 MB）
+tools/models/
+*.onnx
+
+# 【第三方站点源码快照】仅本地参考用，体积大且属第三方内容
+*_files/
+*.js.download
+*.css.download
+BMW, Audi, VW, Porsche & Mercedes Auto Parts _ Chenken Auto.html
+Circular SAW M-350 - WoodMart.html
+Home - My WordPress.html
+
+# 阿里云控制台「网页另存为」产物
+域名控制台.html
+screencapture-*.pdf.tmp
+
+# 临时/系统文件
+Thumbs.db
+.DS_Store
+desktop.ini
+~$*
