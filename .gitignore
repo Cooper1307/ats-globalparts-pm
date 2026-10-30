@@ -28,6 +28,10 @@ Home - My WordPress.html
 域名控制台.html
 screencapture-*.pdf.tmp
 
+# Python 编译缓存（跑 tools/ 下脚本会自动生成，不入库）
+__pycache__/
+*.pyc
+
 # 临时/系统文件
 Thumbs.db
 .DS_Store
