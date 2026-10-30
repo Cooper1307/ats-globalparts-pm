@@ -24,6 +24,7 @@ BASE = Path(r"d:\MyData\projects\02_独立站")
 DEFAULT_CANDIDATES = [
     ("admin@atstrading.cn", "主判定：用户反馈的退信地址"),
     ("maxtan@atstrading.cn", "对照：阿里云注册系统留的邮箱（用户称已处理好）"),
+    ("max.tan@atstrading.cn", "核实用例：拟作 WordPress 管理员登录邮箱（带点写法，2026-10-30 实测不存在）"),
     ("domain@atstrading.cn", "拟建公司角色别名：探测是否已被占用（撞名风险）"),
     ("postmaster@atstrading.cn", "RFC 2142 必设地址：租户级收信健全性对照"),
     ("abuse@atstrading.cn", "RFC 2142 必设地址：租户级收信健全性对照"),

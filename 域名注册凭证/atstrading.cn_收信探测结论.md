@@ -10,6 +10,9 @@
 | maxtan@atstrading.cn | 对照：阿里云注册系统留的邮箱（用户称已处理好） | mx1.feishu.cn | 250 250 2.1.5 Ok | `accepted` | 高 |
 | maxtan@atstrading.cn | 对照：阿里云注册系统留的邮箱（用户称已处理好） | mx2.feishu.cn | 250 250 2.1.5 Ok | `accepted` | 高 |
 | maxtan@atstrading.cn | 对照：阿里云注册系统留的邮箱（用户称已处理好） | mx3.feishu.cn | 250 250 2.1.5 Ok | `accepted` | 高 |
+| max.tan@atstrading.cn | 核实用例：拟作 WordPress 管理员登录邮箱（带点写法，2026-10-30 实测不存在） | mx1.feishu.cn | 550 550 verify address failed, User not found max.tan@atstrading.cn | `user_unknown` | 高 |
+| max.tan@atstrading.cn | 核实用例：拟作 WordPress 管理员登录邮箱（带点写法，2026-10-30 实测不存在） | mx2.feishu.cn | 550 550 verify address failed, User not found max.tan@atstrading.cn | `user_unknown` | 高 |
+| max.tan@atstrading.cn | 核实用例：拟作 WordPress 管理员登录邮箱（带点写法，2026-10-30 实测不存在） | mx3.feishu.cn | 550 550 verify address failed, User not found max.tan@atstrading.cn | `user_unknown` | 高 |
 | domain@atstrading.cn | 拟建公司角色别名：探测是否已被占用（撞名风险） | mx1.feishu.cn | 550 550 verify address failed, User not found domain@atstrading.cn | `user_unknown` | 高 |
 | domain@atstrading.cn | 拟建公司角色别名：探测是否已被占用（撞名风险） | mx2.feishu.cn | 550 550 verify address failed, User not found domain@atstrading.cn | `user_unknown` | 高 |
 | domain@atstrading.cn | 拟建公司角色别名：探测是否已被占用（撞名风险） | mx3.feishu.cn | 550 550 verify address failed, User not found domain@atstrading.cn | `user_unknown` | 高 |
