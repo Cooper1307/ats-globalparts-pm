@@ -10,6 +10,10 @@
 ⚠️ **注册后 60 天内不要修改域名持有者信息**（阿里云冷静期限制）→ 现在什么都不动就是对的。
 状态「未备案」正常：.com 主机在海外不需备案；日后若迁回大陆主机，持有者名称已与备案主体一致，可直接备案。
 
+🔴 **2026-10-30 WHOIS 实测：域名处于 `clientHold`（另有 `clientRenewProhibited`、`clientTransferProhibited`）** → **权威 DNS 层面 NXDOMAIN，域名当前全球不可解析、不可续费**。WHOIS 里 **Registrant 行整体缺失** = 持有者信息没写进注册局记录 → 根因指向**信息模板的实名 / 邮箱验证未通过**。
+→ **这是全项目最硬的阻塞项**：解 hold 的优先级高于续费、切 NS、给乙方发函。处置见第十五节。
+→ 唯一已达成项：**`clientTransferProhibited` 生效 = 域名锁已在位**（不用再开）。
+
 ---
 
 ## 一、为什么现在买
@@ -406,3 +410,81 @@
 - ❌ 自动续费绑个人支付宝
 - ❌ 先切 NS 后配 atstrading.cn 的 MX（老站邮件立刻中断）
 - ❌ 把「域名已注册」告诉乙方之前，先做完 A1/A2（隐私保护与域名锁）
+
+---
+
+## 十五 · 🔴 clientHold 处置（2026-10-30 新增，优先级最高）
+
+### 现象与证据
+
+WHOIS（2026-10-30 查）关键行：
+
+```
+Registrar Status: clientHold, clientRenewProhibited, clientTransferProhibited
+Domain Status:    clientHold https://icann.org/epp#clientHold
+Name Servers:     DNS11.HICHINA.COM / DNS12.HICHINA.COM
+DNSSEC:           unsigned
+（Registrant 记录整段缺失 —— 没有姓名、组织、邮箱、电话）
+Domain Profile:   Never Registered Before（首次注册，此前未被注册过）
+```
+
+实测解析（公共解析器，绕开本机 fake-ip）：
+
+| 查询 | 结果 | 含义 |
+|---|---|---|
+| `nslookup -type=NS atsglobalparts.com 8.8.8.8` | **Non-existent domain（NXDOMAIN）** | 域名已从注册局 zone 中移除 → 全球不可解析 |
+| `nslookup -type=NS atstrading.cn 8.8.8.8` | dns23/dns24.hichina.com ✅ | 对照组，证明查询方式有效 |
+| `nslookup atsglobalparts.com 8.8.8.8` | 返回 198.18.0.148 | **本机 fake-ip，无参考意义** |
+
+**技术含义**：
+- `clientHold` = 注册商指示注册局**停止解析**该域名 → 任何 DNS 查询都 NXDOMAIN；
+- `clientRenewProhibited` = **禁止续费** → 域名收尾 B 段（补 4 年）现在也点不动；
+- `clientTransferProhibited` = 禁止转移 → **这一项是我们要的，说明域名锁已在位** ✅；
+- `DNSSEC: unsigned` → 后续可开（防劫持），非紧急；
+- `Never Registered Before` → 首次注册，印证 CICI「已经注册了」的说法不实。
+
+### 根因判断
+
+**指向「信息模板的实名 / 邮箱验证未通过」**，依据：WHOIS 里 **Registrant 行整段缺失** —— 持有者信息没有写进注册局记录，说明阿里云侧核验未完成（阿里云对新注册域名做持有者实名 + 邮箱验证，未完成即施加 `clientHold` 并同时禁止续费）。
+
+⚠️ 注意别把两件事混起来：**「Max 那个邮箱能收信」（已实测 250 Ok）≠「阿里云发到该邮箱的验证链接已被点击」**。后者才是解 hold 的开关。
+
+### 处置四步（今天按顺序做）
+
+| # | 动作 | 点哪里 | 判据 |
+|---|---|---|---|
+| 1 | 看域名的状态提示 | 控制台 → 域名列表 → `atsglobalparts.com` 右侧**「管理」** | 找红色/黄色提示条：「实名认证未完成」「处于 HOLD 状态」「信息模板未通过审核」等 |
+| 2 | 查模板状态 | 左侧**「信息模板」→ 我的模板** | 该企业模板：「实名认证状态」= 认证通过？审核中？未认证？「邮箱验证」= 已验证？**两者都通过才解 hold** |
+| 3 | 补掉缺的那一环 | 邮箱验证 → 去 `maxtan@atstrading.cn` 点阿里云的验证链接；实名审核失败 → 按提示重传执照（用 `公司资料/营业执照_武汉艾特斯.jpg`，注意是**页面示例图**不要传错） | 模板状态变成「认证通过 + 已验证」 |
+| 4 | 复测 + 必要时开工单 | 模板通过后 hold 通常自动解除；**若仍 hold** → 在线客服/工单 | 复测命令见下 |
+
+**复测命令（解除后跑，一条通过即算好）**：
+
+```powershell
+nslookup -type=NS atsglobalparts.com 8.8.8.8
+```
+
+返回两个 `dns*.cloudflare.com`（或阿里云 NS，但至少不再是 NXDOMAIN）即算解析恢复。
+
+**工单话术（模板通过后仍 hold 才用）**：
+
+```
+域名 atsglobalparts.com（注册时间 2026-10-29 17:49:03，阿里云账号，企业实名主体）当前 WHOIS 显示 clientHold、
+权威 NS 查询返回 NXDOMAIN。持有者信息模板已完成实名认证与邮箱验证，请协助核查未解除 HOLD 的原因并解除。
+需要配合的材料我随时提供。
+```
+
+### 解 hold 之后的顺序（顺序错了会白做）
+
+1. **先复测解析**（上面那条命令）→ 必须不再是 NXDOMAIN；
+2. **再做第十四节 B 段补 4 年**（`clientRenewProhibited` 会随 hold 解除而恢复）→ 仍需在 **10-31 前**，11-01 起涨价；
+3. **再做第十四节 A 段**（whois 隐私待确认；域名锁已由 `clientTransferProhibited` 证实在位 → 只需核对不用再开）；
+4. **NS 切 Cloudflare** —— 前提是主机 IP 到手 + `atstrading.cn` 的邮件记录已在 Cloudflare 配全；
+5. **再给乙方发话术**：告诉对方「域名已在我方名下且解析已生效」——在 hold 未解除前**不要**说「域名已注册」，那不属实。
+
+### 硬时限
+
+| 事项 | 时限 | 逾期后果 |
+|---|---|---|
+| 解 hold | 越快越好，**今天优先** | 域名不可用 → 切 NS / A 记录 / 邮件 / 站点上线全部踩空 |
+| 补 4 年续费 | 促销期 10-31 结束 | 11-01 起首年 ¥90、续费 ¥99（比现在贵），仍可续，只是不再划算 |
