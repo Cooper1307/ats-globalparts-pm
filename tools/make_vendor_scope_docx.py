@@ -313,7 +313,15 @@ def build(out_path: Path) -> Path:
     para(doc, CLOSING, size=SMALL_PT, color=GRAY, space_before=8, space_after=0)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    doc.save(str(out_path))
+    try:
+        doc.save(str(out_path))
+    except PermissionError as exc:
+        # 目标文件正被 Word / WPS 打开时会锁住，直接写会抛 PermissionError
+        raise SystemExit(
+            f"[失败] 无法写入：{out_path}\n"
+            f"       原因：文件正被 Word / WPS 打开（{exc.strerror}）。\n"
+            f"       处理：关闭该文档后重跑本脚本；已打开的版本不会被覆盖，也不会丢改动。"
+        ) from exc
     return out_path
 
 
