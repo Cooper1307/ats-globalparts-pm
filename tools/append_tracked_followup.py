@@ -65,7 +65,9 @@ COMPANY = "武汉艾特斯进出口贸易有限公司 · ATS INTERNATIONAL TRADI
 CONFIDENTIAL = "内部文件 · 含商业信息 · 未经书面同意不得外传"
 
 SRC_DEFAULT = r"定稿/20261030_广州维谱噻特科技有限公司_建站需求与效果确认单_回传带修订痕迹.docx"
-OUT_DEFAULT = r"定稿/20261102_建站需求确认_我方待补四项_修订.docx"
+# 文件名沿用对方的同一前缀，让人一眼看出"就是同一份文件往下走"，
+# 而不是我方另起一份新文档（换前缀会让对方怀疑来源不同）
+OUT_DEFAULT = r"定稿/20261030_广州维谱噻特科技有限公司_建站需求与效果确认单_回传带修订痕迹_我方待补.docx"
 
 # 追加内容：一节的标题 + 四条（每条：问题一行、要求一行）
 APPEND_TITLE = "四、待补四项（我方 2026-11-02 追加）"
@@ -138,6 +140,18 @@ def add_tracked_paragraph(doc, text, *, ins_id, size=10.5, bold=False,
     p._p.remove(run._r)
     ins.append(run._r)
     p._p.append(ins)
+
+    # 段落标记也标为插入：整段都属于"新增"，对方删这段时整段一起进删除修订
+    p_pr = p._p.get_or_add_pPr()
+    rpr = p_pr.find(qn("w:rPr"))
+    if rpr is None:
+        rpr = OxmlElement("w:rPr")
+        p_pr.append(rpr)          # rPr 在 CT_PPr 里排在最后，追加即合规
+    mark = OxmlElement("w:ins")
+    mark.set(qn("w:id"), str(900000 + ins_id))
+    mark.set(qn("w:author"), AUTHOR)
+    mark.set(qn("w:date"), DATE_ISO)
+    rpr.append(mark)
     return p
 
 
@@ -173,7 +187,13 @@ def _hash_password(password: str, salt: bytes, spin: int = SPIN) -> bytes:
 def _protection_element(password: str, spin: int = SPIN) -> str:
     salt = os.urandom(16)
     digest = _hash_password(password, salt, spin)
+    # 三件套一起写，顺序符合 CT_Settings：revisionView → trackChanges → documentProtection
+    # · revisionView markup=1  → 打开即「显示所有标记」，我方红字不会被当成普通文本
+    # · trackChanges           → 修订模式默认开启，对方改字自动留痕
+    # · documentProtection     → 锁定为"仅允许修订"，且解除需口令
     return (
+        '<w:revisionView w:insDel="1" w:formatting="1" w:inkAnnotations="1" w:markup="1"/>'
+        '<w:trackChanges/>'
         '<w:documentProtection w:edit="trackedChanges" w:enforcement="1" '
         'w:cryptProviderType="rsaFull" w:cryptAlgorithmClass="hash" '
         'w:cryptAlgorithmType="typeAny" w:cryptAlgorithmSid="4" '
@@ -290,10 +310,13 @@ def verify(src: Path, out: Path) -> list[str]:
     if new_del != base_del:
         problems.append(f"删除痕迹变化：{base_del} → {new_del}")
 
-    # 2) 新增插入数 = 标题 1 + 每条 2 段 + 结尾 1
-    expect_new = 1 + len(APPEND_ITEMS) * 2 + 1
+    # 2) 新增插入数：每段 2 个 w:ins（正文 run 一个 + 段落标记一个）
+    #    段数 = 标题 1 + 每条 2 段 + 结尾 1
+    expect_paras = 1 + len(APPEND_ITEMS) * 2 + 1
+    expect_new = expect_paras * 2
     if new_ins - base_ins != expect_new:
-        problems.append(f"新增插入 {new_ins - base_ins} 段，应为 {expect_new} 段")
+        problems.append(f"新增插入标记 {new_ins - base_ins} 个，应为 {expect_new} 个"
+                        f"（{expect_paras} 段 × 2）")
 
     # 3) 回读正文 —— 注意：python-docx 的 paragraph.text 读不到 <w:ins> 内的 run，
     #    所以这里直接对 document.xml 去标签取纯文本（与 Word 里看到的顺序一致）
@@ -333,6 +356,14 @@ def verify(src: Path, out: Path) -> list[str]:
         problems.append("编辑保护未生效：settings.xml 无 documentProtection")
     if 'w:enforcement="1"' not in st:
         problems.append("编辑保护未强制：w:enforcement 不为 1")
+    if 'w:revisionView' not in st or 'w:markup="1"' not in st:
+        problems.append("未设 revisionView markup=1：打开可能不显示修订标记")
+    if "<w:trackChanges/>" not in st:
+        problems.append("未开启 trackChanges：对方改字不会自动留痕")
+    # 每个追加段落的段落标记都应是插入
+    mark_ins = len(re.findall(r"<w:pPr>(?:(?!</w:pPr>).)*?<w:ins [^>]*/>", raw, re.S))
+    if mark_ins < len(APPEND_ITEMS) * 2 + 2:
+        problems.append(f"段落标记插入标记偏少：{mark_ins} 处")
     app = z.read("docProps/app.xml").decode("utf-8") if "docProps/app.xml" in z.namelist() else ""
     if "武汉艾特斯" not in app:
         problems.append("docProps/app.xml 缺少公司属性")
