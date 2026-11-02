@@ -1,11 +1,20 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""在对方回传的 Word 上以「修订痕迹」追加我方待补事项，并写入文档属性与保密标记。
+"""在对方回传的 Word 上以「修订痕迹」追加我方待补事项，并写入文档属性、保密标记与编辑保护。
 
 用法
 ----
     python -X utf8 tools/append_tracked_followup.py
     python -X utf8 tools/append_tracked_followup.py --src 定稿/A.docx --out 定稿/B.docx
+    python -X utf8 tools/append_tracked_followup.py --unprotect 定稿/B.docx   # 遇阻时解保护
+
+口令从哪来
+----------
+**不写在脚本里、不入版本库。** 优先级：
+    1) --password 参数
+    2) 环境变量 DOCX_PROTECT_PWD
+    3) 本地 `公司资料/文档口令.md`（该目录已被 .gitignore 排除，绝不入 git）
+不给口令则跳过加密（仍生成文档），并在输出里明确提示「本次未加密」。
 
 为什么单独一个脚本
 ------------------
@@ -18,10 +27,14 @@
 1. 追加的每一段都包在 `<w:ins w:author="Cooper Chen 陈露">` 里，作者名固定，
    便于在 Word「审阅」里按人筛选。
 2. 文字要短：每条只留「一个问题 + 一个要求」，避免大段汇报（对方不会读长文）。
-3. 文档属性写全：标题 / 主题 / 作者 / 最后修改者 / 类别 / 关键词 / 备注（含公司）。
+3. 文档属性写全：标题 / 主题 / 作者 / 最后修改者 / 类别 / 关键词 / 备注（含公司），
+   docProps/app.xml 里的 Company 一并写入。
 4. 页眉加保密标记，避免文件流出后无从追溯。
-5. 生成后回读断言：对方原有修订痕迹数量不减、新增 ins 数对得上、四条标题齐全、
-   保密字样在位、属性写入成功。任一不过则非零退出。
+5. **编辑保护**：`w:documentProtection w:edit="trackedChanges"` + 口令。
+   效果 = 对方打开后只能以「修订」方式写字，关不掉修订、也接受/拒绝不了我方痕迹；
+   要解除必须输入口令。这是「只能编辑文字、不能抹掉我方编辑痕迹」的实现方式。
+6. 生成后回读断言：对方原有修订痕迹数量不减、新增 ins 数对得上、四条标题齐全、
+   保密字样在位、属性写入成功、保护已生效。任一不过则非零退出。
 
 依赖：python-docx（本机 1.2.0）
 """
@@ -29,9 +42,13 @@
 from __future__ import annotations
 
 import argparse
+import base64
+import hashlib
+import os
+import re
+import struct
 import sys
 import zipfile
-import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -122,6 +139,90 @@ def add_tracked_paragraph(doc, text, *, ins_id, size=10.5, bold=False,
     ins.append(run._r)
     p._p.append(ins)
     return p
+
+
+# ── 口令与编辑保护 ──────────────────────────────────────────────────────
+SPIN = 100000
+PWD_FILE = Path(r"d:\MyData\projects\02_独立站\公司资料\文档口令.md")
+
+
+def resolve_password(cli_pwd: str | None) -> str | None:
+    """优先级：命令行 > 环境变量 > 本地口令文件（公司资料/，不入 git）。"""
+    if cli_pwd and cli_pwd.strip():
+        return cli_pwd.strip()
+    env = os.environ.get("DOCX_PROTECT_PWD")
+    if env and env.strip():
+        return env.strip()
+    if PWD_FILE.exists():
+        # 口令文件里可能写成 `- **口令**：xxx` 或 `口令：xxx`，中间允许隔少量修饰符
+        m = re.search(r"口令[^：:\n]{0,8}[：:]\s*`?([A-Za-z0-9_@#\-\.]{6,})`?",
+                      PWD_FILE.read_text(encoding="utf-8"))
+        if m:
+            return m.group(1)
+    return None
+
+
+def _hash_password(password: str, salt: bytes, spin: int = SPIN) -> bytes:
+    """ECMA-376 / Word 文档保护口令校验值：SHA1(salt+pwd) 迭代 spin 次。"""
+    h = hashlib.sha1(salt + password.encode("utf-16-le")).digest()
+    for i in range(spin):
+        h = hashlib.sha1(h + struct.pack("<I", i)).digest()
+    return h
+
+
+def _protection_element(password: str, spin: int = SPIN) -> str:
+    salt = os.urandom(16)
+    digest = _hash_password(password, salt, spin)
+    return (
+        '<w:documentProtection w:edit="trackedChanges" w:enforcement="1" '
+        'w:cryptProviderType="rsaFull" w:cryptAlgorithmClass="hash" '
+        'w:cryptAlgorithmType="typeAny" w:cryptAlgorithmSid="4" '
+        f'w:cryptSpinCount="{spin}" '
+        f'w:hash="{base64.b64encode(digest).decode()}" '
+        f'w:salt="{base64.b64encode(salt).decode()}"/>'
+    )
+
+
+def _rewrite_zip(path: Path, transform) -> None:
+    """就地重写 zip 的指定条目，其余条目原样搬运。"""
+    tmp = path.with_suffix(".tmp.docx")
+    with zipfile.ZipFile(path) as zin, \
+            zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            zout.writestr(item, transform(item.filename, zin.read(item.filename)))
+    tmp.replace(path)
+
+
+def protect_docx(path: Path, password: str, spin: int = SPIN) -> None:
+    """加「仅允许修订」保护：对方只能以修订方式写字，关不掉也删不掉我方痕迹。"""
+    elem = _protection_element(password, spin)
+
+    def tf(name: str, data: bytes) -> bytes:
+        if name == "word/settings.xml":
+            s = data.decode("utf-8")
+            s = re.sub(r"<w:documentProtection[^>]*/>", "", s)
+            return re.sub(r"(<w:settings[^>]*>)", lambda m: m.group(1) + elem,
+                          s, count=1).encode("utf-8")
+        if name == "docProps/app.xml":
+            s = data.decode("utf-8")
+            if "<Company>" in s:
+                s = re.sub(r"<Company>.*?</Company>",
+                           f"<Company>{COMPANY}</Company>", s, flags=re.S)
+            return s.encode("utf-8")
+        return data
+
+    _rewrite_zip(path, tf)
+
+
+def unprotect_docx(path: Path) -> None:
+    """解除编辑保护（忘记口令或对方卡住时用）。"""
+    def tf(name: str, data: bytes) -> bytes:
+        if name == "word/settings.xml":
+            return re.sub(r"<w:documentProtection[^>]*/>", "",
+                          data.decode("utf-8")).encode("utf-8")
+        return data
+
+    _rewrite_zip(path, tf)
 
 
 # ── 主流程 ──────────────────────────────────────────────────────────────
@@ -226,6 +327,16 @@ def verify(src: Path, out: Path) -> list[str]:
         if w in blob:
             problems.append(f"出现费用类字样：{w}")
 
+    # 6) 编辑保护与公司属性
+    st = z.read("word/settings.xml").decode("utf-8")
+    if 'w:edit="trackedChanges"' not in st:
+        problems.append("编辑保护未生效：settings.xml 无 documentProtection")
+    if 'w:enforcement="1"' not in st:
+        problems.append("编辑保护未强制：w:enforcement 不为 1")
+    app = z.read("docProps/app.xml").decode("utf-8") if "docProps/app.xml" in z.namelist() else ""
+    if "武汉艾特斯" not in app:
+        problems.append("docProps/app.xml 缺少公司属性")
+
     return problems
 
 
@@ -233,7 +344,18 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="在对方回传件上以修订痕迹追加我方待补事项")
     ap.add_argument("--src", default=SRC_DEFAULT)
     ap.add_argument("--out", default=OUT_DEFAULT)
+    ap.add_argument("--password", default=None, help="文档保护口令；不传则读环境变量或公司资料/文档口令.md")
+    ap.add_argument("--unprotect", default=None, metavar="DOCX", help="解除指定 docx 的编辑保护")
     args = ap.parse_args()
+
+    # 解保护分支
+    if args.unprotect:
+        target = Path(args.unprotect)
+        if not target.exists():
+            raise SystemExit(f"[失败] 找不到文件：{target}")
+        unprotect_docx(target)
+        print(f"[完成] 已解除编辑保护：{target}")
+        return 0
 
     src, out = Path(args.src), Path(args.out)
     if not src.exists():
@@ -241,6 +363,13 @@ def main() -> int:
 
     path = build(src, out)
     print(f"[1/2] 已生成：{path}（{path.stat().st_size} 字节）")
+
+    pwd = resolve_password(args.password)
+    if pwd:
+        protect_docx(path, pwd)
+        print(f"       已加编辑保护（仅允许修订，口令来源见 docstring，长度 {len(pwd)}）")
+    else:
+        print("       [提示] 未取到口令，本次未加密；口令应存于 公司资料/文档口令.md（不入 git）")
 
     problems = verify(src, path)
     if problems:
@@ -250,7 +379,7 @@ def main() -> int:
         return 1
 
     print("[2/2] 校验通过：原有修订痕迹未减 / 新增 10 段修订 / 四条标题齐全 / "
-          "页眉保密标记在位 / 文档属性已写 / 无费用类字样")
+          "页眉保密标记在位 / 文档属性与公司属性已写 / 仅允许修订的保护已生效 / 无费用类字样")
     return 0
 
 
