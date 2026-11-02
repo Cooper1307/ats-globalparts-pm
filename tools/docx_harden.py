@@ -123,8 +123,19 @@ def protect_docx(path: Path, password: str, mode: str = "tracked", spin: int = S
             s = re.sub(r"<w:documentProtection[^>]*/>", "", s)
             s = re.sub(r"<w:revisionView[^>]*/>", "", s)
             s = re.sub(r"<w:trackChanges/>", "", s)
-            return re.sub(r"(<w:settings[^>]*>)", lambda m: m.group(1) + elem,
-                          s, count=1).encode("utf-8")
+            # 必须在 CT_Settings 的规定位置：revisionView/trackChanges/documentProtection
+            # 排在 defaultTabStop、compat、rsids 等元素之前。插错位置 Word 可能整段忽略。
+            anchors = ["<w:defaultTabStop", "<w:compat", "<w:rsids", "<w:themeFontLang",
+                       "<w:clrSchemeMapping", "<w:decimalSymbol", "<w:listSeparator",
+                       "<w:docVars", "<w:mathPr", "<w:themeFontLang"]
+            hits = [s.find(a) for a in anchors if s.find(a) != -1]
+            if hits:
+                idx = min(hits)
+                s = s[:idx] + elem + s[idx:]
+            else:
+                s = re.sub(r"(<w:settings[^>]*>)", lambda m: m.group(1) + elem,
+                           s, count=1)
+            return s.encode("utf-8")
         return data
 
     rewrite_zip(path, tf)
