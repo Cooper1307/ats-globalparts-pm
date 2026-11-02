@@ -32,7 +32,7 @@ description: 对外交付文件加固与防冒用（docx / xlsx / pptx / pdf / �
 
 | 格式 | 防打开 | 防修改 | 防冒用 | 推荐 |
 |---|---|---|---|---|
-| docx | msoffcrypto | documentProtection（**WPS 不认 tracked 类型**） | 页眉水印+属性+指纹 | 转 PDF，或 readonly 只给批注 |
+| docx | msoffcrypto | documentProtection（**WPS 不认 tracked 类型**）；readonly 可配例外区 | 页眉水印+属性+指纹 | **readonly + 例外区**（待填件）；纯告知件转 PDF |
 | xlsx | msoffcrypto | workbookProtection+sheetProtection | 同上 | 锁结构，留可填单元格 |
 | pptx | msoffcrypto | **无原生编辑限制** | 母版水印+属性+指纹 | **一律转 PDF** |
 | pdf | pypdf 打开密码 | 权限密码（弱） | 每页水印+属性+指纹 | 对外主力格式 |
@@ -47,8 +47,11 @@ description: 对外交付文件加固与防冒用（docx / xlsx / pptx / pdf / �
    即保护元素被整体忽略，不是"降级为只读"。
    （此前"降级为只读"的观察，更可能是当时打开的是 `readOnly` 的只读版，属误判，已更正。）
    **后果：只要对方用 WPS，这条路走不通**——发 docx 就等于发了一份普通文件。
-3. `readOnly` 在 WPS 上一般认，但对方只能加**批注**；不熟悉批注的人会被卡住，
-   沟通成本可能高于收益。
+3. `readOnly` 在 WPS 上一般认，但**整篇只读＝对方只能加批注**，不熟悉批注的人会被卡住。
+   所以先分清文件性质：**告知件**（我方说完就完）整篇只读没问题；**问卷 / 待填件**
+   （文档里写了「回复：」之类空行等对方填）必须用 `w:permStart` / `w:permEnd`
+   把作答章节圈成例外区，否则连空行都写不进去——2026-11-02《第二轮问题清单》
+   就是这么错的：整篇只读把作答位一起锁死了。
 4. **软锁挡不住：复制全文到新文档、另存为新文件、截图、打印。** 别用"改不了"去承诺。
 5. PDF 的"权限密码"在多数阅读器和在线工具前形同虚设，**只有打开密码算真加密**。
 
@@ -56,7 +59,7 @@ description: 对外交付文件加固与防冒用（docx / xlsx / pptx / pdf / �
 
 | 工具 | 能做什么 |
 |---|---|
-| `tools/docx_harden.py` | docx 保护（tracked/readonly）+ 元数据 + SHA256，仅标准库，可单文件复制 |
+| `tools/docx_harden.py` | docx 保护（tracked / readonly / readonly+例外区）+ 元数据 + SHA256，仅标准库，可单文件复制 |
 | `tools/verify_returned_docx.py` | 核验回传件：我方文字是否消失、修订数是否被削减、是否被标记删除 |
 | `tools/README.md` | 两种保护模式对照与完整用法 |
 
@@ -68,7 +71,8 @@ description: 对外交付文件加固与防冒用（docx / xlsx / pptx / pdf / �
 1. **口令绝不写进入库文件**。取：`--password` → 环境变量 → 本地口令 md（放 gitignore 目录）。
 2. **只改 zip 内指定部件（docProps / settings），不重写正文**。
    禁止用 python-docx / openpyxl 打开再 save 做"加密"——会重写整份 XML，毁掉修订痕迹。
-3. Office 两模式别混：`tracked`（Word 认、WPS 表现不定）/ `readonly`（一般认，只能批注）。
+3. Office 三档别混：`tracked`（Word 认、WPS 不认）/ `readonly`（一般认，整篇只能批注）/
+   `readonly + --editable-after/--editable-before`（只读为主、指定章节可填）。
    **发之前先问对方用什么软件**，别自己猜。
 4. 对外文件不出现个人手机号、身份证号、银行账号；只留官方邮箱 + 官方 WhatsApp + 公司英文地址。
 5. 生成后必须**回读断言**：修订痕迹未减、元数据已写、保护已生效；失败非零退出，不产半成品。
@@ -89,6 +93,12 @@ description: 对外交付文件加固与防冒用（docx / xlsx / pptx / pdf / �
 5. 元数据写两处：`docProps/core.xml` + `docProps/app.xml`（Company）。
 6. 加了打开密码后，程序读文件前必须先解密——顺序不能反。
 7. **元素顺序插错**（见硬规则第 7 条）：保护元素写进去了但位置不对，Word 会当它不存在。
+8. **整篇只读锁死了作答位**（2026-11-02《第二轮问题清单》）：文件是问卷，每条下面留了
+   「回复：」空行，结果整篇 `readOnly` 让对方一个字也写不进去，只能加批注，回传后
+   我方还得一条条摘。凡是"待对方填"的文件，**先确认哪些章节要放开**再设保护。
+9. **例外区锚点要唯一**：`--editable-after` / `--editable-before` 用章节标题这种
+   全文唯一短句，别用「回复：」这类重复字符串；插入后回读 `--show` 看
+   「例外区 N 处」是否为 1。
 
 ## 锁有没有生效：三动作自测（发前必做）
 
@@ -111,6 +121,8 @@ description: 对外交付文件加固与防冒用（docx / xlsx / pptx / pdf / �
 - [ ] 水印在不在（页眉/母版，含公司名或"内部文件 禁止外传"）
 - [ ] 元数据写全（标题/作者/类别/关键词/公司）
 - [ ] 保护模式选对（先问对方用什么软件；WPS 慎用 tracked）
+- [ ] **待填件留了可编辑例外区**（问卷 / 确认单 / 对照表：只读必须配 `permStart`，否则作答位被锁）
+- [ ] 作废版本已移出 `定稿/`，且**按原始字节保存**（别在被归档件上再加固，指纹会变）
 - [ ] **用对方会用的软件做过"三动作自测"**（能打字 / 变红 / 接受按钮灰）
 - [ ] SHA256 已记录
 - [ ] 无个人手机号 / 身份证号 / 银行账号

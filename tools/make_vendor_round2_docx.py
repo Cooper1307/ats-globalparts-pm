@@ -35,6 +35,11 @@ CONFIDENTIAL = "内部文件 · 含商业信息 · 未经书面同意不得外�
 COMPANY = "武汉艾特斯进出口贸易有限公司 · ATS INTERNATIONAL TRADING"
 OUT_DEFAULT = "20261102_独立站第二轮问题清单_给建站方.docx"
 
+# 编辑限制的「范围」：整篇只读会让对方连「回复：」空行都写不进去（只能加批注），
+# 所以只把需要对方作答的第三、四节圈成例外区，第一、二、五节保持不可编辑。
+EDITABLE_AFTER = "三、功能逐项确认"
+EDITABLE_BEFORE = "五、时间"
+
 SECTIONS = [
     ("一、分类结构（**我方自行按教程建立**，本节作为我方口径备案）", [
         "第一层 车种：手动托盘车 / 电动托盘车 / 电动堆高车 / 前移式叉车 / 平衡重叉车",
@@ -191,6 +196,25 @@ def verify(out: Path) -> list[str]:
     n = blob.count("回复：")
     if n < len(SECTIONS):
         problems.append(f"回复空位 {n} 个，应不少于 {len(SECTIONS)} 个")
+
+    # 编辑限制的范围：只读 + 只放开第三、四节
+    import zipfile
+    with zipfile.ZipFile(out) as z:
+        body = z.read("word/document.xml").decode("utf-8")
+        st = z.read("word/settings.xml").decode("utf-8")
+    if '<w:documentProtection' not in st or 'w:edit="readOnly"' not in st:
+        problems.append("未加只读保护（w:edit=readOnly）")
+    elif "<w:trackChanges/>" not in st:
+        problems.append("只读保护未同时开启默认修订（w:trackChanges），例外区改动不会留痕")
+    if "<w:permStart" not in body or "<w:permEnd" not in body:
+        problems.append("缺少可编辑例外区（对方将无法在「回复：」处作答，只能加批注）")
+    else:
+        a = body.find("<w:permStart")
+        b = body.find("<w:permEnd")
+        t3 = body.find(EDITABLE_AFTER)
+        t5 = body.find(EDITABLE_BEFORE)
+        if not (0 <= t3 < a < b < t5):
+            problems.append("可编辑区没有正好覆盖第三、四节（起止锚点位置不对）")
     return problems
 
 
@@ -208,8 +232,9 @@ def main() -> int:
                  comments=f"{COMPANY} ｜ {CONFIDENTIAL}")
     pwd = resolve_password(args.password)
     if pwd:
-        protect_docx(path, pwd, mode="readonly")
-        print("[保护] 已加：只读可批注")
+        protect_docx(path, pwd, mode="readonly",
+                     editable=(EDITABLE_AFTER, EDITABLE_BEFORE))
+        print(f"[保护] 已加：只读，例外区＝{EDITABLE_AFTER} 之后 → {EDITABLE_BEFORE} 之前")
     print(f"[生成] {path}（{path.stat().st_size} 字节）")
     print(f"[指纹] SHA256 {sha256_of(path)}")
 

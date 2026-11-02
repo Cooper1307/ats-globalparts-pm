@@ -9,16 +9,20 @@
 |---|---|---|
 | `make_vendor_scope_docx.py` | 生成《建站需求与效果确认单》docx（8 条，每条带「回复」空位） | `python -X utf8 tools/make_vendor_scope_docx.py` |
 | `append_tracked_followup.py` | 在**对方回传件**上以修订痕迹追加我方待补四项；自动调用 `docx_harden` 做保护与元数据 | `python -X utf8 tools/append_tracked_followup.py` |
-| **`docx_harden.py`** | **通用加固工具**：给任意 docx 加文档保护 + 写文件元数据 + 打印 SHA256 指纹。不重写正文，只改 `docProps` 与 `settings` | `python -X utf8 tools/docx_harden.py in.docx --out out.docx [--mode readonly]` |
+| **`docx_harden.py`** | **通用加固工具**：给任意 docx 加文档保护 + 写文件元数据 + 打印 SHA256 指纹。不重写正文，只改 `docProps` 与 `settings`（选了例外区时另在 `document.xml` 插两个空标记） | `python -X utf8 tools/docx_harden.py in.docx --out out.docx [--mode readonly] [--editable-after 锚点 --editable-before 锚点]` |
 | **`verify_returned_docx.py`** | **回传核验**：查对方回的件有没有抹掉我方修订（文字是否消失、修订数是否被削减、是否被标记删除） | `python -X utf8 tools/verify_returned_docx.py --mine 我方件 --returned 回传件` |
 | **`.codebuddy/skills/file-hardening/SKILL.md`** | **Skill（不在本目录）**：文件加固与防冒用的完整规则——四层保护、分格式能力矩阵、硬规则、踩坑清单、交付检查表、新会话启动指令 | AI 按需自动加载，或手动读取 |
 
-### 文档保护：两种模式，别搞混
+### 文档保护：三档，别搞混
 
 | 模式 | XML | Word | WPS | 对方能做什么 |
 |---|---|---|---|---|
 | `tracked`（默认） | `w:edit="trackedChanges"` | ✅ 认 | ❌ **多数版本不认** | 只能以修订方式写字，接受/拒绝按钮被禁 |
-| `readonly` | `w:edit="readOnly"` | ✅ 认 | ✅ 一般认 | 不能改正文，只能在**批注**里回 |
+| `readonly` | `w:edit="readOnly"` | ✅ 认 | ✅ 一般认 | 不能改正文，整篇只能在**批注**里回 |
+| `readonly` + 例外区 | `readOnly` + `w:permStart`/`w:permEnd` | ✅ 认 | ✅ 一般认 | 指定章节内可打字（自动记修订），其余仍只读 |
+
+> **问卷 / 确认单 / 对照表一律用第三档。** 整篇只读会把文档里「回复：」这类作答空行
+> 一起锁死，对方只能加批注——2026-11-02《第二轮问题清单》就是这么错的。
 
 > **文档保护是编辑器自觉遵守的约定，不是密码学意义上的锁。** WPS 打开 `tracked` 版可以随意编辑就是证据。
 > 所以真正的兜底是 `verify_returned_docx.py` + 每次发出的 SHA256 指纹，两者都不依赖对方软件。
@@ -28,6 +32,10 @@
 ```powershell
 # 加保护 + 写本项目标准元数据（推荐对外发只读版，WPS 兼容）
 python -X utf8 tools/docx_harden.py 待发.docx --out 待发_定稿.docx --mode readonly
+
+# 待填件：只读为主，只放开第三、四节（锚点用全文唯一的章节标题）
+python -X utf8 tools/docx_harden.py 待发.docx --out 待发_定稿.docx --mode readonly `
+    --editable-after "三、功能逐项确认" --editable-before "五、时间"
 
 # 只看现状与指纹
 python -X utf8 tools/docx_harden.py 待发_定稿.docx --show

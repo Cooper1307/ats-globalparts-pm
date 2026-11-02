@@ -7,8 +7,12 @@
     # 加保护（默认"仅允许修订"，Word 用）+ 写本项目标准元数据
     python -X utf8 tools/docx_harden.py 输入.docx --out 输出.docx
 
-    # 只读版（WPS 更可能识别；对方只能在批注里写）
+    # 只读版（WPS 更可能识别；整篇只能加批注）
     python -X utf8 tools/docx_harden.py 输入.docx --out 输出.docx --mode readonly
+
+    # 待填件：只读为主，只放开指定章节（问卷 / 确认单用这个）
+    python -X utf8 tools/docx_harden.py 输入.docx --out 输出.docx --mode readonly \
+        --editable-after "三、功能逐项确认" --editable-before "五、时间"
 
     # 只写元数据、不加保护
     python -X utf8 tools/docx_harden.py 输入.docx --no-protect
@@ -26,11 +30,16 @@
    所以修订痕迹（w:ins / w:del）不会被动到。
 2. **口令不落盘**：取 `--password` → 环境变量 `DOCX_PROTECT_PWD` → `公司资料/文档口令.md`。
    脚本里不写真实口令，本文也是受控文件。
-3. **两种保护模式**（这是踩过的坑）：
+3. **三种保护档位**（这是踩过的坑）：
    - `tracked` = `w:edit="trackedChanges"`：Word 认，**WPS 多数版本不认**；
-   - `readonly` = `w:edit="readOnly"`：WPS 与 Word 都认，但对方不能改正文，只能用批注回。
+   - `readonly` = `w:edit="readOnly"`：WPS 与 Word 都认，但整篇不能改正文，只能用批注回；
+   - `readonly` + `--editable-after/--editable-before`：只读为主，`w:permStart` / `w:permEnd`
+     圈出的章节可以填。**问卷类文件必须用这一档**——整篇只读会把「回复：」空行一起锁死。
+   两种模式都同时带 `<w:trackChanges/>`，例外区里打的字会被记成 `w:ins`。
    > 文档保护本质是编辑器自觉遵守的约定，**软锁挡不住所有软件**；真正的兜底是
    > `tools/verify_returned_docx.py`（回传核验）。
+4. **例外区只插两个空标记节点，不动任何 run**，所以 `w:ins` / `w:del` 修订痕迹不受影响；
+   也不做 XML 解析重排（python-docx 读不到 `w:ins` 里的 run，重排会丢痕迹）。
 4. **每次加固都打印 SHA256**：作为"我方发出的那一份"的指纹，将来可比对回传件是否同源。
 
 依赖：标准库即可（无需 python-docx）
@@ -88,11 +97,11 @@ def _protection_element(password: str, mode: str = "tracked", spin: int = SPIN) 
     salt = os.urandom(16)
     digest = _hash_password(password, salt, spin)
     head = '<w:revisionView w:insDel="1" w:formatting="1" w:inkAnnotations="1" w:markup="1"/>'
-    if mode == "readonly":
-        edit = "readOnly"
-    else:
-        head += "<w:trackChanges/>"
-        edit = "trackedChanges"
+    # 两种模式都带上 <w:trackChanges/>：让对方一打开就处于修订状态。
+    # readOnly 模式下正文本不可改，只有在 permStart 圈出的例外区里能打字，
+    # 而这些例外区里的改动也会因这个开关被记成 w:ins，回传后一眼可见。
+    head += "<w:trackChanges/>"
+    edit = "readOnly" if mode == "readonly" else "trackedChanges"
     return (
         head
         + f'<w:documentProtection w:edit="{edit}" w:enforcement="1" '
@@ -114,10 +123,59 @@ def rewrite_zip(path: Path, transform) -> None:
     tmp.replace(path)
 
 
-def protect_docx(path: Path, password: str, mode: str = "tracked", spin: int = SPIN) -> str:
+REGION_ID = 100001
+
+
+def _insert_editable_region(data: bytes, after_text: str, before_text: str,
+                            region_id: int = REGION_ID) -> bytes:
+    """在 document.xml 里圈出一段可编辑区（w:permStart / w:permEnd）。
+
+    应用场景：整篇 readOnly 会让对方连「回复：」这类空行都写不进去，只能加批注。
+    本函数把「需要对方作答」的章节圈成例外区，其余章节保持不可编辑。
+
+    只插入两个空标记节点，**不动任何 run**，所以 w:ins / w:del 修订痕迹不受影响；
+    也不做 XML 解析重排，避免 python-docx 把修订内容读丢。
+
+    区域范围 = after_text 所在段落的**结束标签之后** → before_text 所在段落的**起始标签之前**。
+    两个锚点必须是文档里唯一的短句（用章节标题最稳）。
+    """
+    s = data.decode("utf-8")
+    s = re.sub(r"<w:permStart[^>]*/?>", "", s)
+    s = re.sub(r"<w:permEnd[^>]*/?>", "", s)
+
+    i = s.find(after_text)
+    k = s.find(before_text)
+    if i < 0:
+        raise ValueError(f"可编辑区起点锚点未找到：{after_text!r}")
+    if k < 0:
+        raise ValueError(f"可编辑区终点锚点未找到：{before_text!r}")
+
+    j = s.find("</w:p>", i)
+    if j < 0:
+        raise ValueError("起点锚点所在段落没有闭合标签")
+    start_at = j + len("</w:p>")
+
+    # 注意 <w:pPr> 也以 "<w:p" 开头，必须用 "<w:p " / "<w:p>" 限定
+    starts = [m.start() for m in re.finditer(r"<w:p[ >]", s[:k])]
+    if not starts:
+        raise ValueError("终点锚点所在段落没有起始标签")
+    end_at = starts[-1]
+
+    if start_at > end_at:
+        raise ValueError("可编辑区起止顺序颠倒，请检查两个锚点")
+
+    s = s[:end_at] + f'<w:permEnd w:id="{region_id}"/>' + s[end_at:]
+    s = s[:start_at] + f'<w:permStart w:id="{region_id}" w:edGrp="everyone"/>' + s[start_at:]
+    return s.encode("utf-8")
+
+
+def protect_docx(path: Path, password: str, mode: str = "tracked", spin: int = SPIN,
+                 editable: tuple[str, str] | None = None) -> str:
     elem = _protection_element(password, mode, spin)
 
     def tf(name: str, data: bytes) -> bytes:
+        if editable and name == "word/document.xml":
+            return _insert_editable_region(data, *editable)
         if name == "word/settings.xml":
             s = data.decode("utf-8")
             s = re.sub(r"<w:documentProtection[^>]*/>", "", s)
@@ -229,13 +287,21 @@ def inspect(path: Path) -> str:
         st = z.read("word/settings.xml").decode("utf-8")
         core = z.read("docProps/core.xml").decode("utf-8") if "docProps/core.xml" in z.namelist() else ""
         app = z.read("docProps/app.xml").decode("utf-8") if "docProps/app.xml" in z.namelist() else ""
+        body = z.read("word/document.xml").decode("utf-8") if "word/document.xml" in z.namelist() else ""
     prot = re.search(r'<w:documentProtection [^>]*w:edit="([^"]+)"[^>]*w:enforcement="([^"]*)"', st)
     mode = f'{prot.group(1)}（enforcement={prot.group(2)}）' if prot else "无保护"
+    n_start = len(re.findall(r"<w:permStart[^>]*/?>", body))
+    n_end = len(re.findall(r"<w:permEnd[^>]*/?>", body))
+    if n_start or n_end:
+        region = f"例外区 {n_start} 处（起始/结束标记 {n_start}/{n_end}）"
+    else:
+        region = "无例外区（整篇受限）"
     def pick(xml, tag):
         m = re.search(rf"<{tag}[^>]*>([^<]*)</{tag}>", xml)
         return m.group(1) if m else ""
     return (
         f"保护：{mode}\n"
+        f"编辑范围：{region}\n"
         f"标题：{pick(core, 'dc:title')}\n"
         f"作者：{pick(core, 'dc:creator')}\n"
         f"类别：{pick(core, 'cp:category')}\n"
@@ -261,6 +327,10 @@ def main() -> int:
     ap.add_argument("--keywords", default=CONFIDENTIAL)
     ap.add_argument("--comments", default=None)
     ap.add_argument("--company", default=COMPANY)
+    ap.add_argument("--editable-after", default=None,
+                    help="可编辑区起点锚点（该段之后可编辑，通常是需对方作答章节的标题）")
+    ap.add_argument("--editable-before", default=None,
+                    help="可编辑区终点锚点（该段之前可编辑，通常是最后一个不需作答章节的标题）")
     args = ap.parse_args()
 
     src = Path(args.src)
@@ -294,8 +364,15 @@ def main() -> int:
         if not pwd:
             print("[保护] 未取到口令，跳过加密（口令应存于 公司资料/文档口令.md，不入 git）")
         else:
-            protect_docx(out, pwd, mode=args.mode)
-            label = "仅允许修订（Word 用）" if args.mode == "tracked" else "只读可批注（WPS 兼容）"
+            editable = None
+            if args.editable_after and args.editable_before:
+                editable = (args.editable_after, args.editable_before)
+            elif args.editable_after or args.editable_before:
+                raise SystemExit("[失败] --editable-after 与 --editable-before 必须成对给出")
+            protect_docx(out, pwd, mode=args.mode, editable=editable)
+            label = "仅允许修订（Word 用）" if args.mode == "tracked" else "只读（WPS 兼容）"
+            if editable:
+                label += f"，例外区：{editable[0]} 之后 → {editable[1]} 之前"
             print(f"[保护] 已加：{label}")
 
     after = sha256_of(out)
