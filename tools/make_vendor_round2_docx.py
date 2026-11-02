@@ -82,6 +82,18 @@ KEY_PHRASES = ["车种", "部位", "35.215.119.253", "多语言", "站内搜索"
                "源码包", "管理员账号", "11 月 3 日 12:00 前"]
 
 
+def _add_rich(p, text: str, size=10, color=None):
+    """把文案里的 **强调** 转成 Word 粗体，符号本身不落盘。
+
+    Markdown 的 ** 在 docx 里不会被解析，直接写进去 Word 就原样显示星号——
+    2026-11-02 已在第二轮清单 v1 上踩过一次，此处统一收口。
+    """
+    for i, seg in enumerate(text.split("**")):
+        if not seg:
+            continue
+        _font(p.add_run(seg), size=size, bold=(i % 2 == 1), color=color)
+
+
 def _font(run, size=10.5, bold=False, color=None):
     run.font.size = Pt(size)
     run.font.bold = bold
@@ -138,13 +150,14 @@ def build(out: Path) -> Path:
         h = doc.add_paragraph()
         h.paragraph_format.space_before = Pt(12)
         h.paragraph_format.space_after = Pt(4)
-        _font(h.add_run(title), size=11.5, bold=True)
+        # 标题整行已是粗体，里面的 ** 直接去掉即可
+        _font(h.add_run(title.replace("**", "")), size=11.5, bold=True)
         for ln in lines:
             b = doc.add_paragraph()
             b.paragraph_format.space_after = Pt(3)
             b.paragraph_format.line_spacing = 1.3
             b.paragraph_format.left_indent = Pt(10)
-            _font(b.add_run(ln), size=10)
+            _add_rich(b, ln, size=10)
             r = doc.add_paragraph()
             r.paragraph_format.space_after = Pt(6)
             r.paragraph_format.left_indent = Pt(10)
@@ -173,6 +186,8 @@ def verify(out: Path) -> list[str]:
             problems.append(f"出现费用类字样：{w}")
     if "\u3000" in blob:
         problems.append("出现全角空格 U+3000（Word 会显示成方框）")
+    if "**" in blob:
+        problems.append("正文里残留 Markdown 粗体符号 **（应转成 Word 粗体，不能显示星号）")
     n = blob.count("回复：")
     if n < len(SECTIONS):
         problems.append(f"回复空位 {n} 个，应不少于 {len(SECTIONS)} 个")
