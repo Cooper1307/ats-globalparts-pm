@@ -184,17 +184,24 @@ def _hash_password(password: str, salt: bytes, spin: int = SPIN) -> bytes:
     return h
 
 
-def _protection_element(password: str, spin: int = SPIN) -> str:
+def _protection_element(password: str, spin: int = SPIN, mode: str = "tracked") -> str:
+    """生成 settings 里的保护三件套。
+
+    mode="tracked"  → 仅允许修订（Word 完整支持；**WPS 多数版本不认这一类型**）
+    mode="readonly" → 只读 + 允许批注（WPS 与 Word 都认，对方只能在批注里写）
+    """
     salt = os.urandom(16)
     digest = _hash_password(password, salt, spin)
-    # 三件套一起写，顺序符合 CT_Settings：revisionView → trackChanges → documentProtection
-    # · revisionView markup=1  → 打开即「显示所有标记」，我方红字不会被当成普通文本
-    # · trackChanges           → 修订模式默认开启，对方改字自动留痕
-    # · documentProtection     → 锁定为"仅允许修订"，且解除需口令
+    head = '<w:revisionView w:insDel="1" w:formatting="1" w:inkAnnotations="1" w:markup="1"/>'
+    if mode == "readonly":
+        head += ""  # 只读模式下不强制开修订
+        edit = "readOnly"
+    else:
+        head += "<w:trackChanges/>"
+        edit = "trackedChanges"
     return (
-        '<w:revisionView w:insDel="1" w:formatting="1" w:inkAnnotations="1" w:markup="1"/>'
-        '<w:trackChanges/>'
-        '<w:documentProtection w:edit="trackedChanges" w:enforcement="1" '
+        head
+        + f'<w:documentProtection w:edit="{edit}" w:enforcement="1" '
         'w:cryptProviderType="rsaFull" w:cryptAlgorithmClass="hash" '
         'w:cryptAlgorithmType="typeAny" w:cryptAlgorithmSid="4" '
         f'w:cryptSpinCount="{spin}" '
@@ -213,9 +220,9 @@ def _rewrite_zip(path: Path, transform) -> None:
     tmp.replace(path)
 
 
-def protect_docx(path: Path, password: str, spin: int = SPIN) -> None:
-    """加「仅允许修订」保护：对方只能以修订方式写字，关不掉也删不掉我方痕迹。"""
-    elem = _protection_element(password, spin)
+def protect_docx(path: Path, password: str, spin: int = SPIN, mode: str = "tracked") -> None:
+    """加文档保护：tracked=仅允许修订；readonly=只读（可加批注）。"""
+    elem = _protection_element(password, spin, mode)
 
     def tf(name: str, data: bytes) -> bytes:
         if name == "word/settings.xml":
@@ -358,14 +365,14 @@ def verify(src: Path, out: Path) -> list[str]:
 
     # 6) 编辑保护与公司属性
     st = z.read("word/settings.xml").decode("utf-8")
-    if 'w:edit="trackedChanges"' not in st:
-        problems.append("编辑保护未生效：settings.xml 无 documentProtection")
+    if 'w:edit="trackedChanges"' not in st and 'w:edit="readOnly"' not in st:
+        problems.append("编辑保护未生效：settings.xml 里没有 documentProtection 的已知类型")
     if 'w:enforcement="1"' not in st:
         problems.append("编辑保护未强制：w:enforcement 不为 1")
     if 'w:revisionView' not in st or 'w:markup="1"' not in st:
         problems.append("未设 revisionView markup=1：打开可能不显示修订标记")
-    if "<w:trackChanges/>" not in st:
-        problems.append("未开启 trackChanges：对方改字不会自动留痕")
+    if 'w:edit="trackedChanges"' in st and "<w:trackChanges/>" not in st:
+        problems.append("trackedChanges 模式却没开 trackChanges：对方改字不会留痕")
     # 每个追加段落的段落标记都应是插入
     mark_ins = len(re.findall(r"<w:pPr>(?:(?!</w:pPr>).)*?<w:ins [^>]*/>", raw, re.S))
     if mark_ins < len(APPEND_ITEMS) * 2 + 2:
@@ -382,6 +389,8 @@ def main() -> int:
     ap.add_argument("--src", default=SRC_DEFAULT)
     ap.add_argument("--out", default=OUT_DEFAULT)
     ap.add_argument("--password", default=None, help="文档保护口令；不传则读环境变量或公司资料/文档口令.md")
+    ap.add_argument("--protect-mode", choices=["tracked", "readonly"], default="tracked",
+                    help="tracked=仅允许修订（Word 用）；readonly=只读可批注（WPS 兼容，推荐对外发这版）")
     ap.add_argument("--unprotect", default=None, metavar="DOCX", help="解除指定 docx 的编辑保护")
     args = ap.parse_args()
 
@@ -403,8 +412,9 @@ def main() -> int:
 
     pwd = resolve_password(args.password)
     if pwd:
-        protect_docx(path, pwd)
-        print(f"       已加编辑保护（仅允许修订，口令来源见 docstring，长度 {len(pwd)}）")
+        protect_docx(path, pwd, mode=args.protect_mode)
+        label = "仅允许修订" if args.protect_mode == "tracked" else "只读（可加批注）"
+        print(f"       已加编辑保护（{label}，口令长度 {len(pwd)}）")
     else:
         print("       [提示] 未取到口令，本次未加密；口令应存于 公司资料/文档口令.md（不入 git）")
 
