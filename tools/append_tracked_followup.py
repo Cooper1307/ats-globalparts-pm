@@ -86,7 +86,7 @@ APPEND_ITEMS = [
     ),
     (
         "4. 第 4 条的三项做法",
-        "① 分类还是属性　② 一配件多车种怎么挂、产品页网址用哪个　③ 适配机型放属性还是标签、能否筛选。",
+        "① 分类还是属性；② 一配件多车种怎么挂、产品页网址用哪个；③ 适配机型放属性还是标签、能否筛选。",
     ),
 ]
 
@@ -349,6 +349,12 @@ def verify(src: Path, out: Path) -> list[str]:
     for w in ["费用", "单价", "计价", "收费", "加钱", "超出部分", "预算"]:
         if w in blob:
             problems.append(f"出现费用类字样：{w}")
+
+    # 5b) 我方追加的文字里禁用全角空格 U+3000（Word 可能显示成「□」空框）。
+    #     只查我方新增的常量，不去动对方回传的原始正文。
+    for s in [APPEND_TITLE, CLOSING] + [x for pair in APPEND_ITEMS for x in pair]:
+        if "\u3000" in s:
+            problems.append(f"我方文字里出现全角空格：{s[:20]}…")
 
     # 6) 编辑保护与公司属性
     st = z.read("word/settings.xml").decode("utf-8")

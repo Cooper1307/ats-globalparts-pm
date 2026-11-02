@@ -4,24 +4,18 @@
 
 | 候选地址 | 用途 | MX | RCPT 响应 | 判定 | 置信度 |
 |---|---|---|---|---|---|
-| admin@atstrading.cn | 主判定：用户反馈的退信地址 | mx1.feishu.cn | 550 550 verify address failed, User not found admin@atstrading.cn | `user_unknown` | 高 |
-| admin@atstrading.cn | 主判定：用户反馈的退信地址 | mx2.feishu.cn | 550 550 verify address failed, User not found admin@atstrading.cn | `user_unknown` | 高 |
-| admin@atstrading.cn | 主判定：用户反馈的退信地址 | mx3.feishu.cn | 550 550 verify address failed, User not found admin@atstrading.cn | `user_unknown` | 高 |
-| maxtan@atstrading.cn | 对照：阿里云注册系统留的邮箱（用户称已处理好） | mx1.feishu.cn | 250 250 2.1.5 Ok | `accepted` | 高 |
-| maxtan@atstrading.cn | 对照：阿里云注册系统留的邮箱（用户称已处理好） | mx2.feishu.cn | 250 250 2.1.5 Ok | `accepted` | 高 |
-| maxtan@atstrading.cn | 对照：阿里云注册系统留的邮箱（用户称已处理好） | mx3.feishu.cn | 250 250 2.1.5 Ok | `accepted` | 高 |
-| max.tan@atstrading.cn | 核实用例：拟作 WordPress 管理员登录邮箱（带点写法，2026-10-30 实测不存在） | mx1.feishu.cn | 550 550 verify address failed, User not found max.tan@atstrading.cn | `user_unknown` | 高 |
-| max.tan@atstrading.cn | 核实用例：拟作 WordPress 管理员登录邮箱（带点写法，2026-10-30 实测不存在） | mx2.feishu.cn | 550 550 verify address failed, User not found max.tan@atstrading.cn | `user_unknown` | 高 |
-| max.tan@atstrading.cn | 核实用例：拟作 WordPress 管理员登录邮箱（带点写法，2026-10-30 实测不存在） | mx3.feishu.cn | 550 550 verify address failed, User not found max.tan@atstrading.cn | `user_unknown` | 高 |
-| domain@atstrading.cn | 拟建公司角色别名：探测是否已被占用（撞名风险） | mx1.feishu.cn | 550 550 verify address failed, User not found domain@atstrading.cn | `user_unknown` | 高 |
-| domain@atstrading.cn | 拟建公司角色别名：探测是否已被占用（撞名风险） | mx2.feishu.cn | 550 550 verify address failed, User not found domain@atstrading.cn | `user_unknown` | 高 |
-| domain@atstrading.cn | 拟建公司角色别名：探测是否已被占用（撞名风险） | mx3.feishu.cn | 550 550 verify address failed, User not found domain@atstrading.cn | `user_unknown` | 高 |
-| postmaster@atstrading.cn | RFC 2142 必设地址：租户级收信健全性对照 | mx1.feishu.cn | 550 550 verify address failed, User not found postmaster@atstrading.cn | `user_unknown` | 高 |
-| postmaster@atstrading.cn | RFC 2142 必设地址：租户级收信健全性对照 | mx2.feishu.cn | 550 550 verify address failed, User not found postmaster@atstrading.cn | `user_unknown` | 高 |
-| postmaster@atstrading.cn | RFC 2142 必设地址：租户级收信健全性对照 | mx3.feishu.cn | 550 550 verify address failed, User not found postmaster@atstrading.cn | `user_unknown` | 高 |
-| abuse@atstrading.cn | RFC 2142 必设地址：租户级收信健全性对照 | mx1.feishu.cn | 550 550 verify address failed, User not found abuse@atstrading.cn | `user_unknown` | 高 |
-| abuse@atstrading.cn | RFC 2142 必设地址：租户级收信健全性对照 | mx2.feishu.cn | 550 550 verify address failed, User not found abuse@atstrading.cn | `user_unknown` | 高 |
-| abuse@atstrading.cn | RFC 2142 必设地址：租户级收信健全性对照 | mx3.feishu.cn | 550 550 verify address failed, User not found abuse@atstrading.cn | `user_unknown` | 高 |
+| chenlu@atstrading.cn | 命令行指定 | mx1.feishu.cn | 550 550 verify address failed, User not found chenlu@atstrading.cn | `user_unknown` | 高 |
+| chenlu@atstrading.cn | 命令行指定 | mx2.feishu.cn | 550 550 verify address failed, User not found chenlu@atstrading.cn | `user_unknown` | 高 |
+| chenlu@atstrading.cn | 命令行指定 | mx3.feishu.cn | 550 550 verify address failed, User not found chenlu@atstrading.cn | `user_unknown` | 高 |
+| cooper@atstrading.cn | 命令行指定 | mx1.feishu.cn | 550 550 verify address failed, User not found cooper@atstrading.cn | `user_unknown` | 高 |
+| cooper@atstrading.cn | 命令行指定 | mx2.feishu.cn | 550 550 verify address failed, User not found cooper@atstrading.cn | `user_unknown` | 高 |
+| cooper@atstrading.cn | 命令行指定 | mx3.feishu.cn | 550 550 verify address failed, User not found cooper@atstrading.cn | `user_unknown` | 高 |
+| info@atstrading.cn | 命令行指定 | mx1.feishu.cn | 550 550 verify address failed, User not found info@atstrading.cn | `user_unknown` | 高 |
+| info@atstrading.cn | 命令行指定 | mx2.feishu.cn | 550 550 verify address failed, User not found info@atstrading.cn | `user_unknown` | 高 |
+| info@atstrading.cn | 命令行指定 | mx3.feishu.cn | 550 550 verify address failed, User not found info@atstrading.cn | `user_unknown` | 高 |
+| sales@atstrading.cn | 命令行指定 | mx1.feishu.cn | 550 550 verify address failed, User not found sales@atstrading.cn | `user_unknown` | 高 |
+| sales@atstrading.cn | 命令行指定 | mx2.feishu.cn | 550 550 verify address failed, User not found sales@atstrading.cn | `user_unknown` | 高 |
+| sales@atstrading.cn | 命令行指定 | mx3.feishu.cn | 550 550 verify address failed, User not found sales@atstrading.cn | `user_unknown` | 高 |
 
 ## 判读表
 

@@ -54,7 +54,7 @@ TITLE = "独立站 atsglobalparts.com"
 SUBTITLE = "建站需求与效果确认单"
 
 META = [
-    ("致", "广州维谱噻特科技有限公司　CICI、程序猿 Jerry"),
+    ("致", "广州维谱噻特科技有限公司 ｜ CICI、程序猿 Jerry"),
     ("发件", "武汉艾特斯进出口贸易有限公司（ATS INTERNATIONAL TRADING）"),
     ("日期", "2026-10-30"),
     ("回复期限", "2026-11-02（周一）12:00 前"),
@@ -264,7 +264,7 @@ def build(out_path: Path) -> Path:
     footer_p = section.footer.paragraphs[0]
     footer_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     set_run_font(
-        footer_p.add_run("武汉艾特斯进出口贸易有限公司（ATS INTERNATIONAL TRADING）　2026-10-30"),
+        footer_p.add_run("武汉艾特斯进出口贸易有限公司（ATS INTERNATIONAL TRADING） · 2026-10-30"),
         size=8,
         color=LIGHT,
     )
