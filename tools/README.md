@@ -8,7 +8,35 @@
 | 脚本 | 用途 | 命令 |
 |---|---|---|
 | `make_vendor_scope_docx.py` | 生成《建站需求与效果确认单》docx（8 条，每条带「回复」空位） | `python -X utf8 tools/make_vendor_scope_docx.py` |
-| `append_tracked_followup.py` | 在**对方回传件**上以修订痕迹追加我方待补四项；写文档属性、页眉保密标记、编辑保护 | `python -X utf8 tools/append_tracked_followup.py` |
+| `append_tracked_followup.py` | 在**对方回传件**上以修订痕迹追加我方待补四项；自动调用 `docx_harden` 做保护与元数据 | `python -X utf8 tools/append_tracked_followup.py` |
+| **`docx_harden.py`** | **通用加固工具**：给任意 docx 加文档保护 + 写文件元数据 + 打印 SHA256 指纹。不重写正文，只改 `docProps` 与 `settings` | `python -X utf8 tools/docx_harden.py in.docx --out out.docx [--mode readonly]` |
+| **`verify_returned_docx.py`** | **回传核验**：查对方回的件有没有抹掉我方修订（文字是否消失、修订数是否被削减、是否被标记删除） | `python -X utf8 tools/verify_returned_docx.py --mine 我方件 --returned 回传件` |
+
+### 文档保护：两种模式，别搞混
+
+| 模式 | XML | Word | WPS | 对方能做什么 |
+|---|---|---|---|---|
+| `tracked`（默认） | `w:edit="trackedChanges"` | ✅ 认 | ❌ **多数版本不认** | 只能以修订方式写字，接受/拒绝按钮被禁 |
+| `readonly` | `w:edit="readOnly"` | ✅ 认 | ✅ 一般认 | 不能改正文，只能在**批注**里回 |
+
+> **文档保护是编辑器自觉遵守的约定，不是密码学意义上的锁。** WPS 打开 `tracked` 版可以随意编辑就是证据。
+> 所以真正的兜底是 `verify_returned_docx.py` + 每次发出的 SHA256 指纹，两者都不依赖对方软件。
+
+### docx_harden 常用写法
+
+```powershell
+# 加保护 + 写本项目标准元数据（推荐对外发只读版，WPS 兼容）
+python -X utf8 tools/docx_harden.py 待发.docx --out 待发_定稿.docx --mode readonly
+
+# 只看现状与指纹
+python -X utf8 tools/docx_harden.py 待发_定稿.docx --show
+
+# 解除保护（对方卡住或自己要改）
+python -X utf8 tools/docx_harden.py 待发_定稿.docx --unprotect
+
+# 只写元数据、不加锁
+python -X utf8 tools/docx_harden.py 待发.docx --no-protect
+```
 
 **共同约束**
 

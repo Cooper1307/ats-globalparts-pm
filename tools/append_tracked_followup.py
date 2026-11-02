@@ -155,101 +155,15 @@ def add_tracked_paragraph(doc, text, *, ins_id, size=10.5, bold=False,
     return p
 
 
-# ── 口令与编辑保护 ──────────────────────────────────────────────────────
-SPIN = 100000
-PWD_FILE = Path(r"d:\MyData\projects\02_独立站\公司资料\文档口令.md")
-
-
-def resolve_password(cli_pwd: str | None) -> str | None:
-    """优先级：命令行 > 环境变量 > 本地口令文件（公司资料/，不入 git）。"""
-    if cli_pwd and cli_pwd.strip():
-        return cli_pwd.strip()
-    env = os.environ.get("DOCX_PROTECT_PWD")
-    if env and env.strip():
-        return env.strip()
-    if PWD_FILE.exists():
-        # 口令文件里可能写成 `- **口令**：xxx` 或 `口令：xxx`，中间允许隔少量修饰符
-        m = re.search(r"口令[^：:\n]{0,8}[：:]\s*`?([A-Za-z0-9_@#\-\.]{6,})`?",
-                      PWD_FILE.read_text(encoding="utf-8"))
-        if m:
-            return m.group(1)
-    return None
-
-
-def _hash_password(password: str, salt: bytes, spin: int = SPIN) -> bytes:
-    """ECMA-376 / Word 文档保护口令校验值：SHA1(salt+pwd) 迭代 spin 次。"""
-    h = hashlib.sha1(salt + password.encode("utf-16-le")).digest()
-    for i in range(spin):
-        h = hashlib.sha1(h + struct.pack("<I", i)).digest()
-    return h
-
-
-def _protection_element(password: str, spin: int = SPIN, mode: str = "tracked") -> str:
-    """生成 settings 里的保护三件套。
-
-    mode="tracked"  → 仅允许修订（Word 完整支持；**WPS 多数版本不认这一类型**）
-    mode="readonly" → 只读 + 允许批注（WPS 与 Word 都认，对方只能在批注里写）
-    """
-    salt = os.urandom(16)
-    digest = _hash_password(password, salt, spin)
-    head = '<w:revisionView w:insDel="1" w:formatting="1" w:inkAnnotations="1" w:markup="1"/>'
-    if mode == "readonly":
-        head += ""  # 只读模式下不强制开修订
-        edit = "readOnly"
-    else:
-        head += "<w:trackChanges/>"
-        edit = "trackedChanges"
-    return (
-        head
-        + f'<w:documentProtection w:edit="{edit}" w:enforcement="1" '
-        'w:cryptProviderType="rsaFull" w:cryptAlgorithmClass="hash" '
-        'w:cryptAlgorithmType="typeAny" w:cryptAlgorithmSid="4" '
-        f'w:cryptSpinCount="{spin}" '
-        f'w:hash="{base64.b64encode(digest).decode()}" '
-        f'w:salt="{base64.b64encode(salt).decode()}"/>'
-    )
-
-
-def _rewrite_zip(path: Path, transform) -> None:
-    """就地重写 zip 的指定条目，其余条目原样搬运。"""
-    tmp = path.with_suffix(".tmp.docx")
-    with zipfile.ZipFile(path) as zin, \
-            zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
-        for item in zin.infolist():
-            zout.writestr(item, transform(item.filename, zin.read(item.filename)))
-    tmp.replace(path)
-
-
-def protect_docx(path: Path, password: str, spin: int = SPIN, mode: str = "tracked") -> None:
-    """加文档保护：tracked=仅允许修订；readonly=只读（可加批注）。"""
-    elem = _protection_element(password, spin, mode)
-
-    def tf(name: str, data: bytes) -> bytes:
-        if name == "word/settings.xml":
-            s = data.decode("utf-8")
-            s = re.sub(r"<w:documentProtection[^>]*/>", "", s)
-            return re.sub(r"(<w:settings[^>]*>)", lambda m: m.group(1) + elem,
-                          s, count=1).encode("utf-8")
-        if name == "docProps/app.xml":
-            s = data.decode("utf-8")
-            if "<Company>" in s:
-                s = re.sub(r"<Company>.*?</Company>",
-                           f"<Company>{COMPANY}</Company>", s, flags=re.S)
-            return s.encode("utf-8")
-        return data
-
-    _rewrite_zip(path, tf)
-
-
-def unprotect_docx(path: Path) -> None:
-    """解除编辑保护（忘记口令或对方卡住时用）。"""
-    def tf(name: str, data: bytes) -> bytes:
-        if name == "word/settings.xml":
-            return re.sub(r"<w:documentProtection[^>]*/>", "",
-                          data.decode("utf-8")).encode("utf-8")
-        return data
-
-    _rewrite_zip(path, tf)
+# ── 保护与元数据：统一委托 tools/docx_harden.py（单一真源，本文件不重复实现）──
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from docx_harden import (  # noqa: E402
+    protect_docx,
+    resolve_password,
+    set_metadata,
+    sha256_of,
+    unprotect_docx,
+)
 
 
 # ── 主流程 ──────────────────────────────────────────────────────────────
@@ -278,16 +192,7 @@ def build(src: Path, out: Path) -> Path:
     add_tracked_paragraph(doc, CLOSING, ins_id=nid, size=9,
                           color=RGBColor(0x80, 0x80, 0x80), space_before=10)
 
-    # 3) 文档属性
-    cp = doc.core_properties
-    cp.title = "建站需求与效果确认单 · 回传待补四项"
-    cp.subject = "独立站 atsglobalparts.com · 乙方回传件的我方追加问题"
-    cp.author = AUTHOR
-    cp.last_modified_by = AUTHOR
-    cp.category = "内部文件-不可外传"
-    cp.keywords = CONFIDENTIAL
-    cp.comments = f"{COMPANY} ｜ {CONFIDENTIAL}"
-    cp.revision = int(cp.revision or 1) + 1
+    # 3) 文档属性不在这里写 —— 保存后统一交给 docx_harden.set_metadata（只改 docProps，不动正文）
 
     out.parent.mkdir(parents=True, exist_ok=True)
     try:
@@ -410,6 +315,9 @@ def main() -> int:
     path = build(src, out)
     print(f"[1/2] 已生成：{path}（{path.stat().st_size} 字节）")
 
+    # 元数据与保护统一走 docx_harden（只改 docProps 与 settings，不重写正文）
+    set_metadata(path)
+
     pwd = resolve_password(args.password)
     if pwd:
         protect_docx(path, pwd, mode=args.protect_mode)
@@ -417,6 +325,7 @@ def main() -> int:
         print(f"       已加编辑保护（{label}，口令长度 {len(pwd)}）")
     else:
         print("       [提示] 未取到口令，本次未加密；口令应存于 公司资料/文档口令.md（不入 git）")
+    print(f"       SHA256 {sha256_of(path)}")
 
     problems = verify(src, path)
     if problems:
