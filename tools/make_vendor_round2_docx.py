@@ -40,6 +40,10 @@ OUT_DEFAULT = "20261102_独立站第二轮问题清单_给建站方.docx"
 EDITABLE_AFTER = "三、功能逐项确认"
 EDITABLE_BEFORE = "五、时间"
 
+# 只有这两节需要对方填。一、二、五节既然不可编辑，就不该留「回复：」空行——
+# 否则对方点进去发现打不了字，会以为文件坏了（2026-11-02 用户指出）。
+ANSWER_SECTIONS = ("三、", "四、")
+
 SECTIONS = [
     ("一、分类结构（**我方自行按教程建立**，本节作为我方口径备案）", [
         "第一层 车种：手动托盘车 / 电动托盘车 / 电动堆高车 / 前移式叉车 / 平衡重叉车",
@@ -82,6 +86,9 @@ SECTIONS = [
         "第一、二节我方同步执行，无需等待。",
     ]),
 ]
+
+# 需要对方填的空位总数 = 三、四节的条目数
+ANSWER_SLOTS = sum(len(v) for k, v in SECTIONS if k.startswith(ANSWER_SECTIONS))
 
 KEY_PHRASES = ["车种", "部位", "35.215.119.253", "多语言", "站内搜索", "在线询盘",
                "源码包", "管理员账号", "11 月 3 日 12:00 前"]
@@ -138,7 +145,7 @@ def build(out: Path) -> Path:
         ("发件", "武汉艾特斯进出口贸易有限公司（ATS INTERNATIONAL TRADING）"),
         ("日期", "2026-11-02"),
         ("回复期限", "2026-11-03（周二）12:00 前，第三节与第四节即可"),
-        ("回复方式", "在本文件每条后直接作答，回传即可"),
+        ("回复方式", "在第三、四节各条下方的空白行处直接填写，回传即可"),
     ]:
         p = doc.add_paragraph()
         p.paragraph_format.space_after = Pt(1)
@@ -157,12 +164,15 @@ def build(out: Path) -> Path:
         h.paragraph_format.space_after = Pt(4)
         # 标题整行已是粗体，里面的 ** 直接去掉即可
         _font(h.add_run(title.replace("**", "")), size=11.5, bold=True)
+        need_answer = title.startswith(ANSWER_SECTIONS)
         for ln in lines:
             b = doc.add_paragraph()
             b.paragraph_format.space_after = Pt(3)
             b.paragraph_format.line_spacing = 1.3
             b.paragraph_format.left_indent = Pt(10)
             _add_rich(b, ln, size=10)
+            if not need_answer:
+                continue
             r = doc.add_paragraph()
             r.paragraph_format.space_after = Pt(6)
             r.paragraph_format.left_indent = Pt(10)
@@ -194,8 +204,8 @@ def verify(out: Path) -> list[str]:
     if "**" in blob:
         problems.append("正文里残留 Markdown 粗体符号 **（应转成 Word 粗体，不能显示星号）")
     n = blob.count("回复：")
-    if n < len(SECTIONS):
-        problems.append(f"回复空位 {n} 个，应不少于 {len(SECTIONS)} 个")
+    if n != ANSWER_SLOTS:
+        problems.append(f"回复空位 {n} 个，应正好 {ANSWER_SLOTS} 个（三、四节各条一个）")
 
     # 编辑限制的范围：只读 + 只放开第三、四节
     import zipfile
@@ -215,6 +225,13 @@ def verify(out: Path) -> list[str]:
         t5 = body.find(EDITABLE_BEFORE)
         if not (0 <= t3 < a < b < t5):
             problems.append("可编辑区没有正好覆盖第三、四节（起止锚点位置不对）")
+        inside = body[a:b].count("回复：")
+        outside = body[:a].count("回复：") + body[b:].count("回复：")
+        if inside != ANSWER_SLOTS:
+            problems.append(f"可编辑区里「回复：」只有 {inside} 个，应 {ANSWER_SLOTS} 个")
+        if outside:
+            problems.append(f"不可编辑区残留 {outside} 个「回复：」空行"
+                            "（对方点进去打不了字，会以为文件坏了）")
     return problems
 
 
@@ -244,7 +261,8 @@ def main() -> int:
         for p in problems:
             print("   - " + p)
         return 1
-    print("[校验] 通过：五个部分齐全 / 关键句在位 / 有回复空位 / 无费用类字样")
+    print("[校验] 通过：五个部分齐全 / 关键句在位 / 回复空位只在三、四节 "
+          f"({ANSWER_SLOTS} 个) / 只读+例外区 / 无费用类字样")
     return 0
 
 
