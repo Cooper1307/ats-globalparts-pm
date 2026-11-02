@@ -4,18 +4,12 @@
 
 | 候选地址 | 用途 | MX | RCPT 响应 | 判定 | 置信度 |
 |---|---|---|---|---|---|
-| chenlu@atstrading.cn | 命令行指定 | mx1.feishu.cn | 550 550 verify address failed, User not found chenlu@atstrading.cn | `user_unknown` | 高 |
-| chenlu@atstrading.cn | 命令行指定 | mx2.feishu.cn | 550 550 verify address failed, User not found chenlu@atstrading.cn | `user_unknown` | 高 |
-| chenlu@atstrading.cn | 命令行指定 | mx3.feishu.cn | 550 550 verify address failed, User not found chenlu@atstrading.cn | `user_unknown` | 高 |
-| cooper@atstrading.cn | 命令行指定 | mx1.feishu.cn | 550 550 verify address failed, User not found cooper@atstrading.cn | `user_unknown` | 高 |
-| cooper@atstrading.cn | 命令行指定 | mx2.feishu.cn | 550 550 verify address failed, User not found cooper@atstrading.cn | `user_unknown` | 高 |
-| cooper@atstrading.cn | 命令行指定 | mx3.feishu.cn | 550 550 verify address failed, User not found cooper@atstrading.cn | `user_unknown` | 高 |
-| info@atstrading.cn | 命令行指定 | mx1.feishu.cn | 550 550 verify address failed, User not found info@atstrading.cn | `user_unknown` | 高 |
-| info@atstrading.cn | 命令行指定 | mx2.feishu.cn | 550 550 verify address failed, User not found info@atstrading.cn | `user_unknown` | 高 |
-| info@atstrading.cn | 命令行指定 | mx3.feishu.cn | 550 550 verify address failed, User not found info@atstrading.cn | `user_unknown` | 高 |
-| sales@atstrading.cn | 命令行指定 | mx1.feishu.cn | 550 550 verify address failed, User not found sales@atstrading.cn | `user_unknown` | 高 |
-| sales@atstrading.cn | 命令行指定 | mx2.feishu.cn | 550 550 verify address failed, User not found sales@atstrading.cn | `user_unknown` | 高 |
-| sales@atstrading.cn | 命令行指定 | mx3.feishu.cn | 550 550 verify address failed, User not found sales@atstrading.cn | `user_unknown` | 高 |
+| x | 命令行指定 | mx1.feishu.cn | 550 550 email format error x | `ambiguous` [待核] | 低 |
+| x | 命令行指定 | mx2.feishu.cn | 550 550 email format error x | `ambiguous` [待核] | 低 |
+| x | 命令行指定 | mx3.feishu.cn | 550 550 email format error x | `ambiguous` [待核] | 低 |
+| y | 命令行指定 | mx1.feishu.cn | 550 550 email format error y | `ambiguous` [待核] | 低 |
+| y | 命令行指定 | mx2.feishu.cn | 550 550 email format error y | `ambiguous` [待核] | 低 |
+| y | 命令行指定 | mx3.feishu.cn | 550 550 email format error y | `ambiguous` [待核] | 低 |
 
 ## 判读表
 

@@ -1,0 +1,207 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""生成《第二轮问题清单》docx（发给建站方，逐条回复用）。
+
+与第一份《建站需求与效果确认单》分开的原因：第一份问的是"做成什么样"，
+这一份只列"还需要贵司确认或配合的具体事项"，条目更短、更好回复。
+
+用法
+----
+    python -X utf8 tools/make_vendor_round2_docx.py
+
+设计约定（与第一份一致）
+-----------------------
+- 文案唯一真源在下面的 SECTIONS，改字只改这里再重跑；
+- 生成后回读断言：条目齐全、关键句在位、无费用类字样；
+- 元数据、页眉保密标记、编辑保护统一交给 tools/docx_harden.py；
+- 人工编号，不用 Word 自动编号（WPS 打开会重排）。
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from docx import Document
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.shared import Pt, RGBColor
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from docx_harden import protect_docx, resolve_password, set_metadata, sha256_of  # noqa: E402
+
+FONT = "微软雅黑"
+CONFIDENTIAL = "内部文件 · 含商业信息 · 未经书面同意不得外传"
+COMPANY = "武汉艾特斯进出口贸易有限公司 · ATS INTERNATIONAL TRADING"
+OUT_DEFAULT = "20261102_独立站第二轮问题清单_给建站方.docx"
+
+SECTIONS = [
+    ("一、分类结构（请按这一层建）", [
+        "第一层 车种：手动托盘车 / 电动托盘车 / 电动堆高车 / 前移式叉车 / 平衡重叉车",
+        "第二层 部位（大类）：Body 车身 / Wheel 轮系 / Handle 手柄",
+        "第三层 配件",
+        "品牌、型号、适配机型（Toyota 8FBE、合力 CPCD30 这类）放产品属性，用于筛选。",
+        "为什么这样分：买家是按车找配件的，首页第一层必须是车种；"
+        "而站内搜索在贵司套餐清单里是打叉的，只能靠导航把路径走通。",
+    ]),
+    ("二、DNS 与安装顺序", [
+        "1. 我方在阿里云加 A 记录：@ 与 www 均指向 35.215.119.253，NS 保持不变"
+        "（域名与解析控制权仍在我方，这是我们一贯的做法）。",
+        "2. 麻烦等我们回复「可以解析到 35.215.119.253」之后再安装主题与 SSL——"
+        "域名尚未解析过来就安装，会装到临时域名上，证书也会签不出来。",
+        "3. 站点装好后，www 到主域的 301 跳转请保留（目前该服务器上已具备）。",
+    ]),
+    ("三、功能清单中打叉、但我方需要的五项（请逐项回复：能否做 / 怎么实现 / 是否另计）", [
+        "1. 多语言（清单中「全球多语言」「多语言切换」为 ✗）——"
+        "之前沟通说“其他语言用多语言功能就行”，到底含不含？若要做第二语言怎么实现？",
+        "2. 站内搜索（✗）——900 多个配件若无站内搜索，买家很难找货。",
+        "3. 订单跟踪（✗）——B 站买家需要查货到哪了。",
+        "4. 询价单 RFQ（清单未列）——整机与大件不能在线刷卡，"
+        "需要“不显示价格、只留表单”的产品页。",
+        "5. 属性筛选——「定制化商品属性」含，但筛选功能是否需要另装插件？",
+    ]),
+    ("四、交付当天请一并给我的四项", [
+        "1. 后台管理员账号与密码（登录邮箱 maxtan@atstrading.cn）。",
+        "2. 站点源码包（zip）。",
+        "3. 已安装插件清单，含每个插件的授权方与到期时间。",
+        "4. SSL 证书信息，以及 SiteGround 账号归属的书面说明"
+        "（贵司名下、一年后到期可迁移，这一点请写在交付文件里）。",
+    ]),
+    ("五、时间", [
+        "第三节五项与第四节四项，请于 11 月 3 日 12:00 前回复即可；"
+        "第一、二节我方同步执行，无需等待。",
+    ]),
+]
+
+KEY_PHRASES = ["车种", "部位", "35.215.119.253", "多语言", "站内搜索", "询价单",
+               "源码包", "管理员账号", "11 月 3 日 12:00 前"]
+
+
+def _font(run, size=10.5, bold=False, color=None):
+    run.font.size = Pt(size)
+    run.font.bold = bold
+    run.font.name = FONT
+    if color is not None:
+        run.font.color.rgb = color
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    rpr = run._element.get_or_add_rPr()
+    rf = rpr.find(qn("w:rFonts"))
+    if rf is None:
+        rf = OxmlElement("w:rFonts")
+        rpr.append(rf)
+    for a in ("w:ascii", "w:hAnsi", "w:eastAsia"):
+        rf.set(qn(a), FONT)
+
+
+def build(out: Path) -> Path:
+    doc = Document()
+    for s in doc.sections:
+        s.top_margin = s.bottom_margin = Pt(56)
+        s.left_margin = s.right_margin = Pt(62)
+
+    hp = doc.sections[0].header.paragraphs[0]
+    hp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    _font(hp.add_run(CONFIDENTIAL), size=8.5, color=RGBColor(0x99, 0x99, 0x99))
+
+    t = doc.add_paragraph()
+    _font(t.add_run("独立站 atsglobalparts.com · 第二轮问题清单"), size=15, bold=True)
+    t.paragraph_format.space_after = Pt(2)
+    st = doc.add_paragraph()
+    _font(st.add_run("独立站 atsglobalparts.com"), size=9, color=RGBColor(0x88, 0x88, 0x88))
+    st.paragraph_format.space_after = Pt(10)
+
+    for label, value in [
+        ("致", "广州维谱噻特科技有限公司 ｜ CICI、Jerry、Cherry"),
+        ("发件", "武汉艾特斯进出口贸易有限公司（ATS INTERNATIONAL TRADING）"),
+        ("日期", "2026-11-02"),
+        ("回复期限", "2026-11-03（周二）12:00 前，第三节与第四节即可"),
+        ("回复方式", "在本文件每条后直接作答，回传即可"),
+    ]:
+        p = doc.add_paragraph()
+        p.paragraph_format.space_after = Pt(1)
+        _font(p.add_run(f"{label}："), size=9.5, bold=True)
+        _font(p.add_run(value), size=9.5)
+
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(10)
+    p.paragraph_format.space_after = Pt(8)
+    _font(p.add_run("本清单只列还需要贵司确认或配合的具体事项，逐条回复即可；"
+                    "不需要另做方案。"), size=10)
+
+    for title, lines in SECTIONS:
+        h = doc.add_paragraph()
+        h.paragraph_format.space_before = Pt(12)
+        h.paragraph_format.space_after = Pt(4)
+        _font(h.add_run(title), size=11.5, bold=True)
+        for ln in lines:
+            b = doc.add_paragraph()
+            b.paragraph_format.space_after = Pt(3)
+            b.paragraph_format.line_spacing = 1.3
+            b.paragraph_format.left_indent = Pt(10)
+            _font(b.add_run(ln), size=10)
+            r = doc.add_paragraph()
+            r.paragraph_format.space_after = Pt(6)
+            r.paragraph_format.left_indent = Pt(10)
+            _font(r.add_run("回复："), size=9, color=RGBColor(0x99, 0x99, 0x99))
+
+    c = doc.add_paragraph()
+    c.paragraph_format.space_before = Pt(12)
+    _font(c.add_run("武汉艾特斯进出口贸易有限公司 · ATS INTERNATIONAL TRADING ｜ "
+                    "项目负责人：陈露（Cooper） ｜ 官方 WhatsApp：+86 152 8265 1307"),
+          size=9, color=RGBColor(0x80, 0x80, 0x80))
+
+    out.parent.mkdir(parents=True, exist_ok=True)
+    doc.save(str(out))
+    return out
+
+
+def verify(out: Path) -> list[str]:
+    doc = Document(str(out))
+    blob = "\n".join(p.text for p in doc.paragraphs)
+    problems = []
+    for kw in KEY_PHRASES:
+        if kw not in blob:
+            problems.append(f"缺少关键内容：{kw}")
+    for w in ["费用", "单价", "计价", "收费", "加钱", "超出部分"]:
+        if w in blob:
+            problems.append(f"出现费用类字样：{w}")
+    if "\u3000" in blob:
+        problems.append("出现全角空格 U+3000（Word 会显示成方框）")
+    n = blob.count("回复：")
+    if n < len(SECTIONS):
+        problems.append(f"回复空位 {n} 个，应不少于 {len(SECTIONS)} 个")
+    return problems
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="生成《第二轮问题清单》docx")
+    ap.add_argument("--out", default=OUT_DEFAULT)
+    ap.add_argument("--password", default=None)
+    args = ap.parse_args()
+
+    out = Path(args.out)
+    path = build(out)
+    set_metadata(path,
+                 title="独立站 atsglobalparts.com · 第二轮问题清单",
+                 subject="DNS、分类结构、功能缺口与交付清单",
+                 comments=f"{COMPANY} ｜ {CONFIDENTIAL}")
+    pwd = resolve_password(args.password)
+    if pwd:
+        protect_docx(path, pwd, mode="readonly")
+        print("[保护] 已加：只读可批注")
+    print(f"[生成] {path}（{path.stat().st_size} 字节）")
+    print(f"[指纹] SHA256 {sha256_of(path)}")
+
+    problems = verify(path)
+    if problems:
+        print("[校验] 未通过：")
+        for p in problems:
+            print("   - " + p)
+        return 1
+    print("[校验] 通过：五个部分齐全 / 关键句在位 / 有回复空位 / 无费用类字样")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
