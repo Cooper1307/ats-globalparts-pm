@@ -32,7 +32,7 @@ description: 对外交付文件加固与防冒用（docx / xlsx / pptx / pdf / �
 
 | 格式 | 防打开 | 防修改 | 防冒用 | 推荐 |
 |---|---|---|---|---|
-| docx | msoffcrypto | documentProtection | 页眉水印+属性+指纹 | readonly 或转 PDF |
+| docx | msoffcrypto | documentProtection（**WPS 不认 tracked 类型**） | 页眉水印+属性+指纹 | 转 PDF，或 readonly 只给批注 |
 | xlsx | msoffcrypto | workbookProtection+sheetProtection | 同上 | 锁结构，留可填单元格 |
 | pptx | msoffcrypto | **无原生编辑限制** | 母版水印+属性+指纹 | **一律转 PDF** |
 | pdf | pypdf 打开密码 | 权限密码（弱） | 每页水印+属性+指纹 | 对外主力格式 |
@@ -42,9 +42,11 @@ description: 对外交付文件加固与防冒用（docx / xlsx / pptx / pdf / �
 必知事实（都是踩出来的，别当推测）：
 
 1. Office 编辑限制只是 OOXML 里的一个元素，**只约束遵守它的软件**。
-2. **WPS 对 `trackedChanges` 的表现不可预期，且有两条相反观察**：既出现过"完全无视、
-   可随意编辑"，也出现过"降级为只读、开修订也不能打字"。**同一种保护在 Word 与 WPS
-   上可能表现相反**——所以不能承诺"对方一定能改"或"一定改不了"。
+2. **WPS 完全不认 `w:edit="trackedChanges"`（2026-11-02 二次实测）**：用 WPS 打开主版，
+   可以自由键入、自由删除，而且 `w:trackChanges` 也不会让它默认进入修订模式。
+   即保护元素被整体忽略，不是"降级为只读"。
+   （此前"降级为只读"的观察，更可能是当时打开的是 `readOnly` 的只读版，属误判，已更正。）
+   **后果：只要对方用 WPS，这条路走不通**——发 docx 就等于发了一份普通文件。
 3. `readOnly` 在 WPS 上一般认，但对方只能加**批注**；不熟悉批注的人会被卡住，
    沟通成本可能高于收益。
 4. **软锁挡不住：复制全文到新文档、另存为新文件、截图、打印。** 别用"改不了"去承诺。
