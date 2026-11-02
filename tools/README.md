@@ -1,0 +1,61 @@
+# tools/ 脚本清单
+
+> 全部为本地只读或生成类脚本，无外发、无破坏性操作。跑之前先看对应脚本顶部的 docstring。
+> 统一用 `python -X utf8`（防 Windows GBK 终端崩中文与 emoji）。
+
+## 对外文档
+
+| 脚本 | 用途 | 命令 |
+|---|---|---|
+| `make_vendor_scope_docx.py` | 生成《建站需求与效果确认单》docx（8 条，每条带「回复」空位） | `python -X utf8 tools/make_vendor_scope_docx.py` |
+| `append_tracked_followup.py` | 在**对方回传件**上以修订痕迹追加我方待补四项；写文档属性、页眉保密标记、编辑保护 | `python -X utf8 tools/append_tracked_followup.py` |
+
+**共同约束**
+
+- 文案是唯一真源：前者改 `SECTIONS`，后者改 `APPEND_ITEMS`
+- **生成后自动回读断言**，任一不通过即非零退出、不产半成品
+- 目标文件被 Word / WPS 打开时会报「无法写入」并退出，不会写坏原文件
+- 对外文案不出现费用类字样（`MONEY_WORDS` 硬拦）
+- 口令**不写在脚本里**：取 `--password` → 环境变量 `DOCX_PROTECT_PWD` → `公司资料/文档口令.md`
+
+**解除保护**（对方卡住或口令对不上时）：
+
+```powershell
+python -X utf8 tools/append_tracked_followup.py --unprotect "定稿/xxx.docx"
+```
+
+## 域名与邮件
+
+| 脚本 | 用途 | 命令 |
+|---|---|---|
+| `check_domain_whois.py` | 三段式查域名：WHOIS（注册商） / **RDAP（注册局实时，锁以它为准）** / 解析（223.5.5.5 + 权威 SOA） | `python -X utf8 tools/check_domain_whois.py atsglobalparts.com` |
+| `probe_mail_receipt.py` | **只读**探测邮箱是否存在（只走到 RCPT 就断开，绝不发信） | `python -X utf8 tools/probe_mail_receipt.py` |
+
+> ⚠️ 别用 `nslookup ... 8.8.8.8` 代替第一条 —— 本机会误报「域名不存在」（代理/fake-ip 干扰）。
+
+## 会议
+
+| 脚本 | 用途 | 命令 |
+|---|---|---|
+| `transcribe_meeting.py` | 本地 CPU 转写录音（不依赖付费服务） | `python -X utf8 tools/transcribe_meeting.py <音频>` |
+
+> 转写结果**必须核对说话人**：2026-10-30 那份曾把老板与负责人完全记反，见 `01_录音与沟通记录/清单核验探讨录音转写结果.md` 顶部说明。
+
+## 一次性探查脚本（`_` 开头，留着备查）
+
+| 脚本 | 当时干了什么 |
+|---|---|
+| `_inspect_theme.py` | 查参考站主题与插件（发现 chenkenauto 是 Astra + ymm-search） |
+| `_analyze_local_html.py` | 分析本地保存的站点 HTML |
+| `_selftest_embed.py` | 嵌入模型自检 |
+
+这些不对应日常流程，别当常规工具用。
+
+---
+
+## 加新脚本的约定
+
+1. 文件名动词开头，`snake_case`；一次性探查用 `_` 前缀；
+2. 顶部 docstring 写：用途、用法、设计约定、依赖；
+3. 生成类脚本**必须带回读断言**：产出后重新打开校验关键内容，失败非零退出；
+4. 不改用户已有的二进制文件——先比对再覆盖，宁可报错也不静默覆盖。
