@@ -11,6 +11,7 @@
 | `append_tracked_followup.py` | 在**对方回传件**上以修订痕迹追加我方待补四项；自动调用 `docx_harden` 做保护与元数据 | `python -X utf8 tools/append_tracked_followup.py` |
 | **`docx_harden.py`** | **通用加固工具**：给任意 docx 加文档保护 + 写文件元数据 + 打印 SHA256 指纹。不重写正文，只改 `docProps` 与 `settings` | `python -X utf8 tools/docx_harden.py in.docx --out out.docx [--mode readonly]` |
 | **`verify_returned_docx.py`** | **回传核验**：查对方回的件有没有抹掉我方修订（文字是否消失、修订数是否被削减、是否被标记删除） | `python -X utf8 tools/verify_returned_docx.py --mine 我方件 --returned 回传件` |
+| **`交接prompt_给新工作区AI.md`** | **交接用**：整段复制给新工作区/新会话的 AI，让它按同一套规则处理 **docx / xlsx / pptx / pdf / 图片**（含分格式方案、保护四层、踩坑清单） | 直接打开复制，不执行 |
 
 ### 文档保护：两种模式，别搞混
 
