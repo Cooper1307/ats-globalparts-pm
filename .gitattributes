@@ -1,0 +1,2 @@
+# git 钩子必须保持 LF 行尾，否则 Windows 下 sh 报 "bad interpreter"
+.githooks/* -text

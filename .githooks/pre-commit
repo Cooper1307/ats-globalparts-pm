@@ -1,0 +1,51 @@
+#!/bin/sh
+# ─────────────────────────────────────────────────────────────
+# 提交前守门：物理拦截「交付原件 / 凭据 / 大二进制」进 git
+#
+# 为什么需要它：.gitignore 只在文件还没被跟踪时生效。一旦有人用
+#   git add -f，或先 add 了再改 .gitignore，密码就永久留在历史里了。
+#   这个钩子在每次 commit 前再查一遍暂存区，命中就拒绝提交。
+#
+# 正常使用不会打扰你：只拦 4 类东西。
+# 确实要提交时（例如需要入库一个小的 schema.sql 样例）：
+#   ALLOW_SECRETS=1 git commit -m "..."     或     git commit --no-verify
+# ─────────────────────────────────────────────────────────────
+
+[ "$ALLOW_SECRETS" = "1" ] && exit 0
+
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$staged" ] && exit 0
+
+# 1) 文件名类：凭据与后台账号
+name_hits=$(printf '%s\n' "$staged" | grep -Ei '(^|/)(wp-config\.php|C3157[^/]*\.txt)$|(^|/)(账号|密码|口令)[^/]*\.(txt|md|csv)$|(^|/)\.env(\.|$)' | grep -vEi '(^|/)\.env\.example$')
+
+# 2) 扩展名类：压缩包 / 数据库 dump / 私钥证书
+ext_hits=$(printf '%s\n' "$staged" | grep -Ei '\.(zip|rar|7z|tar|tgz|gz|sql|pem|key|pfx|p12|onnx|mp3|wav|m4a)$')
+
+# 3) 体积类：单个文件超过 25 MB（GitHub 单文件上限 100 MB，本地也别囤）
+big_hits=""
+for f in $staged; do
+    [ -f "$f" ] || continue
+    sz=$(wc -c < "$f" 2>/dev/null | tr -d ' ')
+    [ -z "$sz" ] && continue
+    if [ "$sz" -gt 26214400 ]; then
+        big_hits="$big_hits$f ($((sz / 1048576)) MB)
+"
+    fi
+done
+
+if [ -n "$name_hits" ] || [ -n "$ext_hits" ] || [ -n "$big_hits" ]; then
+    echo ""
+    echo "✗ 提交被拦下：暂存区里有不该进 git 的文件。"
+    echo ""
+    [ -n "$name_hits" ] && { echo "  【凭据 / 后台账号】"; printf '%s\n' "$name_hits" | sed 's/^/    /'; echo ""; }
+    [ -n "$ext_hits" ]  && { echo "  【压缩包 / dump / 私钥】"; printf '%s\n' "$ext_hits" | sed 's/^/    /'; echo ""; }
+    [ -n "$big_hits" ]  && { echo "  【单个文件 > 25 MB】"; printf '%s' "$big_hits" | sed 's/^/    /'; echo ""; }
+    echo "  原因：git 会永久保留历史，密码/原件一旦提交就擦不干净。"
+    echo "  正确做法：git restore --staged <文件> 取消暂存，并确认 .gitignore 已覆盖。"
+    echo "  确需提交：ALLOW_SECRETS=1 git commit ...  或  git commit --no-verify"
+    echo ""
+    exit 1
+fi
+
+exit 0
