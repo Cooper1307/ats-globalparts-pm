@@ -1,20 +1,72 @@
 {
   "mcpServers": {
-    "repomix": {
-      "command": "C:\\Program Files\\nodejs\\node.exe",
+    "filesystem": {
+      "type": "stdio",
+      "command": "D:/MyData/installations/REA/node/node.exe",
       "args": [
-        "D:\\MyData\\installations\\mcp-servers\\node_modules\\repomix\\bin\\repomix.cjs",
-        "--mcp"
-      ]
+        "D:/MyData/installations/mcp-servers/node_modules/@modelcontextprotocol/server-filesystem/dist/index.js",
+        "D:/MyData/projects/02_独立站",
+        "D:/ats-site/env"
+      ],
+      "description": "受限目录的文件读写，只开放项目文档区与站点脚本目录"
     },
-    "github": {
-      "command": "C:\\Program Files\\nodejs\\node.exe",
+    "memory": {
+      "type": "stdio",
+      "command": "D:/MyData/installations/REA/node/node.exe",
       "args": [
-        "D:\\MyData\\installations\\mcp-servers\\node_modules\\@modelcontextprotocol\\server-github\\dist\\index.js"
+        "D:/MyData/installations/mcp-servers/node_modules/@modelcontextprotocol/server-memory/dist/index.js"
       ],
       "env": {
-        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
-      }
+        "MEMORY_FILE_PATH": "D:/MyData/installations/mcp-servers/data/memory.json"
+      },
+      "description": "知识图谱：实体、关系、观察的增删查"
+    },
+    "sequential-thinking": {
+      "type": "stdio",
+      "command": "D:/MyData/installations/REA/node/node.exe",
+      "args": [
+        "D:/MyData/installations/mcp-servers/node_modules/@modelcontextprotocol/server-sequential-thinking/dist/index.js"
+      ],
+      "description": "复杂问题分步推理"
+    },
+    "time": {
+      "type": "stdio",
+      "command": "C:/Users/Lenovo/.fairies/.fairies-uv/uvx.exe",
+      "args": [
+        "--from",
+        "mcp-server-time",
+        "mcp-server-time",
+        "--local-timezone",
+        "Asia/Shanghai"
+      ],
+      "description": "当前时间与时区换算，默认时区 Asia/Shanghai"
+    },
+    "fetch": {
+      "type": "stdio",
+      "command": "C:/Users/Lenovo/.fairies/.fairies-uv/uvx.exe",
+      "args": [
+        "--from",
+        "mcp-server-fetch",
+        "mcp-server-fetch"
+      ],
+      "description": "抓取网页并转成 Markdown"
+    },
+    "repomix": {
+      "type": "stdio",
+      "command": "D:/MyData/installations/REA/node/node.exe",
+      "args": [
+        "D:/MyData/installations/mcp-servers/node_modules/repomix/bin/repomix.cjs",
+        "--mcp"
+      ],
+      "description": "把本地或远程代码仓库打包成一份 AI 好读的文本"
+    },
+    "github": {
+      "type": "stdio",
+      "command": "D:/MyData/installations/REA/node/node.exe",
+      "args": [
+        "D:/MyData/installations/mcp-servers/node_modules/@modelcontextprotocol/server-github/dist/index.js"
+      ],
+      "description": "GitHub 仓库、提交、issue、PR；读私有库靠继承的 GITHUB_PERSONAL_ACCESS_TOKEN"
     }
   }
 }
