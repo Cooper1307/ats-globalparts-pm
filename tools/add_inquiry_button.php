@@ -9,7 +9,9 @@
 $mode = isset($args[0]) ? $args[0] : 'dry';
 if (!in_array($mode, array('dry', 'real'), true)) { fwrite(STDERR, "模式只能是 dry 或 real\n"); exit(2); }
 
-$dir = WP_CONTENT_DIR . '/mu-plugins';
+// 站点路径从 wp-cli 的 --path 推导，不依赖 WordPress 常量（静态分析也能通过）
+$docRoot = defined('ABSPATH') ? rtrim(ABSPATH, '/\\') : '';
+$dir  = $docRoot . '/wp-content/mu-plugins';
 $file = $dir . '/ats-inquiry-button.php';
 
 $code = <<<'PHP'
@@ -51,7 +53,7 @@ if ($mode === 'dry') {
     echo "  code_bytes=" . strlen($code) . "\n";
     exit(0);
 }
-if (!is_dir($dir) && !wp_mkdir_p($dir)) {
+if (!is_dir($dir) && !mkdir($dir, 0755, true)) {
     fwrite(STDERR, "无法创建 mu-plugins 目录\n"); exit(3);
 }
 file_put_contents($file, $code);
