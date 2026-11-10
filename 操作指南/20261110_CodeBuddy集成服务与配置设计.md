@@ -46,23 +46,29 @@
 
 **用户级 `C:\Users\Lenovo\.codebuddy\mcp.json`**（全局，未改动）：magpie（模型路由与额度）、rea（二进制与前端分析，装在 `D:\MyData\installations\REA`）。
 
-**magpie 后面实际挂的 11 组服务**（用 `find_tools` 空查询实测，2026-11-10）：
+**magpie 后面实际挂的 11 组服务、86 个工具**（用 `find_tools` 空查询实测，2026-11-10）：
 
-| 组 | 能干什么 |
-|---|---|
-| `github` | 仓库、issue、PR、Actions、代码搜索等 46 个工具，能力比本项目自装的那套更全。`github__get_me` 实测已认证为 `Cooper1307` |
-| `git` | 本地仓库的 status / diff / commit / branch / log 等 14 个工具 |
-| `fetch` | 抓网页转 Markdown |
-| `magpie-web-search` | 联网搜索 + 抓页 |
-| `magpie-vision` | 读图片内容 |
-| `memory` | 知识图谱的实体、关系、观察增删查 |
-| `sequential-thinking` | 分步推理 |
-| `time` | 当前时间、时区换算 |
-| `cloudflare-docs` | 查 Cloudflare 官方文档、Pages 迁 Workers 指南 |
-| `microsoft-learn` | 查微软 / Azure 官方文档与代码示例 |
-| `huggingface` | 搜模型、数据集、Spaces |
+| 组 | 工具数 | 能干什么 |
+|---|---|---|
+| `github` | 46 | 仓库、issue、PR、Actions、代码搜索等。`github__get_me` 实测已认证为 `Cooper1307`，**但它用的是 magpie 自己的 token，看不到 `ats-globalparts-pm` 这个私有仓库**（`list_commits` 返回 404）。查本项目仓库要用项目级直挂那套，详见下方「两套 GitHub 不是同一把钥匙」 |
+| `git` | 14 | 本地仓库的 status / diff / commit / branch / log |
+| `memory` | 9 | 知识图谱的实体、关系、观察增删查 |
+| `huggingface` | 4 | 搜模型、数据集、Spaces |
+| `microsoft-learn` | 3 | 查微软 / Azure 官方文档与代码示例 |
+| `time` | 3 | 当前时间、时区换算 |
+| `cloudflare-docs` | 2 | 查 Cloudflare 官方文档、Pages 迁 Workers 指南 |
+| `magpie-web-search` | 2 | 联网搜索 + 抓页 |
+| `fetch` | 1 | 抓网页转 Markdown |
+| `magpie-vision` | 1 | 读图片内容 |
+| `sequential-thinking` | 1 | 分步推理 |
+
+**配置与实际有一处差异**：`C:\Users\Lenovo\.config\magpie\mcp-hub-servers.json` 里登记了 **13 组、90 个工具**，比上面多 `magpie-browser`（1 个）与 `magpie-image`（3 个）——这两组配了但没暴露给当前会话。别把配置文件里的 13 组说成「都能用」。
 
 **注意这个区别**：用户问的 TCB / Supabase / Cloud Studio / EdgeOne / Lighthouse 属于 **IDE 侧边栏的「集成」**，和上面 magpie 后面挂的 **MCP 服务**是两回事，不在一个清单里。别把两边混着数。
+
+**关键机制**：magpie 对 AI 只暴露 `find_tools` 与 `call_tool` 两个工具，后面 86 个工具的名字 AI 看不见，所以**默认不会自动调用**。要让助手自己想起来，靠 `.codebuddy/rules/外部工具怎么用.md` 这张「任务 → 工具」对照表（已在 `.codebuddy/CODEBUDDY.md` 入口指向）。
+
+**两套 GitHub 不是同一把钥匙**（2026-11-10 实测）：项目级直挂的 26 工具那套用 `GITHUB_PERSONAL_ACCESS_TOKEN`，网页端已把本仓库加进授权范围，能读 README 与提交；magpie 后面的 46 工具那套用另一把 token，虽认证为 `Cooper1307`，但 `list_commits` 返回 404、`search_repositories` 返回 0 条。**查本项目仓库只用直挂那套**。这也说明 `find_tools` 能列出工具不等于有权限，先做一次只读小调用验证再上写操作。
 
 **已启用插件**（`settings.json` 的 `enabledPlugins`，全局）：pdf / docx / xlsx / pptx / agent-browser / playwright-cli / find-skills / skills-sec-audit，共 8 个。本轮没改。
 
