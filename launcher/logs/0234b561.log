@@ -1,0 +1,24 @@
+
+[2026-11-09T11:50:27] START: python config_sync.py --watch
+[2026-11-09 11:50:27] watch daemon (3s) ... Ctrl+C to stop
+[2026-11-09 11:50:27] === config_sync started ===
+[2026-11-09 11:50:27] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:50:27] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:50:27] === done: 2 mirrors updated ===
+
+[2026-11-09 11:50:30] === config_sync started ===
+[2026-11-09 11:50:30] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:50:30] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:50:30] === done: 2 mirrors updated ===
+
+[2026-11-09 11:50:33] === config_sync started ===
+[2026-11-09 11:50:33] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:50:33] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:50:33] === done: 2 mirrors updated ===
+
+[2026-11-09 11:50:36] === config_sync started ===
+[2026-11-09 11:50:36] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:50:36] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:50:36] === done: 2 mirrors updated ===
+
+[2026-11-09 11:50:39] stopped by user

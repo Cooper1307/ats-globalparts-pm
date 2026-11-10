@@ -1,0 +1,16 @@
+MODE	real
+PARSED_ROWS	10
+IMPORTED	8
+UPDATED	0
+SKIPPED	0
+FAILED	2
+OK	0		main=0	gallery=0
+OK	0		main=0	gallery=0
+OK	0		main=0	gallery=0
+OK	0		main=0	gallery=0
+OK	0		main=0	gallery=0
+OK	0		main=0	gallery=0
+OK	0		main=0	gallery=0
+OK	0		main=0	gallery=0
+FAIL	无效的图片：无法将上传的文件移动至 wp-content/uploads/2026/11。
+FAIL	无效的图片：无法将上传的文件移动至 wp-content/uploads/2026/11。

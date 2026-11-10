@@ -1,0 +1,11 @@
+{
+  "host": "0.0.0.0",
+  "port": 7777,
+  "scanDepth": 5,
+  "roots": [
+    "D:\\MyData\\projects",
+    "D:\\ats-site",
+    "D:\\MyData\\machine-config"
+  ],
+  "ignoreDirs": ["node_modules", ".git", ".venv", "__pycache__", ".accio"]
+}

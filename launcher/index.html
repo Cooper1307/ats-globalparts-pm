@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目启动器</title>
+<style>
+  :root { --bg:#0f1320; --card:#1a2030; --line:#2a3144; --txt:#e6e9f0; --mut:#8b93a7;
+          --ok:#2ecc71; --bad:#e74c3c; --warn:#f1c40f; --btn:#3b82f6; --btnh:#2563eb; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt);
+         font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif; }
+  header { padding:16px 20px; border-bottom:1px solid var(--line); display:flex;
+           align-items:center; gap:12px; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; }
+  header .hint { color:var(--mut); font-size:13px; }
+  .wrap { max-width:1100px; margin:0 auto; padding:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px;
+          display:flex; flex-direction:column; gap:10px; }
+  .card h2 { margin:0; font-size:16px; }
+  .desc { color:var(--mut); font-size:13px; min-height:18px; }
+  .meta { font-size:12px; color:var(--mut); word-break:break-all; line-height:1.5; }
+  .meta b { color:var(--txt); font-weight:600; }
+  .row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .badge { padding:3px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+  .badge.run { background:rgba(46,204,113,.15); color:var(--ok); }
+  .badge.stop { background:rgba(139,147,167,.15); color:var(--mut); }
+  .badge.err { background:rgba(231,76,60,.15); color:var(--bad); }
+  .msg { font-size:12px; min-height:16px; }
+  .msg.ok { color:var(--ok); } .msg.err { color:var(--bad); } .msg.warn { color:var(--warn); }
+  button { border:none; border-radius:8px; padding:9px 14px; font-size:14px; font-weight:600;
+           cursor:pointer; color:#fff; background:var(--btn); min-height:40px; }
+  button:hover { background:var(--btnh); }
+  button.stop { background:#475569; } button.stop:hover { background:#334155; }
+  button:disabled { opacity:.5; cursor:default; }
+  .actions { display:flex; gap:8px; margin-top:4px; }
+  details { font-size:12px; color:var(--mut); }
+  details pre { white-space:pre-wrap; word-break:break-all; background:#0c0f18; padding:8px;
+                border-radius:8px; margin:6px 0 0; }
+  .toolbar { display:flex; gap:10px; align-items:center; margin-bottom:14px; flex-wrap:wrap; }
+  .toolbar button { background:#334155; } .toolbar button:hover { background:#475569; }
+  .foot { text-align:center; color:var(--mut); font-size:12px; padding:18px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>项目启动器</h1>
+  <span class="hint">自动扫描工作区 · 集中启停 · 状态一目了然</span>
+</header>
+<div class="wrap">
+  <div class="toolbar">
+    <button onclick="refresh()">刷新状态</button>
+    <span class="hint" id="updated"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="foot">本页为本地启动器，仅供本机/局域网使用。手机请用电脑局域网 IP 访问。</div>
+</div>
+
+<script>
+const api = (p, m='GET', b=null) => fetch(p, {method:m, body:b?JSON.stringify(b):null})
+  .then(r => r.json()).catch(e => ({error:String(e)}));
+
+function badgeClass(p){
+  if (p.error) return ['err','清单异常'];
+  if (p.portConflict) return ['err','端口冲突'];
+  if (p.running) return ['run','运行中'];
+  if (p.lastError) return ['err','异常'];
+  return ['stop','已停止'];
+}
+
+function card(p){
+  const [cls,label] = badgeClass(p);
+  const msg = p.lastError || p.lastMsg || '';
+  const msgCls = p.lastError ? 'err' : (p.lastMsg ? 'ok' : '');
+  const startCmd = p.start || '(未配置启动命令)';
+  const ports = (p.ports||[]).join(', ') || '—';
+  const disStart = p.running ? 'disabled' : '';
+  const disStop  = (p.running || p.portConflict) ? '' : 'disabled';
+  return `
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <h2>${esc(p.name||'?')}</h2>
+      <span class="badge ${cls}">${label}</span>
+    </div>
+    <div class="desc">${esc(p.description||'')}</div>
+    <div class="meta"><b>路径</b> ${esc(p.path||'')}</div>
+    <div class="meta"><b>启动目录</b> ${esc(p.cwd||'')}</div>
+    <div class="meta"><b>端口</b> ${esc(ports)}</div>
+    <div class="meta"><b>启动命令</b> ${esc(startCmd)}</div>
+    <div class="msg ${msgCls}">${esc(msg)}</div>
+    <div class="actions">
+      <button ${disStart} onclick="act('${p.id}','start',this)">启动</button>
+      <button class="stop" ${disStop} onclick="act('${p.id}','stop',this)">停止</button>
+    </div>
+    <details><summary>详情 / 排查</summary>
+      <pre>ID: ${esc(p.id||'')}
+healthUrl: ${esc(p.healthUrl||'—')}
+lastMsg: ${esc(p.lastMsg||'')}
+lastError: ${esc(p.lastError||'')}</pre>
+    </details>
+  </div>`;
+}
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+async function refresh(){
+  const d = await api('/api/projects');
+  const grid = document.getElementById('grid');
+  if (d.error){ grid.innerHTML = '<div class="msg err">加载失败：'+esc(d.error)+'</div>'; return; }
+  if (!d.projects || !d.projects.length){
+    grid.innerHTML = '<div class="msg">未扫描到任何项目（在工作区放一份 launcher.json 即可被识别）。</div>';
+  } else {
+    grid.innerHTML = d.projects.map(card).join('');
+  }
+  document.getElementById('updated').textContent = '更新于 ' + new Date().toLocaleTimeString();
+}
+
+async function act(id, action, btn){
+  btn.disabled = true;
+  const r = await api('/api/projects/'+id+'/'+action, 'POST');
+  if (r.error) alert('操作失败：'+r.error);
+  else if (!r.ok) alert((action==='start'?'启动':'停止')+'未成功：'+(r.msg||''));
+  await refresh();
+  setTimeout(refresh, 2500);   // 状态是异步刷新的，稍后再刷一次看翻转
+  setTimeout(refresh, 6000);
+}
+
+refresh();
+setInterval(refresh, 8000);
+</script>
+</body>
+</html>

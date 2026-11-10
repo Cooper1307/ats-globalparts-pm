@@ -1,0 +1,1084 @@
+﻿阿里商品ID,字段类别,补齐值,来源,是否补齐,未补齐原因
+1601962493299,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601952293401,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601851587117,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601758933527,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601755359250,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601771665241,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601800994543,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601725130509,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601916033373,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601771701170,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601846220729,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601771675332,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601756100804,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601910339757,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601962560456,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601952574817,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601910380687,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601962779488,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601952107412,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601869243814,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601845398533,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601953575764,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601910282960,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601873557621,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601929712169,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601873458466,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601917903848,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601919062380,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601919006566,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601792275967,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601928712414,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601928525530,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601863739825,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601932064855,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601855886525,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601739932446,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601927864668,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601915205201,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601911054212,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601900088300,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+11000037015799,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601915961343,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601741332962,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601898572237,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601915258566,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601919009849,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601915794282,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601900245042,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601898728182,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601920892433,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601915973464,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601892146620,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601902684611,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601897969930,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601902636118,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601902965189,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601902187863,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601949104162,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601826680298,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601828091346,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601813451298,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601744869704,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601897935137,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601947539046,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601800577142,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601791363847,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601828076504,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601810380778,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601834446499,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601803442956,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601900475239,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601917907532,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601811482641,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601792030158,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601821907335,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601832964390,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601985760465,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601801074639,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601803177320,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601834713815,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601855776672,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601821831214,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601803049805,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601836164773,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601845286237,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601962660312,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601836105971,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601910871323,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601840722829,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601825869978,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601826664421,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601788581452,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601856252611,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601801729424,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601792012541,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601813481198,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601845412301,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601790630793,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601828346810,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601794333052,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601829024140,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601812033031,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601803137265,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601821866137,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601845285874,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601811113274,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601801807347,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601828494551,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601828691653,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601910427417,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601913582702,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601914103534,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601906116668,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601909423665,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002238296,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601904171359,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601900646662,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601903959966,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601905594310,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601914438925,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601892100485,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601904440625,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601919547610,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601827019545,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601867455228,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601919231873,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601912673084,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601908892905,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601912755240,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601918990933,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601913515944,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601919766862,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601905984920,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601904512737,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601864151704,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601913635526,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601904839187,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601905397492,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601914384956,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601905837685,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601927436445,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601923275422,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601928531639,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601927717715,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601739986280,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601927860419,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601926698448,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601873689737,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601869159878,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601921760216,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601920502402,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601921026434,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601921040785,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601873262003,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601927650530,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601891700697,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601866671446,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601929752197,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601929943493,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601891936960,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601856081492,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601856257811,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601844349699,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601853400447,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601853221502,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601841656297,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601850671583,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601843273710,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601846806689,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601846520989,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601853735472,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601843176279,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601853447630,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601855378287,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601746715105,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601877001483,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601850763355,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601855924010,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601840119611,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601746642616,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601921607668,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601866215959,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601867937135,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601873966006,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601910788495,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601873905210,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601873760903,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601873569868,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601799949520,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601904521759,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601873673585,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601873764402,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601911212016,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601737112223,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601908924933,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601877575521,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601873871209,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002259018,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601926758607,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601785106007,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601853340103,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601811210747,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601740752996,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002235141,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002230366,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002280347,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601722826496,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601840806591,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601910437131,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601887600756,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601873550749,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601779690965,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601947766842,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601947511668,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601801067442,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601800408270,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601912544756,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601821807489,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601913638647,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601914511073,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+11000037065204,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601737361288,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601744914290,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601763835435,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601726359060,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601744310389,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601921687220,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601763875129,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601786199521,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601786259047,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601871114296,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601868963706,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601926232498,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601925563064,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601919810515,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601926135850,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601744279654,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601920903036,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601920499703,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601915152842,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601925194420,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601925647839,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601918160086,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601927603958,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601915173689,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601919197098,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601919118312,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601918091192,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601909481435,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601786265415,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601920798873,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601915996058,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601915356652,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601789416353,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601938927488,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601915232677,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601915571172,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601939165596,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601738996823,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601909004164,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601940011865,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601929168062,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601744762544,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601923388073,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601744712633,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601741394541,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601911110278,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601927405631,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601912181129,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601941108415,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601903067222,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601941425085,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601928880458,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601739991357,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601739988286,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601910781050,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601744839239,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601887500710,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601813222841,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601925301476,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601917771135,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601818269046,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601945271831,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601948802794,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601885987093,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601941195613,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601863987592,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601825048503,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601825886257,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601850680878,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601821815320,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601821793447,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601856260444,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601822526545,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601910355630,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601821740758,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601910480551,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601826181414,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601800561193,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601821764544,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601856213314,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601813702983,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601818153491,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601813288359,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601817393831,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601825980338,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601806235184,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601814976808,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601815051371,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601815098025,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601813476018,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601817238990,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002217397,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601887477519,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002231202,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601944160665,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601898760637,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601744248453,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+10000041434486,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601744700559,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601897981234,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601898324719,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601744454361,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601890096470,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601881118155,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601876791113,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601877161298,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601887668649,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601886986995,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601884136684,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601889753283,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601867984305,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601889146621,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601875647064,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601870700374,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601889690218,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601826710344,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601869179092,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601706477350,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601893946527,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601893691202,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601887781500,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601744822887,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601893788184,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601823490137,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601739881789,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002244266,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601828057456,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601889308460,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601873582329,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601894000682,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601825084574,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601826723323,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601885078190,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601873423393,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601828070173,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601823441385,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601873250726,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601744308822,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601917996815,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601890107544,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601875220976,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601887541345,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601875501929,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601921600741,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601920542010,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601887410803,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601889985792,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601887600790,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601740819552,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601919603107,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601875554060,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601905541796,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601921664527,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601889891042,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601888092229,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601887138452,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601782234642,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002254242,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601911011470,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002212283,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601725142422,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601744356385,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601739874805,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601811261446,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002261249,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002277964,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601769826749,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601812002062,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002253120,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601737358510,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002236207,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002224159,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601807869833,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601853162665,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601705488237,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601769887464,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601744836713,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601744330052,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601785057398,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601744199901,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601723201727,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002303365,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601738483346,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002265434,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002223195,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002308379,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002287369,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002221171,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002255230,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002219243,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601741192114,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601925268145,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601925586212,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601922967709,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601920567282,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601833376279,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601923305070,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601920814865,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601925055965,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601926790324,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601925571782,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601926785723,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601926296514,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601741465007,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601739948389,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601923045501,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601739950285,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601779807406,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601824071267,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601816539047,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601801030550,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601821723866,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601808900180,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601807231366,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601822578563,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601779743800,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601741487053,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601744897664,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+10000041425286,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601761467817,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601706405794,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601744330231,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601771645568,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002160974,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601728600308,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601737130161,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601761554438,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601722880201,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601723222549,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601744950082,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601821877527,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601982282343,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601821858679,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002258204,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+12000002280296,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601744862477,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601869388685,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601866688017,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601811924605,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601771591940,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601962547070,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601915832691,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601781321962,商品状态,,—,否,现有接口（product_query_information draftFirst/trunk、全店圈品接口）均不提供上下架/交易品状态字段；本轮经用户确认因积分限制未采用逐件商详页判定方案（抽样2件见在线下单要素，但未全量判定）。saleType=normal不构成在售或交易品依据。
+1601962493299,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601952293401,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601851587117,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601758933527,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601755359250,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601771665241,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601800994543,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601725130509,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601916033373,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601771701170,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601846220729,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601771675332,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601756100804,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601910339757,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601962560456,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601952574817,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601910380687,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601962779488,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601952107412,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601869243814,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601845398533,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601953575764,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601910282960,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601873557621,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601929712169,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601873458466,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601917903848,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601919062380,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601919006566,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601792275967,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601928712414,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601928525530,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601863739825,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601932064855,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601855886525,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601739932446,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601927864668,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601915205201,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601911054212,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601900088300,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+11000037015799,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601915961343,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601741332962,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601898572237,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601915258566,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601919009849,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601915794282,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601900245042,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601898728182,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601920892433,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601915973464,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601892146620,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601902684611,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601897969930,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601902636118,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601902965189,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601902187863,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601949104162,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601826680298,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601828091346,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601813451298,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601744869704,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601897935137,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601947539046,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601800577142,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601791363847,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601828076504,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601810380778,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601834446499,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601803442956,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601900475239,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601917907532,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601811482641,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601792030158,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601821907335,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601832964390,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601985760465,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601801074639,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601803177320,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601834713815,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601855776672,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601821831214,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601803049805,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601836164773,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601845286237,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601962660312,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601836105971,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601910871323,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601840722829,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601825869978,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601826664421,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601788581452,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601856252611,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601801729424,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601792012541,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601813481198,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601845412301,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601790630793,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601828346810,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601794333052,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601829024140,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601812033031,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601803137265,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601821866137,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601845285874,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601811113274,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601801807347,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601828494551,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601828691653,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601910427417,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601913582702,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601914103534,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601906116668,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601909423665,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002238296,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601904171359,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601900646662,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601903959966,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601905594310,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601914438925,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601892100485,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601904440625,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601919547610,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601827019545,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601867455228,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601919231873,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601912673084,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601908892905,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601912755240,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601918990933,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601913515944,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601919766862,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601905984920,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601904512737,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601864151704,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601913635526,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601904839187,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601905397492,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601914384956,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601905837685,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601927436445,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601923275422,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601928531639,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601927717715,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601739986280,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601927860419,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601926698448,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601873689737,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601869159878,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601921760216,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601920502402,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601921026434,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601921040785,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601873262003,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601927650530,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601891700697,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601866671446,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601929752197,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601929943493,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601891936960,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601856081492,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601856257811,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601844349699,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601853400447,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601853221502,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601841656297,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601850671583,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601843273710,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601846806689,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601846520989,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601853735472,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601843176279,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601853447630,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601855378287,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601746715105,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601877001483,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601850763355,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601855924010,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601840119611,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601746642616,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601921607668,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601866215959,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601867937135,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601873966006,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601910788495,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601873905210,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601873760903,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601873569868,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601799949520,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601904521759,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601873673585,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601873764402,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601911212016,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601737112223,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601908924933,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601877575521,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601873871209,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002259018,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601926758607,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601785106007,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601853340103,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601811210747,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601740752996,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002235141,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002230366,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002280347,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601722826496,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601840806591,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601910437131,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601887600756,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601873550749,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601779690965,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601947766842,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601947511668,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601801067442,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601800408270,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601912544756,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601821807489,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601913638647,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601914511073,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+11000037065204,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601737361288,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601744914290,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601763835435,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601726359060,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601744310389,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601921687220,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601763875129,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601786199521,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601786259047,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601871114296,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601868963706,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601926232498,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601925563064,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601919810515,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601926135850,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601744279654,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601920903036,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601920499703,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601915152842,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601925194420,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601925647839,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601918160086,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601927603958,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601915173689,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601919197098,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601919118312,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601918091192,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601909481435,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601786265415,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601920798873,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601915996058,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601915356652,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601789416353,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601938927488,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601915232677,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601915571172,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601939165596,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601738996823,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601909004164,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601940011865,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601929168062,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601744762544,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601923388073,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601744712633,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601741394541,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601911110278,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601927405631,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601912181129,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601941108415,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601903067222,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601941425085,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601928880458,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601739991357,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601739988286,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601910781050,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601744839239,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601887500710,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601813222841,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601925301476,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601917771135,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601818269046,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601945271831,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601948802794,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601885987093,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601941195613,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601863987592,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601825048503,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601825886257,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601850680878,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601821815320,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601821793447,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601856260444,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601822526545,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601910355630,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601821740758,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601910480551,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601826181414,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601800561193,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601821764544,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601856213314,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601813702983,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601818153491,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601813288359,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601817393831,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601825980338,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601806235184,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601814976808,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601815051371,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601815098025,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601813476018,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601817238990,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002217397,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601887477519,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002231202,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601944160665,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601898760637,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601744248453,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+10000041434486,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601744700559,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601897981234,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601898324719,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601744454361,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601890096470,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601881118155,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601876791113,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601877161298,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601887668649,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601886986995,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601884136684,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601889753283,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601867984305,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601889146621,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601875647064,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601870700374,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601889690218,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601826710344,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601869179092,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601706477350,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601893946527,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601893691202,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601887781500,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601744822887,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601893788184,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601823490137,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601739881789,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002244266,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601828057456,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601889308460,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601873582329,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601894000682,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601825084574,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601826723323,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601885078190,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601873423393,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601828070173,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601823441385,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601873250726,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601744308822,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601917996815,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601890107544,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601875220976,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601887541345,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601875501929,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601921600741,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601920542010,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601887410803,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601889985792,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601887600790,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601740819552,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601919603107,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601875554060,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601905541796,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601921664527,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601889891042,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601888092229,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601887138452,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601782234642,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002254242,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601911011470,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002212283,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601725142422,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601744356385,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601739874805,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601811261446,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002261249,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002277964,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601769826749,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601812002062,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002253120,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601737358510,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002236207,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002224159,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601807869833,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601853162665,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601705488237,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601769887464,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601744836713,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601744330052,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601785057398,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601744199901,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601723201727,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002303365,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601738483346,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002265434,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002223195,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002308379,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002287369,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002221171,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002255230,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002219243,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601741192114,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601925268145,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601925586212,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601922967709,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601920567282,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601833376279,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601923305070,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601920814865,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601925055965,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601926790324,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601925571782,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601926785723,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601926296514,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601741465007,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601739948389,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601923045501,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601739950285,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601779807406,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601824071267,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601816539047,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601801030550,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601821723866,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601808900180,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601807231366,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601822578563,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601779743800,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601741487053,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601744897664,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+10000041425286,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601761467817,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601706405794,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601744330231,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601771645568,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002160974,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601728600308,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601737130161,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601761554438,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601722880201,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601723222549,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601744950082,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601821877527,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601982282343,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601821858679,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002258204,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+12000002280296,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601744862477,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601869388685,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601866688017,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601811924605,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601771591940,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601962547070,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601915832691,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601781321962,中文标题,,—,否,按指令C默认跳过：店铺无中文字段，该项由我方本地翻译单独处理
+1601737361288,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601921687220,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601871114296,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601868963706,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601926232498,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601925563064,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601926135850,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601744279654,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601915152842,整机型号,,raw_export/1601915152842.json basicInfo.attr 键 Model,否,接口Model属性原值='BF'，值形似品类/电池规格而非整机型号，按不臆断原则未视为补齐，原值保留可核对
+1601925647839,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601927603958,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601915173689,整机型号,,raw_export/1601915173689.json basicInfo.attr 键 Model,否,接口Model属性原值='AC'，值形似品类/电池规格而非整机型号，按不臆断原则未视为补齐，原值保留可核对
+1601919197098,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601919118312,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601909481435,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601786265415,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601915996058,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601789416353,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601938927488,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601915232677,整机型号,,raw_export/1601915232677.json basicInfo.attr 键 Model,否,接口Model属性原值='AC'，值形似品类/电池规格而非整机型号，按不臆断原则未视为补齐，原值保留可核对
+1601939165596,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601738996823,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601909004164,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601940011865,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601744762544,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601923388073,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601744712633,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601741394541,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601941108415,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601941425085,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601739991357,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601739988286,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601744839239,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601887500710,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601813222841,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601917771135,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601945271831,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601948802794,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601885987093,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601941195613,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601863987592,整机型号,,raw_export/1601863987592.json basicInfo.attr 键 Model,否,接口Model属性原值='Hand Hydraulic Forklift Pallet Truck'，值形似品类/电池规格而非整机型号，按不臆断原则未视为补齐，原值保留可核对
+1601850680878,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601910355630,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601910480551,整机型号,CSD20,raw_export/1601910480551.json basicInfo.attr 键 Model（接口原值）,是,
+1601826181414,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601887477519,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601744248453,整机型号,,https://www.alibaba.com/product-detail/x_1601744248453.html（2026-11-09 web_fetch实测）,否,店铺未填Model Number，商详页Key attributes区实测亦无该条目
+10000041434486,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601744700559,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601744454361,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601890096470,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601881118155,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601876791113,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601877161298,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601887668649,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601886986995,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601884136684,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601889753283,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601867984305,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601889146621,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601875647064,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601870700374,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601889690218,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601869179092,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601706477350,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601887781500,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601744822887,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601739881789,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+12000002244266,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601889308460,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601873582329,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601885078190,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601873423393,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601873250726,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601744308822,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601917996815,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601890107544,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601875220976,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601887541345,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601875501929,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601921600741,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601920542010,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601887410803,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601889985792,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601887600790,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601740819552,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601919603107,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601875554060,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601921664527,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601889891042,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601888092229,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601887138452,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+12000002254242,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+12000002212283,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601725142422,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601744356385,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601739874805,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601811261446,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+12000002277964,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601769826749,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601812002062,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+12000002253120,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+12000002236207,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+12000002224159,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601807869833,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601853162665,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601705488237,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601769887464,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601744836713,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601744330052,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601785057398,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601744199901,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+12000002303365,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601738483346,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+12000002265434,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+12000002223195,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+12000002308379,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+12000002287369,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+12000002221171,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+12000002219243,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601741192114,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601925586212,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601833376279,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601926790324,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601925571782,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601926785723,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601926296514,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601741465007,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601739948389,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601923045501,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601739950285,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601779807406,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601816539047,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601779743800,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601744897664,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601761467817,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601706405794,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601744330231,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601771645568,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+12000002160974,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601737130161,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601761554438,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601723222549,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601821877527,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601982282343,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601821858679,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+12000002258204,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601744862477,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601869388685,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601811924605,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601771591940,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601962547070,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601781321962,整机型号,,—,否,用户本轮指示跳过商详页抓取（积分限制）；接口数据raw_export该商品无型号类属性；两件商详页实测显示属性区与接口数据源一致，店铺未填型号在商详页出现的概率低。
+1601744248453,价格,"$2,270.12-2,417.76（商详页区间显示价，以USD计；MOQ 1 piece）",https://www.alibaba.com/product-detail/x_1601744248453.html（2026-11-09 web_fetch实测USD显示）,是,
+1601741465007,价格,,"https://www.alibaba.com/product-detail/x_1601741465007.html（两语区实测：513,62-686,64 € / 1 516,16-2 026,89 ₾）；raw_export/orig_1601741465007.json（trunk口径无价）",否,二次核实仍无原币价格数据：接口draftFirst与trunk两口径均不返回价格；商详页仅显示平台按访客地区折算的展示价，无原币价可录（不填折算价/估价）

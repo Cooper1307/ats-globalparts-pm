@@ -1,0 +1,334 @@
+
+[2026-11-09T11:53:38] START: python config_sync.py --watch
+[2026-11-09 11:53:38] watch daemon (3s) ... Ctrl+C to stop
+[2026-11-09 11:53:38] === config_sync started ===
+[2026-11-09 11:53:38] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:53:38] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:53:38] === done: 2 mirrors updated ===
+
+[2026-11-09 11:53:41] === config_sync started ===
+[2026-11-09 11:53:41] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:53:41] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:53:41] === done: 2 mirrors updated ===
+
+[2026-11-09 11:53:44] === config_sync started ===
+[2026-11-09 11:53:44] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:53:44] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:53:44] === done: 2 mirrors updated ===
+
+[2026-11-09 11:53:47] === config_sync started ===
+[2026-11-09 11:53:47] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:53:47] [Mirror] -> foreign_trade: D:\MyData\projects\01-[2026-11-09 11:53:47] === config_sync started ===
+[2026-11-09 11:53:47] === done: 0 mirrors updated ===
+
+[2026-11-09 11:53:50] === config_sync started ===
+[2026-11-09 11:53:50] === done: 0 mirrors updated ===
+
+[2026-11-09 11:53:53] === config_sync started ===
+[2026-11-09 11:53:53] === done: 0 mirrors updated ===
+
+[2026-11-09 11:53:56] === config_sync started ===
+[2026-11-09 11:53:56] === done: 0 mirrors updated ===
+
+[2026-11-09 11:53:59] === config_sync started ===
+[2026-11-09 11:53:59] === done: 0 mirrors updated ===
+
+[2026-11-09 11:54:02] === config_sync started ===
+[2026-11-09 11:54:02] === done: 0 mirrors updated ===
+
+[2026-11-09 11:54:05] === config_sync started ===
+[2026-11-09 11:54:05] === done: 0 mirrors updated ===
+
+[2026-11-09 11:54:08] === config_sync started ===
+[2026-11-09 11:54:08] === done: 0 mirrors updated ===
+
+[2026-11-09 11:54:11] === config_sync started ===
+[2026-11-09 11:54:11] === done: 0 mirrors updated ===
+
+[2026-11-09 11:54:14] === config_sync started ===
+[2026-11-09 11:54:14] === done: 0 mirrors updated ===
+
+[2026-11-09 11:54:17] === config_sync started ===
+[2026-11-09 11:54:17] === done: 0 mirrors updated ===
+
+[2026-11-09 11:54:20] === config_sync started ===
+[2026-11-09 11:54:20] === done: 0 mirrors updated ===
+
+[2026-11-09 11:54:23] === config_sync started ===
+[2026-11-09 11:54:23] === done: 0 mirrors updated ===
+
+[2026-11-09 11:54:26] === config_sync started ===
+[2026-11-09 11:54:26] === done: 0 mirrors updated ===
+
+[2026-11-09 11:54:29] === config_sync started ===
+[2026-11-09 11:54:29] === done: 0 mirrors updated ===
+
+[2026-11-09 11:54:32] === config_sync started ===
+[2026-11-09 11:54:32] === done: 0 mirrors updated ===
+
+[2026-11-09 11:54:35] === config_sync started ===
+[2026-11-09 11:54:35] === done: 0 mirrors updated ===
+
+[2026-11-09 11:54:38] === config_sync started ===
+[2026-11-09 11:54:38] === done: 0 mirrors updated ===
+
+[2026-11-09 11:54:41] === config_sync started ===
+[2026-11-09 11:54:41] === done: 0 mirrors updated ===
+
+[2026-11-09 11:54:44] === config_sync started ===
+[2026-11-09 11:54:44] === done: 0 mirrors updated ===
+
+[2026-11-09 11:54:47] === config_sync started ===
+[2026-11-09 11:54:47] === done: 0 mirrors updated ===
+
+[2026-11-09 11:54:50] === config_sync started ===
+[2026-11-09 11:54:50] === done: 0 mirrors updated ===
+
+[2026-11-09 11:54:53] === config_sync started ===
+[2026-11-09 11:54:53] === done: 0 mirrors updated ===
+
+[2026-11-09 11:54:56] === config_sync started ===
+[2026-11-09 11:54:56] === done: 0 mirrors updated ===
+
+[2026-11-09 11:54:59] === config_sync started ===
+[2026-11-09 11:54:59] === done: 0 mirrors updated ===
+
+[2026-11-09 11:55:02] === config_sync started ===
+[2026-11-09 11:55:02] === done: 0 mirrors updated ===
+
+[2026-11-09 11:55:05] === config_sync started ===
+[2026-11-09 11:55:05] === done: 0 mirrors updated ===
+
+[2026-11-09 11:55:08] === config_sync started ===
+[2026-11-09 11:55:08] === done: 0 mirrors updated ===
+
+[2026-11-09 11:55:11] === config_sync started ===
+[2026-11-09 11:55:11] === done: 0 mirrors updated ===
+
+[2026-11-09 11:55:14] === config_sync started ===
+[2026-11-09 11:55:15] === done: 0 mirrors updated ===
+
+[2026-11-09 11:55:18] === config_sync started ===
+[2026-11-09 11:55:18] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:55:18] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:55:18] === done: 2 mirrors updated ===
+
+[2026-11-09 11:55:21] === config_sync started ===
+[2026-11-09 11:55:21] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:55:21] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:55:21] === done: 2 mirrors updated ===
+
+[2026-11-09 11:55:24] === config_sync started ===
+[2026-11-09 11:55:24] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:55:24] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:55:24] === done: 2 mirrors updated ===
+
+[2026-11-09 11:55:27] === config_sync started ===
+[2026-11-09 11:55:27] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:55:27] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:55:27] === done: 2 mirrors updated ===
+
+[2026-11-09 11:55:30] === config_sync started ===
+[2026-11-09 11:55:30] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:55:30] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:55:30] === done: 2 mirrors updated ===
+
+[2026-11-09 11:55:33] === config_sync started ===
+[2026-11-09 11:55:33] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:55:33] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:55:33] === done: 2 mirrors updated ===
+
+[2026-11-09 11:55:36] === config_sync started ===
+[2026-11-09 11:55:36] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:55:36] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:55:36] === done: 2 mirrors updated ===
+
+[2026-11-09 11:55:39] === config_sync started ===
+[2026-11-09 11:55:39] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:55:39] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:55:39] === done: 2 mirrors updated ===
+
+[2026-11-09 11:55:42] === config_sync started ===
+[2026-11-09 11:55:42] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:55:42] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:55:42] === done: 2 mirrors updated ===
+
+[2026-11-09 11:55:45] === config_sync started ===
+[2026-11-09 11:55:45] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:55:45] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:55:45] === done: 2 mirrors updated ===
+
+[2026-11-09 11:55:48] === config_sync started ===
+[2026-11-09 11:55:48] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:55:48] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:55:48] === done: 2 mirrors updated ===
+
+[2026-11-09 11:55:51] === config_sync started ===
+[2026-11-09 11:55:51] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:55:51] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:55:51] === done: 2 mirrors updated ===
+
+[2026-11-09 11:55:54] === config_sync started ===
+[2026-11-09 11:55:54] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:55:54] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:55:54] === done: 2 mirrors updated ===
+
+[2026-11-09 11:55:57] === config_sync started ===
+[2026-11-09 11:55:57] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:55:57] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:55:57] === done: 2 mirrors updated ===
+
+[2026-11-09 11:56:00] === config_sync started ===
+[2026-11-09 11:56:00] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:56:00] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:56:00] === done: 2 mirrors updated ===
+
+[2026-11-09 11:56:03] === config_sync started ===
+[2026-11-09 11:56:03] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:56:03] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:56:03] === done: 2 mirrors updated ===
+
+[2026-11-09 11:56:06] === config_sync started ===
+[2026-11-09 11:56:06] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:56:06] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:56:06] === done: 2 mirrors updated ===
+
+[2026-11-09 11:56:09] === config_sync started ===
+[2026-11-09 11:56:09] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:56:09] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:56:09] === done: 2 mirrors updated ===
+
+[2026-11-09 11:56:12] === config_sync started ===
+[2026-11-09 11:56:12] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:56:12] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:56:12] === done: 2 mirrors updated ===
+
+= done: 2 mirrors updated ===
+
+[2026-11-09 11:56:04] === config_sync started ===
+[2026-11-09 11:56:04] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:56:04] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:56:04] === done: 2 mirrors updated ===
+
+[2026-11-09 11:56:07] === config_sync started ===
+[2026-11-09 11:56:07] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:56:07] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:56:07] === done: 2 mirrors updated ===
+
+[2026-11-09 11:56:10] === config_sync started ===
+[2026-11-09 11:56:10] === done: 0 mirrors updated ===
+
+[2026-11-09 11:56:13] === config_sync started ===
+[2026-11-09 11:56:13] === done: 0 mirrors updated ===
+
+44] === config_sync started ===
+[2026-11-09 11:55:44] === done: 0 mirrors updated ===
+
+[2026-11-09 11:55:47] === config_sync started ===
+[2026-11-09 11:55:47] === done: 0 mirrors updated ===
+
+[2026-11-09 11:55:50] === config_sync started ===
+[2026-11-09 11:55:50] === done: 0 mirrors updated ===
+
+[2026-11-09 11:55:53] === config_sync started ===
+[2026-11-09 11:55:53] === done: 0 mirrors updated ===
+
+[2026-11-09 11:55:56] === config_sync started ===
+[2026-11-09 11:55:56] === done: 0 mirrors updated ===
+
+[2026-11-09 11:55:59] === config_sync started ===
+[2026-11-09 11:55:59] === done: 0 mirrors updated ===
+
+[2026-11-09 11:56:02] === config_sync started ===
+[2026-11-09 11:56:02] === done: 0 mirrors updated ===
+
+[2026-11-09 11:56:05] === config_sync started ===
+[2026-11-09 11:56:05] === done: 0 mirrors updated ===
+
+[2026-11-09 11:56:08] === config_sync started ===
+[2026-11-09 11:56:08] === done: 0 mirrors updated ===
+
+[2026-11-09 11:56:11] === config_sync started ===
+[2026-11-09 11:56:11] === done: 0 mirrors updated ===
+
+[2026-11-09 11:56:14] === config_sync started ===
+[2026-11-09 11:56:14] === done: 0 mirrors updated ===
+
+rted ===
+[2026-11-09 11:55:54] === done: 0 mirrors updated ===
+
+[2026-11-09 11:55:57] === config_sync started ===
+[2026-11-09 11:55:57] === done: 0 mirrors updated ===
+
+[2026-11-09 11:56:00] === config_sync started ===
+[2026-11-09 11:56:00] === done: 0 mirrors updated ===
+
+[2026-11-09 11:56:03] === config_sync started ===
+[2026-11-09 11:56:03] === done: 0 mirrors updated ===
+
+[2026-11-09 11:56:06] === config_sync started ===
+[2026-11-09 11:56:06] === done: 0 mirrors updated ===
+
+[2026-11-09 11:56:09] === config_sync started ===
+[2026-11-09 11:56:10] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:56:10] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:56:10] === done: 2 mirrors updated ===
+
+[2026-11-09 11:56:13] === config_sync started ===
+[2026-11-09 11:56:13] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:56:13] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:56:13] === done: 2 mirrors updated ===
+
+ccio\config\machine-config.json
+[2026-11-09 11:55:44] === done: 2 mirrors updated ===
+
+[2026-11-09 11:55:47] === config_sync started ===
+[2026-11-09 11:55:47] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:55:47] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:55:47] === done: 2 mirrors updated ===
+
+[2026-11-09 11:55:50] === config_sync started ===
+[2026-11-09 11:55:50] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:55:50] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:55:50] === done: 2 mirrors updated ===
+
+[2026-11-09 11:55:53] === config_sync started ===
+[2026-11-09 11:55:53] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:55:53] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:55:53] === done: 2 mirrors updated ===
+
+[2026-11-09 11:55:56] === config_sync started ===
+[2026-11-09 11:55:56] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:55:56] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:55:56] === done: 2 mirrors updated ===
+
+[2026-11-09 11:55:59] === config_sync started ===
+[2026-11-09 11:55:59] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:55:59] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:55:59] === done: 2 mirrors updated ===
+
+[2026-11-09 11:56:02] === config_sync started ===
+[2026-11-09 11:56:02] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:56:02] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:56:02] === done: 2 mirrors updated ===
+
+[2026-11-09 11:56:05] === config_sync started ===
+[2026-11-09 11:56:05] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:56:05] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:56:05] === done: 2 mirrors updated ===
+
+[2026-11-09 11:56:08] === config_sync started ===
+[2026-11-09 11:56:08] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:56:08] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:56:08] === done: 2 mirrors updated ===
+
+[2026-11-09 11:56:11] === config_sync started ===
+[2026-11-09 11:56:11] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:56:11] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:56:11] === done: 2 mirrors updated ===
+
+[2026-11-09 11:56:14] === config_sync started ===
+[2026-11-09 11:56:14] [Mirror] -> ats_site: D:\MyData\projects\02_独立站\.accio\config\machine-config.json
+[2026-11-09 11:56:14] [Mirror] -> foreign_trade: D:\MyData\projects\01-活跃项目\07_外贸业务\.accio\config\machine-config.json
+[2026-11-09 11:56:14] === done: 2 mirrors updated ===
+

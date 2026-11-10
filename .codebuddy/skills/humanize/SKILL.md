@@ -28,9 +28,11 @@ metadata:
 | 文本语言 | 加载文件 |
 | --- | --- |
 | 中文 | `humanizer-zh.md` |
-| 英文 | `humanizer-en.md` |
 
-先 `read_file` 取对应文件，按其中的**完整模式清单**（英文 29 项 / 中文速查）逐条扫描与改写。两个文件是上游 MIT 原文，保留其 frontmatter 作为出处凭证，不要改写其内容。
+本工作区（atsglobalparts 独立站）对外产出**只有中文**，故**只加载 `humanizer-zh.md`**；
+英文参考 `humanizer-en.md` 已移出本技能目录归档（见 `定稿/历史plan/skills_backup/`），不在默认加载路径内。
+
+`read_file` 取 `humanizer-zh.md`，按其中的**完整模式清单**逐条扫描与改写。该文件是上游 MIT 原文，保留其 frontmatter 作为出处凭证，不要改写其内容。
 
 ## 3. 核心流程
 

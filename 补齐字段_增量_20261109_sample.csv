@@ -1,0 +1,5 @@
+阿里商品ID,字段类别,补齐值,来源,是否补齐,未补齐原因
+1601741465007,商品状态,"在线（商详页可访问；含 ""Select now"" 下单入口、MOQ、交期表、Secure payments/退款保障，符合支持在线下单的交易品特征）","https://www.alibaba.com/product-detail/x_1601741465007.html（2026-11-09 web_fetch 实测，英文页面正文含上述要素）",是,
+1601741465007,中文标题,,—,否,按指令该项由我方本地翻译处理，执行方未处理
+1601741465007,整机型号,,"https://www.alibaba.com/product-detail/x_1601741465007.html Key attributes 区（波兰语区EUR版+英语区GEL版两次实测均核对）",否,店铺未填Model Number属性，商详页规格参数区亦无Model Number字段
+1601741465007,价格,,"https://www.alibaba.com/product-detail/x_1601741465007.html（实测两语区显示 513,62-686,64 € / 1 516,16-2 026,89 ₾，均为平台按访客地区折算的展示价）",否,二次核实仍无原币(USD)价格数据：接口draftFirst与trunk两口径均不返回价格，商详页仅提供平台折算币种展示价，无原币价可录
