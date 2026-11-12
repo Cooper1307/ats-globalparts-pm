@@ -111,10 +111,14 @@ def connect(user, pwd):
             f.close()
         except Exception:
             pass
+        reply = server_reply(e)
         say('=== 1. 连接失败 ===')
         say('  卡在哪一步: %s' % stage)
         say('  错误类型: %s' % type(e).__name__)
-        say('  服务器回复: %s' % server_reply(e))
+        say('  服务器回复: %s' % reply)
+        say('  送出的口令长度: %d 个字符（不显示内容，用来核对有没有被吞字）' % len(pwd))
+        if '530' in reply:
+            say('  530 说明加密通道已通、服务器只是不认这组账号口令。多半是口令本身，或粘贴时被吞了字符。')
         say('  说明: 这是服务器明确回的拒绝，连接本身是通的，不是网络断了。')
         say('  可先查: 账号口令是否原样、当前公网 IP 是否在白名单、服务器是否支持 AUTH TLS。')
         say('  本脚本不自动改用明文 21，避免口令裸传。')
