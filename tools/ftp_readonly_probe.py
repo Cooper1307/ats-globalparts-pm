@@ -126,7 +126,7 @@ def connect(user, pwd):
 
 
 def probe(f):
-    """只读命令白名单。wp-config.php 只看库名/表前缀这两个键是否存在，值一律隐去。"""
+    """只读命令白名单。顶层没看到关键文件时，自动深入一层目录再列（仍只读）。"""
     say('=== 2. 当前目录与顶层条目（只读） ===')
     try:
         say('  PWD = ' + f.pwd())
@@ -144,16 +144,59 @@ def probe(f):
             return
     say('  顶层条目数 = %d' % len(entries))
     names = []
+    subdirs = []
     for row in entries[:60]:
         # MLSD 形如 "type=dir; ...; public_html"，NLST 直接是名字
-        tail = row.split(';')[-1].strip() if ';' in row else row.strip()
+        parts = [p.strip() for p in row.split(';') if p.strip()]
+        tail = parts[-1].strip() if ';' in row else row.strip()
         names.append(tail)
+        if parts and parts[0].lower().startswith('type=dir') and tail not in ('.', '..'):
+            subdirs.append(tail)
         say('   ' + tail[:70])
+
+    # 顶层没看到 WordPress 关键文件时，深入一层目录再列一次（仍只读，不递归多层）
+    if not any(w in ' '.join(names) for w in ('wp-config.php', 'wp-content')):
+        say('=== 2.1 顶层未见 WordPress 文件，深入一层目录（只读） ===')
+        for d in subdirs[:3]:
+            try:
+                f.cwd(d)
+                say('  进入 %s 后 PWD = %s' % (d, f.pwd()))
+                sub = []
+                try:
+                    f.retrlines('MLSD', sub.append)
+                except (error_perm, error_temp):
+                    sub = f.nlst()
+                say('  条目数 = %d' % len(sub))
+                for row in sub[:40]:
+                    tail = row.split(';')[-1].strip() if ';' in row else row.strip()
+                    names.append(tail)
+                    say('   ' + tail[:70])
+                # 本层若只见 public_html 而未见 wp-content，再进 public_html 列一次（仍只读）
+                if any('public_html' in r for r in sub) and not any('wp-content' in r for r in sub):
+                    try:
+                        f.cwd('public_html')
+                        say('  进入 public_html 后 PWD = %s' % f.pwd())
+                        sub2 = []
+                        try:
+                            f.retrlines('MLSD', sub2.append)
+                        except (error_perm, error_temp):
+                            sub2 = f.nlst()
+                        say('  条目数 = %d' % len(sub2))
+                        for row in sub2[:40]:
+                            tail = row.split(';')[-1].strip() if ';' in row else row.strip()
+                            names.append(tail)
+                            say('   ' + tail[:70])
+                        f.cwd('..')
+                    except Exception as e:
+                        say('  进入 public_html 失败: %s' % type(e).__name__)
+                f.cwd('..')
+            except Exception as e:
+                say('  进入 %s 失败: %s' % (d, type(e).__name__))
 
     say('=== 3. 关键文件是否存在（不读取内容） ===')
     want = ['public_html', 'wp-config.php', 'wp-content', 'wp-admin', 'wp-includes']
     for w in want:
-        say('  %-16s %s' % (w, '在' if any(w in n for n in names) else '未见于顶层'))
+        say('  %-16s %s' % (w, '在' if any(w in n for n in names) else '未见于已列目录'))
 
     say('=== 4. 身份核对（只读，值隐去） ===')
     say('  预期线上首页标题 = Home Tools - My WordPress')

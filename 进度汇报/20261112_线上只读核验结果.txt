@@ -1,0 +1,71 @@
+线上只读核验结果（本机运行生成）
+只列目录，凭据不入库，站点零写入。
+
+=== 0. DNS 与端口（零凭据） ===
+  解析到 198.18.0.192
+  注意: 命中 198.18.0.0/15 保留网段，本机可能有代理或虚拟网卡接管流量。
+  端口通不等于对端就是我们的线上站，下面列目录时再核对身份。
+  端口 22   SSH/SFTP     OPEN
+  端口 990  FTPS 隐式      OPEN
+  端口 21   FTP          OPEN
+  注: 2026-11-12 两次实测，保留网段下 22/990 假性 OPEN，真实公网 IP 下均未连通；
+      21 是唯一稳定通的端口，加密靠 AUTH TLS 升级。
+=== 1. 连接 ===
+  方式: 21 端口 + AUTH TLS 显式加密，数据通道加密
+  欢迎语: 220-########################################################## 220-Please upload your web files to the public_html direc
+=== 2. 当前目录与顶层条目（只读） ===
+  PWD = /
+  顶层条目数 = 3
+   atsglobalparts.com
+   .
+   ..
+=== 2.1 顶层未见 WordPress 文件，深入一层目录（只读） ===
+  进入 atsglobalparts.com 后 PWD = /atsglobalparts.com
+  条目数 = 6
+   logs
+   webstats
+   .
+   public_html
+   atsglobalparts.com.zip
+   ..
+  进入 public_html 后 PWD = /atsglobalparts.com/public_html
+  条目数 = 26
+   wp-activate.php
+   wp-content
+   wp-admin
+   wp-blog-header.php
+   .htaccess
+   .well-known
+   index.php
+   wp-settings.php
+   php_errorlog
+   wp-config.php
+   wp-links-opml.php
+   wp-comments-post.php
+   wp-login.php
+   wp-mail.php
+   wp-load.php
+   .
+   wp-config-sample.php
+   readme.html
+   Default.html
+   license.txt
+   wp-signup.php
+   xmlrpc.php
+   wp-cron.php
+   wp-trackback.php
+   wp-includes
+   ..
+=== 3. 关键文件是否存在（不读取内容） ===
+  public_html      在
+  wp-config.php    在
+  wp-content       在
+  wp-admin         在
+  wp-includes      在
+=== 4. 身份核对（只读，值隐去） ===
+  预期线上首页标题 = Home Tools - My WordPress
+  预期本地首页标题 = Home - ATS INTERNATIONAL TRADING
+  两者不同即说明线上仍是交付时的旧站，本地改造尚未同步。
+  wp-config.php 的库名与表前缀仅在登录后本机查看，本脚本不读取、不打印其值。
+=== 5. 本次只做了列目录，未上传、未下载、未删除、未改名 ===
+PROBE_DONE
