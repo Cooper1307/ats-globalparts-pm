@@ -1,0 +1,41 @@
+线上文件 SIZE 核对（本机运行生成）
+只取大小不读内容，凭据不入库，站点零写入。
+
+线上文件 SIZE 核对（2026-11-12，只读，未读取任何文件内容）
+
+=== 0. 本地交付包 ===
+  本地 交付包 atsglobalparts.com.zip = 166515701 字节
+
+=== 1. 连接 ===
+  21 + AUTH TLS 登录成功（口令不显示）
+
+=== 2. 站点根 /atsglobalparts.com ===
+  --- /atsglobalparts.com ---
+  atsglobalparts.com.zip   线上=166515701  本地=166515701  同
+
+=== 3. 网页目录 /atsglobalparts.com/public_html ===
+  --- /atsglobalparts.com/public_html ---
+  wp-config.php            线上=3634       本地=3781       线上小
+  index.php                线上=405        本地=405        同
+  wp-settings.php          线上=33152      本地=33152      同
+  wp-load.php              线上=3937       本地=3937       同
+  wp-login.php             线上=52536      本地=52536      同
+  wp-cron.php              线上=5617       本地=5617       同
+  readme.html              线上=7407       本地=7407       同
+  xmlrpc.php               线上=3205       本地=3205       同
+  wp-config-sample.php     线上=3339       本地=3339       同
+  license.txt              线上=19903      本地=19903      同
+
+=== 4. wp-content 顶层（只列一层，不递归） ===
+  条目数 = 8
+   languages
+   upgrade
+   index.php
+   uploads
+   .
+   plugins
+   themes
+   ..
+
+=== 5. 本次只做了列目录与取大小，未上传、未下载、未删除、未改名 ===
+SIZE_DONE
