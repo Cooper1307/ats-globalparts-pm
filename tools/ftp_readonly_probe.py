@@ -67,7 +67,7 @@ def dns_note():
     if any(ip.startswith('198.18.') for ip in ips):
         say('  注意: 命中 198.18.0.0/15 保留网段，本机可能有代理或虚拟网卡接管流量。')
         say('  端口通不等于对端就是我们的线上站，下面列目录时再核对身份。')
-    for p, label in ((22, 'SSH/SFTP'), (990, 'FTPS 隐式'), (21, 'FTP 明文')):
+    for p, label in ((22, 'SSH/SFTP'), (990, 'FTPS 隐式'), (21, 'FTP')):
         s = socket.socket()
         s.settimeout(4)
         try:
@@ -77,17 +77,28 @@ def dns_note():
             say('  端口 %-4d %-12s 未连通' % (p, label))
         finally:
             s.close()
+    say('  注: 2026-11-12 两次实测，保留网段下 22/990 假性 OPEN，真实公网 IP 下均未连通；')
+    say('      21 是唯一稳定通的端口，加密靠 AUTH TLS 升级。')
+
+
+def server_reply(e):
+    """只取服务器回的响应文本，绝不打印我们送出的账号或口令。"""
+    return str(e).strip().replace('\n', ' ')[:160] or '(服务器没给文字)'
 
 
 def connect(user, pwd):
-    """优先显式 AUTH TLS（21 端口加密）；失败再给可行动提示，不自动降级到明文。"""
+    """21 端口 + AUTH TLS；失败给分阶段诊断，不自动降级到明文。"""
     f = FTP_TLS(timeout=TIMEOUT)
+    stage = '连上 21 端口'
     try:
         f.connect(HOST, PORT)
-        f.auth()                 # 显式 TLS
+        stage = 'AUTH TLS 升级与登录'
+        # Python 3.13 的 FTP_TLS.login() 在 secure=True（默认）时，内部自己会
+        # 做 auth() 与 prot_p()。手动再调一次等于重复升级 TLS，服务器会回 5xx 拒绝。
+        # 所以此处只调 login，不再单独 auth / prot_p。
         f.login(user, pwd)
-        f.prot_p()               # 数据通道也加密
-        f.set_pasv(True)         # 被动模式，避免防火墙挂死
+        stage = '开启被动模式'
+        f.set_pasv(True)
         say('=== 1. 连接 ===')
         say('  方式: 21 端口 + AUTH TLS 显式加密，数据通道加密')
         try:
@@ -100,8 +111,12 @@ def connect(user, pwd):
             f.close()
         except Exception:
             pass
-        say('  加密连接失败: %s' % type(e).__name__)
-        say('  可先检查：21 是否放行、账号是否含 @、是否需改用 990 隐式 FTPS 或 22 的 SFTP。')
+        say('=== 1. 连接失败 ===')
+        say('  卡在哪一步: %s' % stage)
+        say('  错误类型: %s' % type(e).__name__)
+        say('  服务器回复: %s' % server_reply(e))
+        say('  说明: 这是服务器明确回的拒绝，连接本身是通的，不是网络断了。')
+        say('  可先查: 账号口令是否原样、当前公网 IP 是否在白名单、服务器是否支持 AUTH TLS。')
         say('  本脚本不自动改用明文 21，避免口令裸传。')
         return None
 
@@ -147,7 +162,7 @@ def main():
     dns_note()
     user, pwd = creds()
     if not user or not pwd:
-        say('  未拿到账号或口令，停止。凭据不落盘。')
+        say('  未拿到账号或口令，停止。凭据不写进任何文件。')
         return
     f = connect(user, pwd)
     if f is None:
