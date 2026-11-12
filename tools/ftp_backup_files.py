@@ -301,22 +301,26 @@ def main():
     if _pending:
         _stat['stopped'] = '还有 %d 个目录没列完，可再跑一次接着列' % len(_pending)
     say('')
-    say('=== 开始下载差异文件（单独连接） ===')
-    f = None
-    try:
-        f = open_ftp(user, pwd)
-        download_diffs(f)
-    except Exception as e:
-        say('  下载阶段连接失败: %s %s' % (type(e).__name__, str(e).strip()[:90]))
-    finally:
-        if f is not None:
-            try:
-                f.quit()
-            except Exception:
+    if MODE == 'download':
+        say('=== 开始下载差异文件（单独连接） ===')
+        f = None
+        try:
+            f = open_ftp(user, pwd)
+            download_diffs(f)
+        except Exception as e:
+            say('  下载阶段连接失败: %s %s' % (type(e).__name__, str(e).strip()[:90]))
+        finally:
+            if f is not None:
                 try:
-                    f.close()
+                    f.quit()
                 except Exception:
-                    pass
+                    try:
+                        f.close()
+                    except Exception:
+                        pass
+    else:
+        say('=== scan 模式：本次只列清单，不执行下载 ===')
+        say('  要下载差异文件，设 ATS_BACKUP_MODE=download 再跑一次。')
     write_outputs()
     print('OUT_DOC=' + OUT_DOC)
 
