@@ -36,6 +36,133 @@ wp_set_current_user( 1 );
 // 只对本次命令行导入放行外部主机；不改站点配置、不写进主题或 wp-config。
 add_filter( 'http_request_host_is_external', '__return_true' );
 
+// ---------------------------------------------------------------------------
+// 图片判重：同一张图已经在媒体库里，就不再联网下载
+//
+// 为什么需要：WooCommerce 自带导入器只按 _wc_attachment_source 精确比对来源网址，
+// 同一张图换个网址、或者只给了文件名，就会被当成新图再下一次。11-13 只读盘点发现
+// 媒体库里已有 11 组同名重复附件，就是这么来的。
+//
+// 做法：先给本次命令行导入建一份「已有附件索引」，再把每行数据里认得出来的图片网址
+// 换成本站附件地址。核心导入器见到本站地址就按已存文件复用，不联网下载。
+// 精确来源网址优先，其次按文件名；都没认出来才保持原网址，让核心正常下载新图。
+// dry 模式只打印统计，real 模式才挂上替换。
+// ---------------------------------------------------------------------------
+
+function ats_dedup_url_key( $s ) {
+    $s = trim( (string) $s );
+    $q = strpos( $s, '?' );
+    if ( $q !== false ) { $s = substr( $s, 0, $q ); }
+    return strtolower( rtrim( $s, '/' ) );
+}
+
+function ats_dedup_name_key( $s ) {
+    $s = trim( (string) $s );
+    $q = strpos( $s, '?' );
+    if ( $q !== false ) { $s = substr( $s, 0, $q ); }
+    $s = strtolower( basename( $s ) );
+    return preg_replace( '/-\d+x\d+(?=\.[a-z0-9]+$)/i', '', $s );
+}
+
+function ats_dedup_index() {
+    global $wpdb;
+    static $index = null;
+    if ( $index !== null ) { return $index; }
+
+    $index = array( 'by_url' => array(), 'by_name' => array(), 'attachments' => 0 );
+    $rows  = $wpdb->get_results(
+        "SELECT p.ID AS id, pm.meta_key AS k, pm.meta_value AS v
+         FROM {$wpdb->posts} p
+         JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID
+         WHERE p.post_type = 'attachment'
+           AND pm.meta_key IN ( '_wc_attachment_source', '_wp_attached_file' )",
+        ARRAY_A
+    );
+
+    $att = array();
+    foreach ( (array) $rows as $r ) {
+        $id = (int) $r['id'];
+        if ( ! isset( $att[ $id ] ) ) { $att[ $id ] = array( 'src' => '', 'file' => '' ); }
+        if ( $r['k'] === '_wc_attachment_source' ) { $att[ $id ]['src'] = $r['v']; }
+        else { $att[ $id ]['file'] = $r['v']; }
+    }
+    $index['attachments'] = count( $att );
+
+    $uploads = wp_upload_dir( null, false );
+    $baseurl = rtrim( $uploads['baseurl'], '/' ) . '/';
+
+    // 同名冲突取 ID 最小的那份（最早导入的原件），避免把新图指到重复副本上
+    $ids = array_keys( $att );
+    sort( $ids, SORT_NUMERIC );
+    foreach ( $ids as $id ) {
+        $a = $att[ $id ];
+        if ( $a['file'] === '' ) { continue; }
+        $local = $baseurl . ltrim( $a['file'], '/' );
+        if ( $a['src'] !== '' ) {
+            $uk = ats_dedup_url_key( $a['src'] );
+            if ( ! isset( $index['by_url'][ $uk ] ) ) {
+                $index['by_url'][ $uk ] = array( 'id' => $id, 'local' => $local );
+            }
+        }
+        $nk = ats_dedup_name_key( $a['file'] );
+        if ( ! isset( $index['by_name'][ $nk ] ) ) {
+            $index['by_name'][ $nk ] = array( 'id' => $id, 'local' => $local );
+        }
+    }
+    return $index;
+}
+
+function ats_dedup_row( $data, &$stats ) {
+    $index = ats_dedup_index();
+    foreach ( array( 'raw_image_id', 'raw_gallery_image_ids' ) as $field ) {
+        if ( ! isset( $data[ $field ] ) ) { continue; }
+        $is_single = ( $field === 'raw_image_id' );
+        $vals = $is_single
+            ? array( $data[ $field ] )
+            : ( is_array( $data[ $field ] ) ? $data[ $field ] : array() );
+        $out = array();
+        foreach ( $vals as $v ) {
+            $v = trim( (string) $v );
+            if ( $v === '' ) { $out[] = $v; continue; }
+            $uk = ats_dedup_url_key( $v );
+            $nk = ats_dedup_name_key( $v );
+            $hit = null;
+            $how = '';
+            if ( isset( $index['by_url'][ $uk ] ) ) {
+                $hit = $index['by_url'][ $uk ]; $how = 'url';
+            } elseif ( isset( $index['by_name'][ $nk ] ) ) {
+                $hit = $index['by_name'][ $nk ]; $how = 'name';
+            }
+            if ( $hit ) {
+                $out[] = $hit['local'];
+                $stats['reuse']++;
+                $stats[ $how ]++;
+                if ( count( $stats['samples'] ) < 8 ) {
+                    $stats['samples'][] = $how . ' | ' . basename( $v ) . ' -> #' . $hit['id'];
+                }
+            } else {
+                $out[] = $v;
+                $stats['download']++;
+            }
+        }
+        $data[ $field ] = $is_single ? ( $out ? $out[0] : '' ) : $out;
+    }
+    return $data;
+}
+
+function ats_dedup_stats_init() {
+    return array( 'reuse' => 0, 'url' => 0, 'name' => 0, 'download' => 0, 'samples' => array() );
+}
+
+function ats_dedup_print( $stats, $prefix ) {
+    $idx = ats_dedup_index();
+    echo $prefix . "ATTACHMENTS\t" . $idx['attachments'] . "\n";
+    echo $prefix . "REUSE\t" . $stats['reuse']
+        . "\tBY_URL\t" . $stats['url'] . "\tBY_NAME\t" . $stats['name'] . "\n";
+    echo $prefix . "NEED_DOWNLOAD\t" . $stats['download'] . "\n";
+    foreach ( $stats['samples'] as $s ) { echo $prefix . "SAMPLE\t" . $s . "\n"; }
+}
+
 // 导入器类在后台流程里才自动加载，命令行要自己引入父类与子类
 if ( ! class_exists( 'WC_Product_Importer' ) ) {
     include_once WC_ABSPATH . 'includes/import/abstract-wc-product-importer.php';
@@ -103,6 +230,20 @@ $parsed   = $importer->get_parsed_data();
 echo "MODE\t" . $mode . "\n";
 echo "PARSED_ROWS\t" . count( $parsed ) . "\n";
 
+// 演练：只统计这次导入里有多少张图能复用、多少张要新下载，不改数据
+$dedup_stats = ats_dedup_stats_init();
+foreach ( $parsed as $row ) { ats_dedup_row( $row, $dedup_stats ); }
+ats_dedup_print( $dedup_stats, 'DEDUP_' );
+
+// 兜底自检：把一张已知图的网址换成别的域名，按文件名应该仍能认出来
+$dedup_idx = ats_dedup_index();
+if ( $dedup_idx['by_url'] ) {
+    $first_hit = reset( $dedup_idx['by_url'] );
+    $fake_url  = 'https://example.invalid/changed-path/' . basename( $first_hit['local'] );
+    echo "DEDUP_FALLBACK_SELFTEST\t"
+        . ( isset( $dedup_idx['by_name'][ ats_dedup_name_key( $fake_url ) ] ) ? 'PASS' : 'FAIL' ) . "\n";
+}
+
 if ( $mode === 'dry' ) {
     echo "--- 解析抽样（前 3 行）---\n";
     foreach ( array_slice( $parsed, 0, 3 ) as $i => $row ) {
@@ -142,9 +283,18 @@ if ( $mode === 'dry' ) {
     exit( 0 );
 }
 
-// 正式写入：重新构造，parse=false 让 import() 自己解析并写库
+// 正式写入：重新构造，parse=true 让 import() 自己解析并写库
+// 判重挂在处理每行数据之前，核心导入器读到站内附件地址就会复用、不联网下载
+$real_stats = ats_dedup_stats_init();
+add_filter( 'woocommerce_product_import_process_item_data',
+    function ( $data ) use ( &$real_stats ) {
+        return ats_dedup_row( $data, $real_stats );
+    }, 10, 1 );
+
 $importer = new WC_Product_CSV_Importer( $csv, array_merge( $params, array( 'parse' => true ) ) );
 $result   = $importer->import();
+
+ats_dedup_print( $real_stats, 'DEDUP_REAL_' );
 
 echo "IMPORTED\t" . count( $result['imported'] ) . "\n";
 echo "UPDATED\t" . count( $result['updated'] ) . "\n";

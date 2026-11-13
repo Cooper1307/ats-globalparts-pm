@@ -78,6 +78,33 @@ python -X utf8 tools/append_tracked_followup.py --unprotect "定稿/xxx.docx"
 
 > 转写结果**必须核对说话人**：2026-10-30 那份曾把老板与负责人完全记反，见 `01_录音与沟通记录/清单核验探讨录音转写结果.md` 顶部说明。
 
+## 本地站改动脚本（先看再跑）
+
+四个脚本共用一套约定：**模式从环境变量 `REVIEW_MODE` 读，只认 `dry` / `real`**。
+`dry` 只打印命中清单与条数、不写库；`real` 才写入并打印完成标记；正式跑后再 `dry` 应该是 0 命中。
+动库之前先跑 `python tools\local_backup.py` 备份，并用 `python tools\local_restore.py` 演一次能还原。
+
+| 脚本 | 改什么 | 退回办法 |
+|---|---|---|
+| `align_nav_vehicle_entries.php` | 主导航与移动导航各补五个英文车种入口 | 删 32815–32824 十个菜单项，或用备份还原 |
+| `clear_home_demo_widgets.php` | 首页四个演示部件移到停用区 | 后台「外观 → 小工具」拖回 `sidebar-1` |
+| `apply_vehicle_models.php` | 按标题给商品挂适用车型属性、改英文词条名、合并重名 | 用备份还原，或按 dry 清单逐件清属性 |
+| `apply_category_rules.php` | 新增电气类、分类改英文名、合并同义类、纠 7 件错放 | 用备份还原 |
+
+命令形状（PowerShell 里用 `cmd /c` 包一层最稳）：
+
+```cmd
+set PATH=D:\atslocal\mariadb-11.4.8-winx64\bin;%PATH%
+set REVIEW_MODE=dry
+D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-file ^
+  D:\MyData\projects\02_独立站\tools\align_nav_vehicle_entries.php ^
+  --path=D:\ats-site\public_html --allow-root --user=1
+```
+
+把 `dry` 换成 `real` 才写入。**`wp eval-file` 下 `$args` 是空的、`__DIR__` 指向临时目录**，所以模式只能走环境变量、路径写死。`wc_csv_import.php` 是例外，它仍用 `$args` 收 CSV 路径与模式。
+
+四批改动、实测数字与验收结果见 `进度汇报/20261113_一期界面基准对齐记录.md`、`20261113_首页演示小工具清理记录.md`、`20261113_车型与类目真动手记录.md`。
+
 ## 一次性探查脚本（`_` 开头，留着备查）
 
 | 脚本 | 当时干了什么 |
