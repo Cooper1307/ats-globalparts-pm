@@ -105,6 +105,28 @@ D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-file ^
 
 四批改动、实测数字与验收结果见 `进度汇报/20261113_一期界面基准对齐记录.md`、`20261113_首页演示小工具清理记录.md`、`20261113_车型与类目真动手记录.md`。
 
+## 云端推进脚本（凭据零接触）
+
+两个脚本共用环境变量 `ATS_PROBE_MODE=dry|real`：`dry` 只打印、不登录不写入；`real` 才执行。
+
+| 脚本 | 做什么 | 边界 |
+|---|---|---|
+| `verify_vendor_export.py` | 把建站方 11-13 发来的线上库导出导进一次性验证库 `ats_vendor_check`，逐表盘点订单客户，验完删库 | 只导验证库，不碰正式库 `ats_restore`、不碰线上库、不起站；口令经 `MYSQL_PWD` 环境变量 |
+| `ftp_probe_upload.py` | 往线上网页根新增一个 45 字节静态小文件，验生效后**同一进程内立刻删除**并验消失 | 只发 `STOR` / `DELE` 两个写命令，上传前查同名，绝不覆盖；凭据从 `ATS_FTP_USER` / `ATS_FTP_PASS` 读 |
+
+```powershell
+$env:ATS_PROBE_MODE = 'dry'
+python tools\verify_vendor_export.py
+
+$env:ATS_FTP_USER = '...'; $env:ATS_FTP_PASS = '...'
+$env:ATS_PROBE_MODE = 'real'
+python tools\ftp_probe_upload.py
+```
+
+`ftp_probe_upload.py` 的连接照抄 `ftp_readonly_probe.py`：`FTP_TLS` → `connect(HOST,21)` → `login()` 单次调用，Python 3.13 的 `login()` 内部自己升级 TLS，手动再 `auth()` 会被服务器回 5xx。结果文件写在临时目录，不入 git。
+
+三份记录与口径见 `进度汇报/20261113_线上导出库验还原与盘点记录.md`、`20261113_地址替换方案.md`、`20261113_试传与退回记录.md`。
+
 ## 一次性探查脚本（`_` 开头，留着备查）
 
 | 脚本 | 当时干了什么 |
