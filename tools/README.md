@@ -150,6 +150,23 @@ C:\Progra~1\Google\Chrome\Application\chrome.exe --headless=new --disable-gpu ^
 
 手机视口别直接用 `--window-size=390,844`（裁切是假象），要用 390 宽的同源 iframe 容器页测，或按 `scrollWidth / clientWidth` 判断有没有真溢出。
 
+## 站点语言与顶栏清理
+
+`fix_site_language_icons.php` 用 `REVIEW_MODE=dry|real`，改四处（2026-11-14）：
+
+| 改动 | 存在哪 |
+|---|---|
+| 前台语言 zh_CN 改 en_US | 选项 `WPLANG` |
+| 管理员后台保持中文 | 用户 1 的 `locale` meta |
+| 删掉顶栏两个空图标 | Header Builder `structure/content/2/content/2/content` 索引 0、1 |
+| 删掉指向空菜单的顶栏元素（`Wrong menu selected`） | Header Builder 元素 id `qyxd33agi52wruenrb9t` 与同列 divider |
+
+**坑一**：`update_option('WPLANG', ...)` 对这个选项**不生效**，必须 `$wpdb->update()` 直写 `wp_options` 行，再清 `WPLANG` / `alloptions` / `notoptions` 的对象缓存。
+
+**坑二**：`get_locale()` 与 `get_user_locale()` 是两条路——前台走 `get_locale()`（读 `WPLANG`），后台走 `get_user_locale()`（读用户 locale）。所以前台英文、后台中文可以共存；但未登录的登录页仍是英文。
+
+跑法同上面的脚本，改站前先跑 `python tools\local_backup.py`。实测与退回办法见 `进度汇报/20261114_站点语言与顶栏清理记录.md`。
+
 ## 一次性探查脚本（`_` 开头，留着备查）
 
 | 脚本 | 当时干了什么 |
