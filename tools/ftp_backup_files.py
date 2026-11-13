@@ -37,10 +37,11 @@ BACKUP_ROOT = r'D:\ats-backups\线上文件备份_20261112'
 MAX_BYTES = 300 * 1024 * 1024          # 安全阀：最多下载 300 MB
 MAX_FILES = 60000                       # 安全阀：最多列 6 万个文件
 RESTART_EVERY = 150                     # 每列 150 个目录重连一次，避开长连接被掐断
-MAX_ROUNDS = 12                         # 单次运行最多轮次，跑不完下次接着跑
+MAX_ROUNDS = int(os.environ.get('ATS_BACKUP_ROUNDS', '12'))
 MODE = os.environ.get('ATS_BACKUP_MODE', 'scan')  # scan=只列清单 / download=只下载差异
-OUT_DOC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..',
-                       '进度汇报', '20261112_线上文件备份记录.md')
+# 机器摘要只写备份目录（不进 git）。进度汇报里那份是人工校正过的对外记录，
+# 不能让每次续跑把它覆盖回旧口径。
+OUT_DOC = os.path.join(r'D:\ats-backups\线上文件备份_20261112', '_扫描摘要.md')
 PROGRESS = os.path.join(r'D:\ats-backups\线上文件备份_20261112', '_进度.json')
 
 _lines = []
@@ -150,8 +151,10 @@ def load_progress():
         _pending.extend(d.get('pending', []))
         _rows.extend(d.get('rows', []))
         s = d.get('stat', {})
-        for k in ('files', 'dirs', 'same', 'diff', 'missing_local'):
+        for k in ('files', 'dirs', 'same', 'diff', 'missing_local',
+                  'downloaded', 'bytes'):
             _stat[k] = s.get(k, 0)
+        _stat['failed'] = s.get('failed', [])
         say('  读到上次进度：目录 %d，文件 %d，待列 %d' %
             (len(_done_dirs), _stat['files'], len(_pending)))
     except Exception as e:

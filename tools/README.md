@@ -127,6 +127,29 @@ python tools\ftp_probe_upload.py
 
 三份记录与口径见 `进度汇报/20261113_线上导出库验还原与盘点记录.md`、`20261113_地址替换方案.md`、`20261113_试传与退回记录.md`。
 
+## 前端显示修复
+
+`fix_frontend_display.php` 用 `REVIEW_MODE=dry|real`，改四项（2026-11-13 浏览器实测后）：
+
+| 改动 | 存在哪 |
+|---|---|
+| 五个车种入口并成 `Shop by Vehicle` 二级菜单 | 菜单 67 / 68 的 `nav_menu_item` |
+| 首页关掉「Home」大标题横幅 | 首页 32814 的 `_woodmart_title_off` |
+| 关掉浮动 EN 英国旗切换器 | `GTranslate` 选项的 `floating_language_selector` / `widget_look` |
+| 清空模板假地址假电话 | Header Builder 选项 `whb_header_383034` 的两个 infobox |
+
+跑法同上面的本地站脚本：`set REVIEW_MODE=dry` 看命中，改 `real` 才写，之后再 dry 应全 0。改站前先跑 `python tools\local_backup.py`。实测与退回办法见 `进度汇报/20261113_前端显示问题修复记录.md`。
+
+前端要看真实排版时，用本机 Chrome 无头渲染截图，不要只抓 HTML 文本：
+
+```cmd
+C:\Progra~1\Google\Chrome\Application\chrome.exe --headless=new --disable-gpu ^
+  --no-proxy-server --window-size=1440,900 --virtual-time-budget=20000 ^
+  --screenshot=输出.png http://127.0.0.1:8080/
+```
+
+手机视口别直接用 `--window-size=390,844`（裁切是假象），要用 390 宽的同源 iframe 容器页测，或按 `scrollWidth / clientWidth` 判断有没有真溢出。
+
 ## 一次性探查脚本（`_` 开头，留着备查）
 
 | 脚本 | 当时干了什么 |
