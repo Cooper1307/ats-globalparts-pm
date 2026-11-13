@@ -148,19 +148,44 @@ def media_backup():
         print('两条路：1) 清理 D:\\CDriveOffload 等（需你确认）；2) 接移动硬盘后改 MEDIA_OUT。')
         return
     out = os.path.join(MEDIA_OUT, '本地媒体原图_%s' % time.strftime('%Y%m%d'))
-    n = 0
-    for fp, _ in items:
-        rel = os.path.relpath(fp, UPLOADS)
-        dst = os.path.join(out, rel)
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
-        shutil.copy2(fp, dst)
-        n += 1
-    manifest = {'file': out, 'count': n, 'bytes': need,
+    n = copied = skipped = 0
+    csvp = os.path.join(out, '原图清单.csv')
+    os.makedirs(out, exist_ok=True)
+    import csv
+    with open(csvp, 'w', encoding='utf-8-sig', newline='') as fh:
+        w = csv.writer(fh)
+        w.writerow(['相对路径', '大小', '修改时间', 'SHA256'])
+        for fp, _ in items:
+            rel = os.path.relpath(fp, UPLOADS)
+            dst = os.path.join(out, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            src_size = os.path.getsize(fp)
+            if os.path.isfile(dst) and os.path.getsize(dst) == src_size:
+                skipped += 1
+            else:
+                shutil.copy2(fp, dst)
+                copied += 1
+            got = os.path.getsize(dst)
+            if got != src_size:
+                print('  跳过（大小不对）: %s' % rel[:70])
+                continue
+            w.writerow([rel.replace(os.sep, '/'), got,
+                        time.strftime('%Y-%m-%d %H:%M:%S',
+                                      time.localtime(os.path.getmtime(fp))),
+                        sha256(dst)])
+            n += 1
+            if n % 400 == 0:
+                print('  已备 %d / %d 个，逐个算了指纹' % (n, len(items)))
+    manifest = {'folder': out, 'list': csvp, 'count': n,
+                'copied': copied, 'skipped': skipped, 'bytes': need,
                 'created': time.strftime('%Y-%m-%d %H:%M:%S'),
-                'manifest_of': 'media_originals'}
+                'manifest_of': 'media_originals',
+                'note': '逐个验过大小并算了 SHA256；清单供日后云端同步比对差异用'}
     with open(os.path.join(out, '_指纹.json'), 'w', encoding='utf-8') as fh:
         json.dump(manifest, fh, ensure_ascii=False, indent=2)
-    print('媒体原图备份完成: %d 个 -> %s' % (n, out))
+    print('媒体原图备份完成: %d 个（新复制 %d，已有跳过 %d）-> %s'
+          % (n, copied, skipped, out))
+    print('逐文件清单 = %s' % csvp)
 
 
 def main():
