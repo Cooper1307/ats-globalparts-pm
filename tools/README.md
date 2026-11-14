@@ -196,6 +196,20 @@ D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-file ^
 
 实测与截图见 `进度汇报/20261114_首页车种入口与站点修复记录.md`。
 
+## 商品卡片样式（2026-11-14 续）
+
+`fix_product_hover.php` 用 `REVIEW_MODE=dry|real`，把主题选项 `products_hover` 从 `info` 改成 `standard`：
+
+- `info`（Full info on image）是「Home Tools」演示站留下的设置，主题源码里 `.top-information` 就是 `position:absolute; top:25px`，标题会浮在图片上，配件目录看着像坏掉。**这不是 CSS 坏了，是选错样式**。
+- `standard`（Standard button）把标题、价格、按钮放回图片下方常驻，配套 CSS 已在主题里，不需要新增文件、不改源码、不写自定义 CSS。
+- 只改 `xts-woodmart-options` 数组里的一项，改完清 `xts-%-css-data` 等主题 CSS 缓存（实测 12 项）。改站前先备份。
+
+退回：把 `products_hover` 改回 `info`，或用备份还原。
+
+## 用 IDE 内置浏览器看本地站
+
+命令行截图只适合留档，看问题优先用 IDE 内置浏览器（`preview_url`，只接 HTTP/HTTPS）：本地站 `http://127.0.0.1:8080/` 在跑时直接打开首页、分类页、筛选页，能直观看到真实浏览器里的懒加载图与悬停效果。注意无头 Chrome 截图里 `loading="lazy"` 的图偶尔不触发，别误判成缺图，直接请求图片 URL 验 200 即可。
+
 ## 一次性探查脚本（`_` 开头，留着备查）
 
 | 脚本 | 当时干了什么 |
