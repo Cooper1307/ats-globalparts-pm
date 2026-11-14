@@ -167,6 +167,35 @@ C:\Progra~1\Google\Chrome\Application\chrome.exe --headless=new --disable-gpu ^
 
 跑法同上面的脚本，改站前先跑 `python tools\local_backup.py`。实测与退回办法见 `进度汇报/20261114_站点语言与顶栏清理记录.md`。
 
+## 首页车种入口与站点修复（2026-11-14）
+
+三个脚本统一 `REVIEW_MODE=dry|real`，改站前备份 `db_20261114_1726.sql` 并演练 `RESTORE_PASS`：
+
+| 脚本 | 改什么 | 退回 |
+|---|---|---|
+| `fix_menu_order.php` | 主导航 term 67 与手机导航 term 68 的 `menu_order`，父项 9 改 3、Contact Us 挪到 9 | 按 dry 打印的旧值改回，或用备份还原 |
+| `fix_category_slug.php` | term 96 别名 `%e6%95%b4...` 改 `complete-machines`，核 256 件归属不变 | slug 改回旧值，或用备份还原 |
+| `build_home_vehicle_cards.php` | 往首页 32814 正文插入五张车种卡片（用现有商品主图） | `ATS_RESET=1 REVIEW_MODE=real` 把正文还原成 1233 字节原文 |
+
+命令形状：
+
+```cmd
+set PATH=D:\atslocal\mariadb-11.4.8-winx64\bin;%PATH%
+set REVIEW_MODE=dry
+D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-file ^
+  D:\MyData\projects\02_独立站\tools\build_home_vehicle_cards.php ^
+  --path=D:\ats-site\public_html --allow-root --user=1
+```
+
+**两个必须记住的坑**：
+
+1. **WordPress 的 `wpautop` 会把正文里的换行转成 `<br>`**，而 `<br>` 在 CSS grid 里会被当成一个独立格子，把五张卡挤成 3+2 两行。所以卡片区 HTML（含 CSS）必须挤成一行输出，标签之间不留换行。
+2. **替换标记不能用落在标签中间的注释**，否则整段替换会残留半截 `<style>`，脚本再 dry 永远不收敛。用完整的 `<style id="...">` 开标签当起点，终点用紧跟结束 div 的注释。
+
+另外 `wp eval-file` 里不能用 `\n` 写死锚点（库里是 CRLF），要用单个 `<h2>` 之类不依赖换行的标记，并校验出现次数为 1。
+
+实测与截图见 `进度汇报/20261114_首页车种入口与站点修复记录.md`。
+
 ## 一次性探查脚本（`_` 开头，留着备查）
 
 | 脚本 | 当时干了什么 |
