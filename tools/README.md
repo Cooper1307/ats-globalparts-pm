@@ -210,6 +210,42 @@ D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-file ^
 
 命令行截图只适合留档，看问题优先用 IDE 内置浏览器（`preview_url`，只接 HTTP/HTTPS）：本地站 `http://127.0.0.1:8080/` 在跑时直接打开首页、分类页、筛选页，能直观看到真实浏览器里的懒加载图与悬停效果。注意无头 Chrome 截图里 `loading="lazy"` 的图偶尔不触发，别误判成缺图，直接请求图片 URL 验 200 即可。
 
+## 备份输出目录（D 盘紧张时）
+
+`local_backup.py` 默认把数据库备份写到 `D:\ats-site\env\backup`，并要求该盘至少 200 MB 空闲。D 盘只剩几十 MB 时可用：
+
+```powershell
+$env:ATS_BACKUP_OUT = 'C:\ats-backups\db'
+python tools\local_backup.py --keep 10
+```
+
+空闲检查会跟着实际输出盘走，自动建目录。凭据仍在 `wp-config.php` 里读进内存，不写备份文件之外的地方。
+
+## 页脚演示残留清理（2026-11-14）
+
+| 脚本 | 改什么 |
+|---|---|
+| `clean_footer_demo.php` | `cms_block` 1033 的演示文本换成官方信息、三个空小工具移到停用区 |
+| `clean_footer_branding.php` | 1033 的 WoodMart logo 换自有附件 32344、关 prefooter 横幅、关 GTranslate 下拉 |
+
+两个脚本都是 `REVIEW_MODE=dry|real`，real 后再 dry 应为 0 命中。
+
+**关键坑**：Elementor 会把渲染好的 HTML 存进 `_elementor_element_cache`，前台优先读缓存。改了 `_elementor_data` 而不删这个 meta，前台**不会变**。两个脚本 real 时都会 `delete_post_meta(1033, '_elementor_element_cache')`，并把缓存纳入命中判定。
+
+改站前备份 `C:\ats-backups\db\db_20261114_1930.sql`（D 盘紧张时写到 C 盘）。实测与退回办法见 `进度汇报/20261114_页脚演示残留修复记录.md`。
+
+## 设计 MCP 速查
+
+`C:\Users\Lenovo\.codebuddy\mcp.json` 里 `magpie` 是 HTTP 网关，设计相关工具通过它调用，**不用逐个加服务**：
+
+```
+mcp_call_tool(magpie, find_tools, {"query": "design image screenshot"})
+mcp_call_tool(magpie, call_tool, {"name": "magpie-vision__analyze_image",
+              "arguments": {"image": "<绝对路径>", "prompt": "..."}})
+```
+
+实测可用：`magpie-vision__analyze_image`（读截图成文字）、`magpie-image__generate_image`（生成图）、`magpie-web-search__web_fetch`。未连接：`magpie-browser__browser`（要装 Magpie 浏览器扩展）、`rea__inspect_web_page`（要显式 CDP 地址）。配置说明与八步解析流程见 `进度汇报/20261114_设计MCP接入评估与工作流.md`。
+
 ## 一次性探查脚本（`_` 开头，留着备查）
 
 | 脚本 | 当时干了什么 |

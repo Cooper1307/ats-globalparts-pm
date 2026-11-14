@@ -30,7 +30,9 @@ import subprocess
 PHP = r'D:\atslocal\php\php.exe'
 WP = r'D:\atslocal\bin\wp-cli.phar'
 SITE = r'D:\ats-site\public_html'
-DB_DIR = r'D:\ats-site\env\backup'
+# 默认落在 D 盘备份目录；D 盘紧张时可用 ATS_BACKUP_OUT 指到别的盘，
+# 不改脚本就能继续备份。目录不存在会自动建。
+DB_DIR = os.environ.get('ATS_BACKUP_OUT') or r'D:\ats-site\env\backup'
 MEDIA_OUT = r'D:\ats-backups'
 UPLOADS = os.path.join(SITE, 'wp-content', 'uploads')
 KEEP_DEFAULT = 10
@@ -64,11 +66,14 @@ def sha256(path):
 
 
 def db_backup():
-    free = shutil.disk_usage('D:\\').free
+    # 空闲检查看的是备份文件实际要落的那块盘，不是写死的 D 盘
+    os.makedirs(DB_DIR, exist_ok=True)
+    drive = os.path.splitdrive(os.path.abspath(DB_DIR))[0] + os.sep
+    free = shutil.disk_usage(drive).free
     if free < MIN_FREE_DB:
-        print('拒绝执行：D 盘只剩 %.0f MB，数据库备份至少要 %.0f MB。'
-              % (free / 1024**2, MIN_FREE_DB / 1024**2))
-        print('建议：清理 D:\\CDriveOffload（6.1 GB，需你确认）或另接移动硬盘。')
+        print('拒绝执行：%s 只剩 %.0f MB，数据库备份至少要 %.0f MB。'
+              % (drive, free / 1024**2, MIN_FREE_DB / 1024**2))
+        print('建议：设 ATS_BACKUP_OUT 指到空间足够的盘，或清理后重试。')
         return None
     stamp = time.strftime('%Y%m%d_%H%M')
     out = os.path.join(DB_DIR, 'db_%s.sql' % stamp)
