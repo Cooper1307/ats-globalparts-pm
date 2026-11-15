@@ -306,13 +306,16 @@ mcp_call_tool(magpie, call_tool, {"name": "magpie-vision__analyze_image",
 
 实测可用：`magpie-vision__analyze_image`（读截图成文字）、`magpie-image__generate_image`（生成图）、`magpie-web-search__web_fetch`。未连接：`magpie-browser__browser`（要装 Magpie 浏览器扩展）、`rea__inspect_web_page`（要显式 CDP 地址）。配置说明与八步解析流程见 `进度汇报/20261114_设计MCP接入评估与工作流.md`。
 
-## 一次性探查脚本（`_` 开头，留着备查）
+## 一次性资产（`tools/_rare/`，2026-11-16 治理归档）
 
-| 脚本 | 当时干了什么 |
+低频/一次性资产收在 `tools/_rare/`，**只移动未删除**，路径已同步；日常脚本仍在本目录。
+
+| 资产 | 当时干了什么 |
 |---|---|
-| `_inspect_theme.py` | 查参考站主题与插件（发现 chenkenauto 是 Astra + ymm-search） |
-| `_analyze_local_html.py` | 分析本地保存的站点 HTML |
-| `_selftest_embed.py` | 嵌入模型自检 |
+| `_rare/_inspect_theme.py` | 查参考站主题与插件（发现 chenkenauto 是 Astra + ymm-search） |
+| `_rare/_analyze_local_html.py` | 分析本地保存的站点 HTML |
+| `_rare/_selftest_embed.py` | 嵌入模型自检（模型在 `_rare/models/`） |
+| `_rare/models/campplus_zh_en_16k_advanced.onnx` | 说话人分离模型（28 MB，不入库）。meeting-transcript 技能要用时从这里取 |
 
 这些不对应日常流程，别当常规工具用。
 

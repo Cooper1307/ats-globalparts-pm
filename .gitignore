@@ -12,7 +12,8 @@
 *.wav
 *.m4a
 
-# 【大文件】语音说话人模型（28 MB）
+# 【大文件】语音说话人模型（28 MB，2026-11-16 起在 tools/_rare/models/）
+tools/_rare/models/
 tools/models/
 *.onnx
 

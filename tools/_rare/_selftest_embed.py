@@ -7,7 +7,7 @@ import numpy as np
 import sherpa_onnx
 
 MP3 = r"d:\MyData\projects\02_独立站\01_录音与沟通记录\新录音_20261029134028.mp3"
-MODEL = r"d:\MyData\projects\02_独立站\tools\models\campplus_zh_en_16k_advanced.onnx"
+MODEL = r"d:\MyData\projects\02_独立站\tools\_rare\models\campplus_zh_en_16k_advanced.onnx"
 SR = 16000
 
 
