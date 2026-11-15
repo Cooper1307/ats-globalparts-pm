@@ -115,3 +115,81 @@ raw_export/
 
 # 对外审校包的压缩包是文件夹的生成物，改文案后重跑脚本即可，不入库（避免同一内容存两份）
 对外审校包_20261110.zip
+
+# ─────────────────────────────────────────────────────────────
+# IDE / 编辑器临时文件与缓存（2026-11-15 加）
+# 性质：工具自己生成的运行态文件，不是项目内容，任何目录命中都不入库
+# ─────────────────────────────────────────────────────────────
+
+# VS Code / CodeBuddy IDE（VS Code 内核；.history/ 是本地编辑历史）
+.vscode/
+*.code-workspace
+.history/
+
+# AI 编辑器变体（Cursor / Trae / Windsurf / Zed），有则挡
+.cursor/
+.trae/
+.windsurf/
+.zed/
+
+# JetBrains 系（PyCharm / IDEA / WebStorm）
+.idea/
+.idea_modules/
+*.iml
+out/
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+sftp-config.json
+
+# Vim
+*.swp
+*.swo
+*.un~
+Session.vim
+.netrwhist
+
+# Emacs（备份与桌面文件）
+*~
+\#*\#
+.\#*
+.emacs.desktop*
+
+# Notepad++ / LibreOffice / WPS 的备份与锁文件
+nppBackup/
+.~lock.*
+
+# Windows 系统缓存（补充既有 Thumbs.db / desktop.ini）
+ehthumbs.db
+ehthumbs_vista.db
+$RECYCLE.BIN/
+*.stackdump
+
+# Python 运行态（补充既有 __pycache__/ *.pyc）
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.ipynb_checkpoints/
+*.egg-info/
+.eggs/
+build/
+dist/
+.coverage
+htmlcov/
+
+# Node / 前端工具
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 网盘客户端同步临时文件（是硬链接，删了不腾空间，更不该入库）
+*.tmp.driveupload
+
+# Agent 运行态（2026-11-15 加）：挂钩队列与会话记忆，属本机运行产物，不入库
+.buyer-execution-hooks/
+.codebuddy/memory/

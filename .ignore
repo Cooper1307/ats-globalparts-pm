@@ -1,0 +1,38 @@
+# 索引/搜索工具排除清单（供 ripgrep 等使用，2026-11-15 建）
+# 分工：.gitignore 管「进不进版本库」（含隐私红线）；本文件只管「搜不搜得到」。
+# 目标：让索引与搜索跳过工具运行态、缓存和大文件，避免垃圾结果与无谓扫描。
+# 注意：本文件应入库，让所有协作端搜索口径一致。
+
+# 版本库内部与运行态
+.git/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+
+# 本地工具链与 Agent 运行态（与 .gitignore 口径一致）
+.tools/
+.accio/
+.scheduled-workflows/
+.buyer-execution-hooks/
+.codebuddy/plans/
+
+# IDE / 编辑器缓存与索引
+.vscode/
+.history/
+.idea/
+.cursor/
+.trae/
+.windsurf/
+*.swp
+*.swo
+Thumbs.db
+desktop.ini
+
+# 大文件（搜索无意义，拖慢索引；rg 对二进制有自动识别，这里显式挡一遍）
+*.onnx
+*.mp3
+*.wav
+*.m4a
+*.zip
