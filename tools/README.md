@@ -3,6 +3,39 @@
 > 全部为本地只读或生成类脚本，无外发、无破坏性操作。跑之前先看对应脚本顶部的 docstring。
 > 统一用 `python -X utf8`（防 Windows GBK 终端崩中文与 emoji）。
 
+## 四件前端收口（2026-11-14，四个脚本）
+
+四个脚本共用 `REVIEW_MODE=dry|real`。改站前先备份，D 盘紧张时把输出指到 C 盘：
+
+```powershell
+$env:ATS_BACKUP_OUT = 'C:\ats-backups\db'
+python tools\local_backup.py --keep 10
+python tools\local_restore.py          # 演练能还原
+```
+
+跑法（`dry` 先打印改前改后，`real` 才写，之后再 `dry` 应为 0 命中）：
+
+```cmd
+set PATH=D:\atslocal\mariadb-11.4.8-winx64\bin;%PATH%
+set REVIEW_MODE=dry&& D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-file D:\MyData\projects\02_独立站\tools\clean_demo_mega_menu.php --path=D:\ats-site\public_html --allow-root --user=1
+```
+
+| 脚本 | 改什么 | 退回 |
+|---|---|---|
+| `clean_demo_mega_menu.php` | 菜单项 29012 / 29013 / 29014 / 28970 上的演示巨型菜单 meta 摘掉，`_menu_item_design` 设 `default`。`cms_block` 732 / 8364 数据保留 | 按 dry 打印的原值加回 meta；或整库还原 |
+| `fix_contact_page.php` | 页面 4439 的演示版 `_elementor_data` 与 `_elementor_element_cache` 等清掉，让自家正文成为唯一内容源 | 原值存 `C:\ats-backups\db\contact_4439_elementor_meta_20261114.json`，可逐项加回 |
+| `unify_site_language.php` | 三个参数显示名、三个词条显示名改英文。内部名与 slug 一个不动 | 按 dry 对照表把显示名改回中文 |
+| `build_browse_by_part_cards.php` | 首页「Browse by part」四条文字换成四张带图卡片 | `ATS_RESET=1 REVIEW_MODE=real` 还原成原来的文字列表 |
+
+**两个已知坑**：
+
+1. Elementor 把渲染好的 HTML 存在 `_elementor_element_cache`，前台优先读它。改了构建器数据不删这个缓存，前台不变。
+2. WordPress 的 `wpautop` 会把正文换行变成 `<br>`，而 `<br>` 在 CSS 网格里被当成独立格子，卡片会被挤成错行。卡片区含 CSS 的整段 HTML 必须挤成一行输出，标签之间不留换行。
+
+`local_restore.py` 的恢复演练只把商品 / 文章 / 用户三项当严格判定。`options` 会被 WordPress 自动增删（临时缓存、定时任务），只提示差值不参与判定，否则会误报 `RESTORE_FAIL`。
+
+实测与退回办法见 `进度汇报/20261114_四件前端收口记录.md`。
+
 ## 对外文档
 
 | 脚本 | 用途 | 命令 |

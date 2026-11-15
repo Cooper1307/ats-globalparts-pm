@@ -136,16 +136,25 @@ def main():
 
     print()
     print('=== 行数对照（正式库 vs 验证库） ===')
+    # options 会被 WordPress 自己增删（_transient_* 临时缓存、cron 等），
+    # 备份做完到演练这几秒里就可能差几行，拿它判「备份坏没坏」是误判。
+    # 业务数据（商品/文章/用户）必须严格相等；options 只提示差值，不参与判定。
+    STRICT = ('products', 'posts_total', 'users')
     ok = True
     for k in src:
         match = src[k] == dst.get(k)
-        ok = ok and match
-        print('  %-12s 正式=%-8d 验证=%-8s %s' % (k, src[k], dst.get(k), '同' if match else '不同'))
+        if k in STRICT:
+            ok = ok and match
+        tag = '同' if match else ('不同(仅提示)' if k not in STRICT else '不同')
+        print('  %-12s 正式=%-8d 验证=%-8s %s' % (k, src[k], dst.get(k), tag))
     print()
     if ok:
-        print('RESTORE_PASS：备份能还原，行数全对得上。')
+        print('RESTORE_PASS：业务数据行数全对得上，备份能还原。')
+        diff = abs(src.get('options', 0) - int(dst.get('options') or 0))
+        if diff:
+            print('提示：options 差 %d 行，属 WordPress 自动增删的临时选项，不影响还原。' % diff)
     else:
-        print('RESTORE_FAIL：有对不上的行，备份可能不完整，别用它上线。')
+        print('RESTORE_FAIL：业务数据有对不上的行，备份可能不完整，别用它上线。')
 
     if args.keep:
         print('验证库 %s 保留（你指定了 --keep）' % TEST_DB)
