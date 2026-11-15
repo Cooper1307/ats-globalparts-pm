@@ -21,3 +21,4 @@ set "PYTHONPATH=" && uv sync --python .venv\Scripts\python.exe
 
 ## 复用条件
 本机（CodeBuddy IDE 环境）任何 uv/pip 构建安装前先清。别的机器没有这个注入，不需要这步；清空仅影响当次命令，不改系统配置。
+注：工作区 `.venv` 已在 2026-11-16 治理时删除（scrapling 半成品环境），命令里的 `.venv` 路径指重建之后；系统 Python 3.13 直用不受影响。

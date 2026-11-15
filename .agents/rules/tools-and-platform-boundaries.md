@@ -10,7 +10,7 @@ description: 判断任务该用命令行脚本、浏览器还是让站长本人�
 ## 三层操作怎么分工
 | 方式 | 适合做的事 | 怎么用 |
 |---|---|---|
-| **脚本与命令行（优先）** | 域名与收信只读探测（`tools/check_domain_whois.py`、`tools/probe_mail_receipt.py`）、确认单生成与回传核验（`tools/make_vendor_scope_docx.py`、`tools/verify_returned_docx.py`）、经验检索（`tools/search_shell_memory.py`）、本地站点起停与体检（`D:\ats-site\env\start-db.ps1` / `start-web.ps1` / `health.ps1` / `smoke.ps1`） | 优先用工作区 `.venv\Scripts\python.exe` 或配套脚本；在 `D:\ats-site` 改外观与模板只走 `woodmart-child` 子主题与 `mu-plugins` |
+| **脚本与命令行（优先）** | 域名与收信只读探测（`tools/check_domain_whois.py`、`tools/probe_mail_receipt.py`）、确认单生成与回传核验（`tools/make_vendor_scope_docx.py`、`tools/verify_returned_docx.py`）、经验检索（`tools/search_shell_memory.py`）、本地站点起停与体检（`D:\ats-site\env\start-db.ps1` / `start-web.ps1` / `health.ps1` / `smoke.ps1`） | 用系统 Python（`python -X utf8 …`，3.13，已含 python-docx/sherpa-onnx 等）或配套脚本。工作区原 `.venv` 是 scrapling 半成品环境，2026-11-16 治理时已删，需要抓取时再重建（`python -m venv .venv`）；在 `D:\ats-site` 改外观与模板只走 `woodmart-child` 子主题与 `mu-plugins` |
 | **浏览器子助手** | 检查本机预览站点 `http://127.0.0.1:8080` 的实际画面，或核对公开模板演示效果 | 不代做账号注册、后台改密、绑定收款或付款 |
 | **必须站长本人点** | 阿里云账号与域名续费/解析、PayPal / tawk.to / 企业邮箱注册与验证码、对建站方或客户发正式消息/邮件、线上部署 | 助手只把步骤写到“现在点哪里” |
 
