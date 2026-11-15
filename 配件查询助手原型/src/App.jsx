@@ -240,17 +240,31 @@ function DetailDrawer({ sku, onClose, onPickSku }) {
 }
 
 export default function App() {
+  // 初始状态从网址恢复：分享 ?q=..&sku=.. 链接、刷新、前进后退都不丢筛选
+  const initial = useMemo(() => {
+    const params = new URLSearchParams(window.location.search)
+    return {
+      keyword: params.get('q') || '',
+      category: params.get('category') || '',
+      vehicle: params.get('vehicle') || '',
+      capacity: params.get('capacity') || '',
+      sort: params.get('sort') || 'relevance',
+      page: Math.max(1, Number(params.get('page')) || 1),
+      sku: params.get('sku') || '',
+    }
+  }, [])
+
   const [meta, setMeta] = useState(null)
-  const [keyword, setKeyword] = useState('')
-  const [category, setCategory] = useState('')
-  const [vehicle, setVehicle] = useState('')
-  const [capacity, setCapacity] = useState('')
-  const [sort, setSort] = useState('relevance')
-  const [page, setPage] = useState(1)
+  const [keyword, setKeyword] = useState(initial.keyword)
+  const [category, setCategory] = useState(initial.category)
+  const [vehicle, setVehicle] = useState(initial.vehicle)
+  const [capacity, setCapacity] = useState(initial.capacity)
+  const [sort, setSort] = useState(initial.sort)
+  const [page, setPage] = useState(initial.page)
   const [result, setResult] = useState({ total: 0, items: [] })
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-  const [selectedSku, setSelectedSku] = useState('')
+  const [selectedSku, setSelectedSku] = useState(initial.sku)
   const searchTimer = useRef(null)
 
   useEffect(() => {
@@ -289,6 +303,36 @@ export default function App() {
       })
     return () => { cancelled = true }
   }, [keyword, category, vehicle, capacity, sort, page])
+
+  // 状态变了就写回浏览器网址（replaceState 不堆历史），供分享与刷新恢复
+  useEffect(() => {
+    const params = new URLSearchParams()
+    if (keyword.trim()) params.set('q', keyword.trim())
+    if (category) params.set('category', category)
+    if (vehicle) params.set('vehicle', vehicle)
+    if (capacity) params.set('capacity', capacity)
+    if (sort !== 'relevance') params.set('sort', sort)
+    if (page > 1) params.set('page', String(page))
+    if (selectedSku) params.set('sku', selectedSku)
+    const query = params.toString()
+    window.history.replaceState(null, '', query ? `?${query}` : window.location.pathname)
+  }, [keyword, category, vehicle, capacity, sort, page, selectedSku])
+
+  // 浏览器前进/后退时按网址恢复筛选与详情
+  useEffect(() => {
+    const onPop = () => {
+      const params = new URLSearchParams(window.location.search)
+      setKeyword(params.get('q') || '')
+      setCategory(params.get('category') || '')
+      setVehicle(params.get('vehicle') || '')
+      setCapacity(params.get('capacity') || '')
+      setSort(params.get('sort') || 'relevance')
+      setPage(Math.max(1, Number(params.get('page')) || 1))
+      setSelectedSku(params.get('sku') || '')
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
 
   const resetPage = useCallback((setter) => (value) => {
     setter(value)
