@@ -1,0 +1,26 @@
+﻿[
+    {
+        "kind":  "Task",
+        "path":  "\\",
+        "name":  "OneDrive Per-Machine Standalone Update Task",
+        "data":  3,
+        "done":  false,
+        "error":  "Access is denied.\r\n"
+    },
+    {
+        "kind":  "Task",
+        "path":  "\\",
+        "name":  "OneDrive Reporting Task-S-1-5-21-1754585842-3869977640-3909870555-1003",
+        "data":  3,
+        "done":  false,
+        "error":  "Access is denied.\r\n"
+    },
+    {
+        "kind":  "Task",
+        "path":  "\\",
+        "name":  "OneDrive Startup Task-S-1-5-21-1754585842-3869977640-3909870555-1003",
+        "data":  3,
+        "done":  false,
+        "error":  "Access is denied.\r\n"
+    }
+]

@@ -1,0 +1,146 @@
+﻿[
+    {
+        "kind":  "Registry",
+        "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "name":  "OneDrive",
+        "data":  "\"C:\\Program Files\\Microsoft OneDrive\\OneDrive.exe\" /background",
+        "done":  true,
+        "error":  ""
+    },
+    {
+        "kind":  "Registry",
+        "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "name":  "GoogleDriveFS",
+        "data":  "\"C:\\Program Files\\Google\\Drive File Stream\\121.0.1.0\\GoogleDriveFS.exe\" --startup_mode",
+        "done":  true,
+        "error":  ""
+    },
+    {
+        "kind":  "Registry",
+        "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "name":  "com.stepfun.desktop",
+        "data":  "D:\\MyData\\installations\\StepFun\\StepFun\\StepFun.exe",
+        "done":  true,
+        "error":  ""
+    },
+    {
+        "kind":  "Registry",
+        "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "name":  "FoxitCapture",
+        "data":  "D:\\MyData\\installations\\foxit\\FoxitCapture.exe",
+        "done":  true,
+        "error":  ""
+    },
+    {
+        "kind":  "Registry",
+        "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "name":  "JianyingPro",
+        "data":  "\"C:\\Users\\Lenovo\\AppData\\Local\\JianyingPro\\Apps\\11.6.0.14552\\JianyingProTray.exe\"",
+        "done":  true,
+        "error":  ""
+    },
+    {
+        "kind":  "Registry",
+        "path":  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "name":  "MicrosoftEdgeAutoLaunch_5EF70F99B4529735F3564FFE246DB961",
+        "data":  "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --no-startup-window --win-session-start",
+        "done":  true,
+        "error":  ""
+    },
+    {
+        "kind":  "Registry",
+        "path":  "HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "name":  "PDF24",
+        "data":  "\"D:\\MyData\\installations\\PDF24\\pdf24.exe\"",
+        "done":  true,
+        "error":  ""
+    },
+    {
+        "kind":  "Registry",
+        "path":  "HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "name":  "Autodesk Access Service",
+        "data":  "\"C:\\Program Files\\Autodesk\\AdODIS\\V1\\Setup\\AdskAccessService.exe\" --autoLaunch",
+        "done":  true,
+        "error":  ""
+    },
+    {
+        "kind":  "Registry",
+        "path":  "HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "name":  "Autodesk Access",
+        "data":  "\"C:\\Program Files\\Autodesk\\AdODIS\\V1\\Access\\AdskAccessCore.exe\" --minimizedUi --autoLaunch",
+        "done":  true,
+        "error":  ""
+    },
+    {
+        "kind":  "Registry",
+        "path":  "HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "name":  "Logi Download Assistant",
+        "data":  "\"C:\\Program Files\\LogiDownloadAssistant\\bin\\logi_download_assistant.exe\" -system-restarted",
+        "done":  true,
+        "error":  ""
+    },
+    {
+        "kind":  "StartupShortcut",
+        "path":  "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup",
+        "name":  "MultiTerm 2024 Widget.lnk",
+        "data":  "D:\\MyData\\projects\\02_独立站\\C盘清理\\startup_backup\\MultiTerm 2024 Widget.lnk",
+        "done":  true,
+        "error":  ""
+    },
+    {
+        "kind":  "Service",
+        "path":  "",
+        "name":  "AdskLicensingService",
+        "data":  2,
+        "done":  true,
+        "error":  ""
+    },
+    {
+        "kind":  "Service",
+        "path":  "",
+        "name":  "Autodesk Access Service Host",
+        "data":  2,
+        "done":  true,
+        "error":  ""
+    },
+    {
+        "kind":  "Service",
+        "path":  "",
+        "name":  "OneDrive Updater Service",
+        "data":  3,
+        "done":  true,
+        "error":  ""
+    },
+    {
+        "kind":  "Service",
+        "path":  "",
+        "name":  "SunloginService",
+        "data":  3,
+        "done":  true,
+        "error":  ""
+    },
+    {
+        "kind":  "Task",
+        "path":  "\\",
+        "name":  "OneDrive Per-Machine Standalone Update Task",
+        "data":  3,
+        "done":  false,
+        "error":  "Access is denied.\r\n"
+    },
+    {
+        "kind":  "Task",
+        "path":  "\\",
+        "name":  "OneDrive Reporting Task-S-1-5-21-1754585842-3869977640-3909870555-1003",
+        "data":  3,
+        "done":  false,
+        "error":  "Access is denied.\r\n"
+    },
+    {
+        "kind":  "Task",
+        "path":  "\\",
+        "name":  "OneDrive Startup Task-S-1-5-21-1754585842-3869977640-3909870555-1003",
+        "data":  3,
+        "done":  false,
+        "error":  "Access is denied.\r\n"
+    }
+]
