@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python hooks/pre_tool_guard.py",
+            "command": "python .agents/hooks/pre_tool_guard.py",
             "timeout": 10
           }
         ]
