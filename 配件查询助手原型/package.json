@@ -1,0 +1,22 @@
+{
+  "name": "ats-parts-assistant-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "配件查询助手原型：只读 464 条商品 CSV，做浏览与筛选；不连主站、不做支付。",
+  "scripts": {
+    "dev": "node server.mjs --dev",
+    "build": "vite build",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "csv-parse": "^6.1.0",
+    "express": "^5.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0",
+    "@vitejs/plugin-react": "^5.0.0"
+  }
+}
