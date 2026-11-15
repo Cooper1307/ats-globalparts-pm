@@ -172,18 +172,18 @@ if (process.argv.includes('--dev')) {
     appType: 'spa',
   })
   app.use(vite.middlewares)
-  const port = Number(process.env.PORT) || 5173
-  app.listen(port, () => {
-    console.log(`配件查询助手原型（开发模式）：http://localhost:${port}`)
+  const port = Number(process.env.PORT) || 3000
+  app.listen(port, '0.0.0.0', () => {
+    console.log(`配件查询助手原型（开发模式）：http://0.0.0.0:${port}`)
     console.log(`商品总数：${products.length}；数据源：${CSV_PATH}`)
   })
 } else {
   const dist = path.resolve(__dirname, 'dist')
   app.use(express.static(dist))
-  app.get('*', (_req, res) => res.sendFile(path.join(dist, 'index.html')))
-  const port = Number(process.env.PORT) || 5173
-  app.listen(port, () => {
-    console.log(`配件查询助手原型（运行模式）：http://localhost:${port}`)
+  app.get(/^\/(?!api\/).*/, (_req, res) => res.sendFile(path.join(dist, 'index.html')))
+  const port = Number(process.env.PORT) || 3000
+  app.listen(port, '0.0.0.0', () => {
+    console.log(`配件查询助手原型（运行模式）：http://0.0.0.0:${port}`)
     console.log(`商品总数：${products.length}；数据源：${CSV_PATH}`)
   })
 }

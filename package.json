@@ -1,0 +1,22 @@
+{
+  "name": "ats-globalparts-pm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "文档仓根目录入口：仅为 AI Studio Build 模式提供配件查询助手原型的单进程启动。其它文档与 CSV 不参与运行。",
+  "scripts": {
+    "dev": "node serve-prototype.mjs",
+    "build": "node serve-prototype.mjs --build",
+    "start": "node serve-prototype.mjs"
+  },
+  "dependencies": {
+    "csv-parse": "^6.1.0",
+    "express": "^5.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0",
+    "@vitejs/plugin-react": "^5.0.0"
+  }
+}

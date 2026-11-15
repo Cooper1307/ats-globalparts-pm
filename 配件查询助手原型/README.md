@@ -4,14 +4,25 @@
 
 ## 怎么跑
 
-在本目录打开 PowerShell：
+### 本机开发（在原型目录）
 
 ```powershell
 npm install
 npm run dev
 ```
 
-浏览器打开 `http://localhost:5173`。生产模式用 `npm run build` 然后 `npm start`。自检跑 `node smoke-test.mjs`（会自己起停服务）。
+默认 `http://localhost:3000`（端口可用环境变量 `PORT` 覆盖，自检脚本就用 5178）。生产模式 `npm run build` 然后 `npm start`。自检跑 `node smoke-test.mjs`（会自己起停服务）。
+
+### AI Studio Build 模式（在仓库根目录）
+
+Build 只在仓库根目录跑一个命令、只暴露 `0.0.0.0:3000`：
+
+```text
+npm install
+npm run dev
+```
+
+根目录 `serve-prototype.mjs` 会把启动转发到本目录的 `server.mjs`，单进程同时提供 `/api/*` 和前端，共用 3000 端口。不要另开 5173、不要起第二个进程。完整交接见《操作指南/20261115_原型续作指令_给AIStudio.md》。
 
 ## 数据口径
 
