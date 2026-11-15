@@ -4,7 +4,9 @@ const PAGE_SIZE = 24
 
 function money(value) {
   const amount = Number(value) || 0
-  return amount > 0 ? `$${amount.toFixed(2)}` : '价格待确认'
+  if (amount <= 0) return '价格待确认'
+  // 不写装饰性零尾：420 显示 $420，98.58 显示 $98.58
+  return `$${Number(amount.toFixed(2))}`
 }
 
 function ImageWithFallback({ src, alt }) {
@@ -27,15 +29,70 @@ function ImageWithFallback({ src, alt }) {
   )
 }
 
+const OFFICIAL_EMAIL = 'maxtan@atstrading.cn'
+const OFFICIAL_WHATSAPP = '8615282651307'
+
+function inquiryText(product) {
+  return [
+    'Hello,',
+    '',
+    'I would like to get a quotation for the following item:',
+    '',
+    `Item number: ${product.sku}`,
+    `Description: ${product.name}`,
+    '',
+    'Could you please advise the FOB price, MOQ and lead time?',
+    '',
+    'Best regards,',
+  ].join('\n')
+}
+
+function InquiryPanel({ product, onClose }) {
+  const [copied, setCopied] = useState(false)
+  const text = inquiryText(product)
+  const whatsappUrl = `https://wa.me/${OFFICIAL_WHATSAPP}?text=${encodeURIComponent(text)}`
+  const mailtoUrl = `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(`${product.sku} 询价`)}&body=${encodeURIComponent(text)}`
+
+  async function copyText() {
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // 剪贴板不可用（非 https / 老浏览器）时退回手动复制框
+      window.prompt('Copy the enquiry text below:', text)
+    }
+  }
+
+  return (
+    <section className="inquiry-panel" aria-label="Request a quotation">
+      <div className="inquiry-head">
+        <h4>Request a quotation</h4>
+        <button type="button" className="close-button" onClick={onClose} aria-label="close">×</button>
+      </div>
+      <p className="inquiry-item">{product.sku} · {product.name}</p>
+      <pre className="inquiry-text">{text}</pre>
+      <div className="inquiry-actions">
+        <button type="button" className="inquiry-copy" onClick={copyText}>{copied ? 'Copied' : 'Copy text'}</button>
+        <a className="inquiry-wa" href={whatsappUrl} target="_blank" rel="noreferrer">Send via WhatsApp</a>
+        <a className="inquiry-mail" href={mailtoUrl}>Send via Email</a>
+      </div>
+      <p className="inquiry-note">Prices, MOQ and lead times are confirmed manually by our team. No terms are implied by this enquiry.</p>
+    </section>
+  )
+}
+
 function DetailDrawer({ sku, onClose }) {
   const [detail, setDetail] = useState(null)
   const [error, setError] = useState('')
+  const [inquiryOpen, setInquiryOpen] = useState(false)
 
   useEffect(() => {
     if (!sku) return
     let cancelled = false
     setDetail(null)
     setError('')
+    setInquiryOpen(false)
     fetch(`/api/products/${encodeURIComponent(sku)}`)
       .then((response) => {
         if (!response.ok) throw new Error('读取商品详情失败')
@@ -99,6 +156,12 @@ function DetailDrawer({ sku, onClose }) {
             <p className="detail-note">
               本页只展示 CSV 中已有的信息。适配性、价格和交期请以人工询价回复为准。
             </p>
+            {!inquiryOpen && (
+              <button type="button" className="inquiry-open" onClick={() => setInquiryOpen(true)}>
+                询价这件
+              </button>
+            )}
+            {inquiryOpen && <InquiryPanel product={detail} onClose={() => setInquiryOpen(false)} />}
           </div>
         )}
       </aside>
