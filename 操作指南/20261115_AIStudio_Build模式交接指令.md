@@ -5,9 +5,9 @@
 | 交付对象 | Google AI Studio Build 模式中的模型（下称「AI Studio 侧」） |
 | 编写日期 | 2026-11-15 |
 | 编写方 | 站长侧助手（Cooper） |
-| 仓库 | `https://github.com/Cooper1307/<REPO_NAME>`（私有，分支 `master`） |
+| 仓库 | `https://github.com/Cooper1307/ats-globalparts-site`（私有，分支 `master`） |
 
-**使用前必读（站长看）**：本文所有 `<REPO_NAME>` 是仓库名占位符。你建好私有空仓、我推送完成之后，把全文 `<REPO_NAME>` 替换成实际库名，再整篇粘给 AI Studio。
+**使用前必读（站长看）**：源码仓已于 2026-11-15 推上 GitHub，本文仓库名已回填为实际库名，不需要再替换任何占位符，整篇粘给 AI Studio 即可。
 
 ---
 
