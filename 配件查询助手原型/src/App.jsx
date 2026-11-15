@@ -82,7 +82,76 @@ function InquiryPanel({ product, onClose }) {
   )
 }
 
-function DetailDrawer({ sku, onClose }) {
+function AskPanel({ product, onPickSku }) {
+  const [question, setQuestion] = useState('')
+  const [asking, setAsking] = useState(false)
+  const [answer, setAnswer] = useState(null)
+  const [error, setError] = useState('')
+
+  async function ask() {
+    const text = question.trim()
+    if (!text || asking) return
+    setAsking(true)
+    setError('')
+    setAnswer(null)
+    try {
+      const response = await fetch('/api/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: text, sku: product.sku }),
+      })
+      const data = await response.json()
+      if (!response.ok) throw new Error(data?.error || `请求失败（HTTP ${response.status}）`)
+      setAnswer(data)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setAsking(false)
+    }
+  }
+
+  return (
+    <section className="ask-panel" aria-label="Ask about this part">
+      <h4>问这个件 · Ask about this part</h4>
+      <div className="ask-row">
+        <input
+          type="text"
+          value={question}
+          onChange={(event) => setQuestion(event.target.value)}
+          onKeyDown={(event) => { if (event.key === 'Enter') ask() }}
+          placeholder="e.g. Which filter fits a forklift? 例：适合叉车的滤芯有哪些？"
+          maxLength={500}
+        />
+        <button type="button" className="ask-send" onClick={ask} disabled={asking || !question.trim()}>
+          {asking ? '…' : '提问'}
+        </button>
+      </div>
+      {error && <p className="error-banner">{error}</p>}
+      {answer && (
+        <div className="ask-answer">
+          <p className="preserve-lines">{answer.reply}</p>
+          {answer.fallback && <p className="ask-fallback-note">（AI 服务暂不可用，以上为按关键词从商品数据里直接筛出的结果）</p>}
+          {answer.candidates?.length > 0 && (
+            <div className="ask-chips">
+              {answer.candidates.map((item) => (
+                <button
+                  key={item.sku}
+                  type="button"
+                  className={item.sku === product.sku ? 'ask-chip current' : 'ask-chip'}
+                  onClick={() => item.sku !== product.sku && onPickSku(item.sku)}
+                >
+                  {item.sku}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+  )
+}
+
+function DetailDrawer({ sku, onClose, onPickSku }) {
   const [detail, setDetail] = useState(null)
   const [error, setError] = useState('')
   const [inquiryOpen, setInquiryOpen] = useState(false)
@@ -162,6 +231,7 @@ function DetailDrawer({ sku, onClose }) {
               </button>
             )}
             {inquiryOpen && <InquiryPanel product={detail} onClose={() => setInquiryOpen(false)} />}
+            <AskPanel product={detail} onPickSku={onPickSku} />
           </div>
         )}
       </aside>
@@ -407,7 +477,7 @@ export default function App() {
         )}
       </footer>
 
-      <DetailDrawer sku={selectedSku} onClose={() => setSelectedSku('')} />
+      <DetailDrawer sku={selectedSku} onClose={() => setSelectedSku('')} onPickSku={setSelectedSku} />
     </div>
   )
 }

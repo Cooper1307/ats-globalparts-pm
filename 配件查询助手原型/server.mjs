@@ -3,6 +3,7 @@ import { parse } from 'csv-parse/sync'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { GoogleGenAI } from '@google/genai'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const CSV_PATH = process.env.PRODUCTS_CSV ||
@@ -160,6 +161,116 @@ app.get('/api/products/:sku', (req, res) => {
   if (!product) return res.status(404).json({ error: '未找到该货号' })
   const { searchText, ...detail } = product
   res.json(detail)
+})
+
+// ---------- 问这个件（POST /api/ask，调 Gemini）----------
+// 密钥只从环境变量 GEMINI_API_KEY 读取（固定名），绝不写进代码或提交。
+// 回答只允许基于下面拼给它的 CSV 候选数据；本地先检索，模型只做归纳，不许编造。
+
+const OFFICIAL_EMAIL = 'maxtan@atstrading.cn'
+const OFFICIAL_WHATSAPP = '+86 152 8265 1307'
+
+// 把提问拆成检索词：按空白/标点切，英文词去复数尾，过短的词丢弃。
+// 宁可召回宽一点交给模型筛，也不要在本地把相关的挡掉。
+function questionTerms(question) {
+  return String(question)
+    .toLowerCase()
+    .split(/[^a-z0-9一-鿿]+/)
+    .map((token) => (token.length > 3 && /^[a-z]/.test(token) ? token.replace(/s$/, '') : token))
+    .filter((token) => token.length >= 2)
+}
+
+function findCandidates(question, sku) {
+  const current = sku ? products.find((item) => item.sku === sku) : null
+  const terms = questionTerms(question)
+  const scored = products
+    .map((product) => {
+      let score = 0
+      for (const term of terms) {
+        if (product.sku.toLowerCase().includes(term)) score += 6
+        if (product.name.toLowerCase().includes(term)) score += 3
+        if (product.searchText.includes(term)) score += 1
+      }
+      return { product, score }
+    })
+    .filter((entry) => entry.score > 0)
+    .sort((a, b) => b.score - a.score)
+  const picked = scored.slice(0, 12).map((entry) => entry.product)
+  if (current && !picked.includes(current)) picked.unshift(current)
+  return { candidates: picked.slice(0, 12), current }
+}
+
+function toCard(product) {
+  const cut = (value, max) => (value.length > max ? `${value.slice(0, max)}…` : value)
+  return {
+    sku: product.sku,
+    name: product.name,
+    category: product.categories,
+    price: product.price > 0 ? product.price : '价格待确认',
+    capacity: product.capacity || '未提供',
+    material: product.material || '未提供',
+    vehicle_reference: product.vehicles.length ? product.vehicles.join(', ') : '未识别',
+    in_stock: product.inStock ? 'listed as in stock' : '未提供',
+    short_description: cut(product.shortDescription || product.description || '', 200) || '无',
+  }
+}
+
+function candidateFallback(question, candidates) {
+  if (!candidates.length) {
+    return {
+      reply: `We could not match "${String(question).slice(0, 120)}" to items in our current data. Please contact us so we can check manually.\n\nEmail: ${OFFICIAL_EMAIL}  \nWhatsApp: ${OFFICIAL_WHATSAPP}`,
+      candidates: [],
+    }
+    }
+  const lines = candidates.slice(0, 6).map((product) => {
+    const price = product.price > 0 ? `$${Number(product.price.toFixed(2))}` : 'price to be confirmed'
+    return `- ${product.sku} · ${product.name} (${price})`
+  })
+  return {
+    reply: `Based on our product data, these items may be relevant:\n\n${lines.join('\n')}\n\nThis is a reference match only; fitment, price and lead time are confirmed manually. We suggest sending an enquiry.\n\nEmail: ${OFFICIAL_EMAIL}  \nWhatsApp: ${OFFICIAL_WHATSAPP}`,
+    candidates: candidates.slice(0, 6).map((product) => ({ sku: product.sku, name: product.name })),
+  }
+}
+
+app.post('/api/ask', express.json({ limit: '16kb' }), async (req, res) => {
+  const question = String(req.body?.question || '').trim().slice(0, 500)
+  const sku = String(req.body?.sku || '').trim().slice(0, 64)
+  if (!question) return res.status(400).json({ error: 'question 不能为空' })
+
+  const apiKey = process.env.GEMINI_API_KEY
+  if (!apiKey) {
+    return res.status(503).json({ error: '缺少 GEMINI_API_KEY，请在运行环境或 AI Studio Secrets 中配置后再试' })
+  }
+
+  const { candidates, current } = findCandidates(question, sku)
+  const cards = candidates.map(toCard)
+  const prompt = [
+    'You are the parts enquiry assistant of ATS International Trading (construction machinery and forklift parts).',
+    current ? `The customer is viewing item ${current.sku} (${current.name}).` : '',
+    `Customer question: ${question}`,
+    'Product data extracted from our catalog CSV (the ONLY facts you may use):',
+    JSON.stringify(cards, null, 1),
+    [
+      'Rules:',
+      '- Answer ONLY from the catalog data above. Never invent specifications, fitment, stock, prices or lead times. Anything not shown: say it needs manual confirmation.',
+      '- Vehicle matching in this data comes from titles: call it a reference match, never a guaranteed fit. Never use the words: 100% compatible, guaranteed, zero risk, fully tested.',
+      '- Prices shown as-is; never add decorative .00. Items marked 价格待确认 have no listed price.',
+      '- Reply in the same language as the customer question.',
+      `- End with a suggestion to send an enquiry, carrying the item numbers discussed, and give official contacts: email ${OFFICIAL_EMAIL}, WhatsApp ${OFFICIAL_WHATSAPP}. No other contact info.`,
+      '- Keep it under 180 words. Plain text, no markdown headers.',
+    ].join('\n'),
+  ].filter(Boolean).join('\n\n')
+
+  try {
+    const ai = new GoogleGenAI({ apiKey })
+    const result = await ai.models.generateContent({ model: 'gemini-2.5-flash', contents: prompt })
+    const reply = String(result.text ?? '').trim()
+    if (!reply) throw new Error('empty response')
+    res.json({ reply, candidates: candidates.slice(0, 6).map((p) => ({ sku: p.sku, name: p.name })) })
+  } catch (error) {
+    console.warn('[ask] Gemini 调用失败，退回本地候选清单：', error?.message)
+    res.json({ ...candidateFallback(question, candidates), fallback: true })
+  }
 })
 
 if (process.argv.includes('--dev')) {
