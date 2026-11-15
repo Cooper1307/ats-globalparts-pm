@@ -321,6 +321,16 @@ mcp_call_tool(magpie, call_tool, {"name": "magpie-vision__analyze_image",
 
 ---
 
+## 工作区日常维护（2026-11-16 治理新增）
+
+| 脚本 | 用途 | 命令 |
+|---|---|---|
+| `archive_old_reports.py` | 把 `进度汇报/` 里够老的日记按月归进 `归档_YYYYMM/`（默认 14 天前；4 份长期口径文件在 KEEP 名单里永不归档）。只移动不删除 | `python -X utf8 tools/archive_old_reports.py --dry` 先看，去掉 `--dry` 执行 |
+| `search_shell_memory.py` | 查 `.codebuddy/memory/` 壳经验库（金额写法、对外措辞等验证过的做法）。**动手前先查** | `python tools/search_shell_memory.py <关键词>` |
+| `cdisk_health_check.ps1` | C 盘余量体检，可用低于 15% 就该清一次（背景见 `C盘清理/`） | `powershell -File tools\cdisk_health_check.ps1` |
+
+`_sync_archive_refs.py` 是上轮归档配套的一次性引用同步脚本，已用完，留着备查不必再跑。
+
 ## 加新脚本的约定
 
 1. 文件名动词开头，`snake_case`；一次性探查用 `_` 前缀；
