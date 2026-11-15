@@ -191,8 +191,8 @@ yarn-error.log*
 *.tmp.driveupload
 
 # Agent 运行态（2026-11-15 加）：挂钩队列、会话记忆与 Antigravity 本机临时态，不入库
+# 2026-11-16：.codebuddy/memory/（壳经验库）改判为需入库的壳资产，已移出本段——经验要跨任务、跨 AI 复用，必须随仓库走；入库前已逐文件核过无口令、无个人手机号
 .buyer-execution-hooks/
-.codebuddy/memory/
 .gemini/
 .agents/*.local.*
 .agents/**/*.local.*
