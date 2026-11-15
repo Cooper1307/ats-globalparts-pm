@@ -36,6 +36,33 @@ set REVIEW_MODE=dry&& D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-f
 
 实测与退回办法见 `进度汇报/20261114_四件前端收口记录.md`。
 
+## 页脚白色 logo（2026-11-15）
+
+两步，顺序不能反：
+
+```cmd
+python tools\make_white_logo.py
+set PATH=D:\atslocal\mariadb-11.4.8-winx64\bin;%PATH%
+set REVIEW_MODE=dry&& D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-file D:\MyData\projects\02_独立站\tools\fix_footer_logo_white.php --path=D:\ats-site\public_html --allow-root --user=1
+```
+
+| 脚本 | 做什么 |
+|---|---|
+| `make_white_logo.py` | 把原 logo 非透明像素改成白色，alpha 与形状不动，生成主图和 8 个尺寸文件到 uploads |
+| `fix_footer_logo_white.php` | 注册白色版为附件（ID 32827），把 `cms_block` 1033 的图片组件 `7341eac` 换过去，清 `_elementor_element_cache` |
+
+原图本来就是透明底，问题是图形深蓝 `RGB(0,32,96)` 撞上深蓝页脚。页头是白底，仍用原图，所以**不能改原文件**。`220x30` 那张直接把旧缩略图变白，不从方图重裁，形状才不变。
+
+退回：
+
+```cmd
+set ATS_RESET=1&& set REVIEW_MODE=real&& D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-file D:\MyData\projects\02_独立站\tools\fix_footer_logo_white.php --path=D:\ats-site\public_html --allow-root --user=1
+```
+
+**判定口径两个坑**：脚本改 `_elementor_data` 不要用引用递归（`foreach (array)` 会生成副本，改不到原数组）；静态缓存会在前台访问时自动重建，`dry` 要按「缓存里是否还残留旧文件名」判定，不能按「缓存键在不在」，否则永远收敛不到 0。
+
+详见 `进度汇报/20261115_页脚白色logo修复记录.md`。
+
 ## 对外文档
 
 | 脚本 | 用途 | 命令 |
