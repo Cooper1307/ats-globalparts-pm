@@ -7,12 +7,13 @@
 
 **首选 App 内反馈表单**——直接发到 Antigravity 团队，而且能附诊断日志。Google 版主在开发者论坛里也是这么要求的：先走 App 内反馈，别只在论坛发帖。
 
-- **渠道 A（首选）**：Antigravity App → 设置 → Miscellaneous（杂项）→ Feedback，打开反馈表单提交。
-  - 官方设置文档路径：`Settings → Miscellaneous → Feedback`
-  - 该表单可附 diagnostic logs（诊断日志）
-  - 注意：本机版本 2.32.1，已远高于 2.15.0（那个版本修过「附大日志时反馈发送失败」的 bug），所以附日志没问题
-- **渠道 B（补充，可选）**：Google AI Developers Forum 的 Antigravity 板块
-  - https://discuss.ai.google.dev/c/antigravity/64
+- **渠道 A（首选，入口已修正）**：打开 Antigravity 后，看**窗口右上角**，点 **Feedback 图标**（对话气泡样式的图标），在弹出菜单里选 **Report Issue...**，即打开反馈表单。
+  - 官方版主原话：`navigating to the top-right corner of the interface, clicking the Feedback icon, and selecting Report Issue`
+  - 出处：Google AI Developers Forum，Antigravity 版主 Abhijit_Pramanik，2026-03-10（帖子 `Workflow not working` 第 6 楼）
+  - 之前写的 `设置 → 杂项 → Feedback` 在 2.32.1 里不一定看得到，以右上角图标为准
+  - 该表单可附 diagnostic logs（诊断日志）；本机 2.32.1 已远高于 2.15.0（那版修过「附大日志发送失败」），附日志没问题
+- **渠道 B（补充，可选）**：Google AI Developers Forum 的 Antigravity 板块，直接发帖粘贴正文
+  - 发帖入口：https://discuss.ai.google.dev/c/antigravity/64 （点 New Topic）
   - 版主常问：操作系统、Antigravity 版本、出问题对话的 trajectory ID、精确报错文字、消息下方的 error ID
   - 论坛帖适合描述现象、找同路人；真正进研发流程靠渠道 A
 
@@ -41,36 +42,54 @@
 - `e6ed5a2b-3823-4bca-8408-9ad82749c015`
 - `f650828e-b5e8-4950-b643-3b8d00b0528c`
 
-## 四、可直接复制的反馈正文（英文）
+## 四、可直接复制的反馈正文（英文，无占位符，整段复制即可）
+
+发帖标题（Title）：
 
 ```
-[Bug] Agent UI freezes — state update server repeatedly fails with "marshal message: string field contains invalid UTF-8"
+[Bug] UI freezes — agent_state_server.go:132 repeatedly fails: "marshal message: string field contains invalid UTF-8"
+```
 
-Summary:
-The Antigravity IDE UI becomes unresponsive / stops streaming agent progress. Root cause in logs is the local agent state service failing to marshal messages because they contain invalid UTF-8, retrying ~once per second.
+正文（Body，从下面第一行到最后一行整段复制）：
 
-Environment:
+```
+SUMMARY
+The Antigravity IDE UI intermittently freezes: chat stops streaming agent progress, shows a spinner, and messages do not update. All Antigravity processes remain alive and responding, so this is not a crash. The local agent state service fails to marshal its status-update messages because they contain invalid UTF-8, and retries about once per second.
+
+ENVIRONMENT
 - Antigravity IDE 2.32.1 (ProductVer 2.32.1.0)
 - Windows 11 Pro
+- Date of occurrence: 2026-11-15
 
-Error (exact, from %APPDATA%\Antigravity\logs\language_server.log):
-ERROR: logging before google.Init: W... agent_state_server.go:132] Agent state server failed to send update to conversation <id>, subscriber <id>: internal: marshal message: string field contains invalid UTF-8
+EXACT ERROR (from %APPDATA%\Antigravity\logs\language_server.log)
+ERROR: logging before google.Init: W1115 agent_state_server.go:132] Agent state server failed to send update to conversation <id>, subscriber <id>: internal: marshal message: string field contains invalid UTF-8
 
-Frequency / impact:
-- 411 occurrences between 19:22 and 19:30 (~1/sec), affecting 3 conversations.
-- The user-facing symptom is the chat freezing / spinner / no progress updates, while all 22 Antigravity processes stay Responding=True.
+FREQUENCY / IMPACT
+- 411 occurrences between 19:22 and 19:30 (about 1 per second), across 3 conversations.
+- Affected conversation IDs seen in the log:
+  - 54a79f1e-c28f-43f0-8496-257cd9a7f86c
+  - e6ed5a2b-3823-4bca-8408-9ad82749c015
+  - f650828e-b5e8-4950-b643-3b8d00b0528c
+- User-facing symptom: chat freezes / spinner / no progress updates while the app stays responsive.
 
-What I already ruled out:
-- Not a network issue: no 400 region errors, no connection resets, no crashes in the log.
-- Happens in the local state-push path (agent_state_server.go:132), before anything reaches the network.
+WHAT I ALREADY RULED OUT
+- Not a network problem: no HTTP 400 region errors, no connection resets, no crashes in the log.
+- The failure is in the local state-push path (agent_state_server.go:132), before anything reaches the network.
+- All 22 Antigravity processes showed Responding=True with normal CPU/memory.
 
-Steps to reproduce:
-(please fill in: what you were doing right before it froze — e.g. after a tool output containing non-ASCII/Chinese text)
+STEPS TO REPRODUCE
+Open a conversation and let the agent run a task that produces tool output or non-ASCII/Chinese text; the UI then stops updating and the above error repeats in the log. (If you have a more deterministic trigger, add it here.)
 
-Attachments:
-- Diagnostic logs included via this in-app feedback form.
-- conversation / trajectory ID of the failing chat: (please fill in)
+EXPECTED VS ACTUAL
+- Expected: agent progress streams into the chat continuously.
+- Actual: progress updates fail to marshal and the chat appears frozen.
+
+ATTACHMENTS
+- Diagnostic logs attached via this in-app feedback form (please include language_server.log).
+- conversation / trajectory IDs of the failing chats are listed above.
 ```
+
+> 说明：`STEPS TO REPRODUCE` 里最后那句 `(If you have a more deterministic trigger, add it here.)` 是唯一一处可选补充——不补也能提交，官方接受。若你能想起「卡死前正在做什么」，把它替换进去会更利于复现；不想动就直接整段粘贴。
 
 ## 五、提交后的动作
 

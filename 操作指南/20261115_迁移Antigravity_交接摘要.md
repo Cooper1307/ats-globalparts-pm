@@ -2,6 +2,8 @@
 
 给新助手（Antigravity 侧）的第一条消息。本文是 2026-11-15 当天 CodeBuddy 会话的完整交接。读完本文后，再读同目录《20261115_AIStudio_Build模式交接指令.md》：其中 AI Studio 专属的操作步骤作废，仓库规矩、红线、验收标准全部继续有效。
 
+> **分工（2026-11-15 站长定）**：Antigravity 负责**主线——仓库代码**（读 `ats-globalparts-site` 源码、按站长每轮指令改、推 GitHub）。阶段二「配件查询助手」原型归 **AI Studio Build 模式**，不在 Antigravity 职责内，不要接手、不要改原型目录。一条任务只走一条线。
+
 ## 一、主体与目标
 
 - 甲方：武汉艾特斯进出口贸易有限公司（ATS INTERNATIONAL TRADING），跨境 B2B，清洁设备整机 + 叉车配件。
