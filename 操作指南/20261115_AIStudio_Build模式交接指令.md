@@ -24,24 +24,16 @@
 
 ---
 
-## 第〇章 前置：源码仓上 GitHub（执行人：站长，非 AI Studio 侧）
+## 第〇章 前置：源码仓上 GitHub（已完成，2026-11-15）
 
-AI Studio 导入代码只能从 GitHub 账号里选仓库，所以先做这一步。
+AI Studio 导入代码只能从 GitHub 账号里选仓库，这一步已经做完：`D:\ats-site` 的全部历史已于 2026-11-15 推上 GitHub 私有库 `Cooper1307/ats-globalparts-site`（分支 `master`，含版本标签）。
 
-1. 网页登录 GitHub → 新建仓库：名字建议 `ats-globalparts-site`，选 **Private**（私有），**不要**勾选「Add a README」「.gitignore」「license」任何一项（勾了会生成初始提交，推送会被拒）。
-2. 本机 PowerShell 执行（`<REPO_NAME>` 换成实际库名）：
+站长可在 GitHub 仓库网页上顺手核对（判据，逐条对）：
 
-```powershell
-cd D:\ats-site
-git remote add origin https://github.com/Cooper1307/<REPO_NAME>.git
-git push -u origin master
-git push --tags
-```
-
-3. 推送完成的判据，GitHub 仓库网页上逐条对：
-   - 能看到 `public_html`、`env`、`docs` 三个目录，文件总数 36,388 左右；
-   - 分支为 `master`；
-   - Tags 一栏能看到 `v0-delivered-20261103`（这是建站方 11 月 3 日交付当天原样的版本标签，必须随仓库上云）。
+- 能看到 `public_html`、`env`、`docs` 三个目录，文件总数 36,388 左右；
+- 分支为 `master`；
+- Tags 一栏能看到 `v0-delivered-20261103`（这是建站方 11 月 3 日交付当天原样的版本标签）；
+- 根目录能看到 `package.json`、`dev-server.js`（2026-11-15 晚为兼容 AI Studio 导入补的占位件，详见第七章第 14 条）。
 
 ## 一、项目背景与目标
 
