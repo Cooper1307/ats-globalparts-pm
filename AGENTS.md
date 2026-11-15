@@ -24,6 +24,7 @@
 4. `进度汇报/20261110_前后端进度汇总.md` — 站点现状
 5. `进度汇报/20261110_收款方式风险与决策建议.md` — 收款口径；不要自行改站上支付设置
 6. `.codebuddy/rules/人和助手怎么配合.md`、`.codebuddy/rules/工具与平台边界.md` — 配合规矩与工具边界
+7. `.agents/` — Antigravity 工程配置目录（`skills.json` 复用 `.codebuddy/skills/`、`rules/` 按场景加载协作规则、`hooks.json` 拦住误强推与改只读文件）
 
 ## 硬约束（违反即返工）
 

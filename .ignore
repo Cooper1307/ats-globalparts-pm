@@ -17,6 +17,9 @@ __pycache__/
 .scheduled-workflows/
 .buyer-execution-hooks/
 .codebuddy/plans/
+.gemini/
+.agents/hooks/__pycache__/
+*.baiduyun.uploading.cfg
 
 # IDE / 编辑器缓存与索引
 .vscode/

@@ -190,6 +190,9 @@ yarn-error.log*
 # 网盘客户端同步临时文件（是硬链接，删了不腾空间，更不该入库）
 *.tmp.driveupload
 
-# Agent 运行态（2026-11-15 加）：挂钩队列与会话记忆，属本机运行产物，不入库
+# Agent 运行态（2026-11-15 加）：挂钩队列、会话记忆与 Antigravity 本机临时态，不入库
 .buyer-execution-hooks/
 .codebuddy/memory/
+.gemini/
+.agents/*.local.*
+.agents/**/*.local.*
