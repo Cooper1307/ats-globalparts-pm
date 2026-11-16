@@ -85,8 +85,6 @@ desktop.ini
 建站方交付内容/C3157*.txt
 建站方交付内容/*账号*.txt
 
-# 网盘客户端留下的上传状态临时文件（加密内容，非项目资料，不入库）
-*.baiduyun.uploading.cfg
 建站方交付内容/*密码*.txt
 建站方交付内容/*口令*
 
@@ -190,6 +188,10 @@ yarn-error.log*
 
 # 网盘客户端同步临时文件（是硬链接，删了不腾空间，更不该入库）
 *.tmp.driveupload
+
+# 网盘客户端上传状态临时文件（任意目录，含 node_modules 与 .git/objects，2026-11-16 全会话扫描后加）
+*.baiduyun.uploading.cfg
+*.baiduyun.downloading
 
 # Agent 运行态（2026-11-15 加）：挂钩队列、会话记忆与 Antigravity 本机临时态，不入库
 # 2026-11-16：.codebuddy/memory/（壳经验库）改判为需入库的壳资产，已移出本段——经验要跨任务、跨 AI 复用，必须随仓库走；入库前已逐文件核过无口令、无个人手机号

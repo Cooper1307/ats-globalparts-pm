@@ -163,7 +163,7 @@ D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-file ^
 
 把 `dry` 换成 `real` 才写入。**`wp eval-file` 下 `$args` 是空的、`__DIR__` 指向临时目录**，所以模式只能走环境变量、路径写死。`wc_csv_import.php` 是例外，它仍用 `$args` 收 CSV 路径与模式。
 
-四批改动、实测数字与验收结果见 `进度汇报/20261113_一期界面基准对齐记录.md`、`20261113_首页演示小工具清理记录.md`、`20261113_车型与类目真动手记录.md`。
+四批改动、实测数字与验收结果见 `进度汇报/归档_202611/20261113_一期界面基准对齐记录.md`、`归档_202611/20261113_首页演示小工具清理记录.md`、`归档_202611/20261113_车型与类目真动手记录.md`。
 
 ## 云端推进脚本（凭据零接触）
 
@@ -185,7 +185,7 @@ python tools\ftp_probe_upload.py
 
 `ftp_probe_upload.py` 的连接照抄 `ftp_readonly_probe.py`：`FTP_TLS` → `connect(HOST,21)` → `login()` 单次调用，Python 3.13 的 `login()` 内部自己升级 TLS，手动再 `auth()` 会被服务器回 5xx。结果文件写在临时目录，不入 git。
 
-三份记录与口径见 `进度汇报/20261113_线上导出库验还原与盘点记录.md`、`20261113_地址替换方案.md`、`20261113_试传与退回记录.md`。
+三份记录与口径见 `进度汇报/归档_202611/20261113_线上导出库验还原与盘点记录.md`、`归档_202611/20261113_地址替换方案.md`、`归档_202611/20261113_试传与退回记录.md`。
 
 ## 前端显示修复
 
@@ -198,7 +198,7 @@ python tools\ftp_probe_upload.py
 | 关掉浮动 EN 英国旗切换器 | `GTranslate` 选项的 `floating_language_selector` / `widget_look` |
 | 清空模板假地址假电话 | Header Builder 选项 `whb_header_383034` 的两个 infobox |
 
-跑法同上面的本地站脚本：`set REVIEW_MODE=dry` 看命中，改 `real` 才写，之后再 dry 应全 0。改站前先跑 `python tools\local_backup.py`。实测与退回办法见 `进度汇报/20261113_前端显示问题修复记录.md`。
+跑法同上面的本地站脚本：`set REVIEW_MODE=dry` 看命中，改 `real` 才写，之后再 dry 应全 0。改站前先跑 `python tools\local_backup.py`。实测与退回办法见 `进度汇报/归档_202611/20261113_前端显示问题修复记录.md`。
 
 前端要看真实排版时，用本机 Chrome 无头渲染截图，不要只抓 HTML 文本：
 
