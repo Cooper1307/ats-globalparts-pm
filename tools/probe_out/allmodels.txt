@@ -1,0 +1,146 @@
+  Routing groups
+  group/smart-split                                  难题给强模型，简单的给便宜模型
+  auto/gemini-3.8-flash                              Gemini 3.8 Flash  low/medium/high
+  auto/hy4std                                        Hy4 (hy4std)  high
+  auto/gemini-4-argon                                Gemini 4 Argon  low/medium/high
+  auto/minimax-m3.1-flash                            MiniMax-M3.1-Flash  low/medium/high/xhigh/max
+  auto/deepseek-v4.1-flash                           DeepSeek V4.1 Flash  high
+  auto/glm-5.3-flash                                 GLM-5.3-Flash  max
+  auto/glm-5.3-flashx                                GLM 5.3 FlashX  low/high/max
+  auto/gpt-6-luna                                    GPT-6 Luna  low/medium/high/xhigh/max
+  auto/claude-sonnet-4-6                             Claude Sonnet 4.6  low/medium/high/max
+  auto/qwen-3-8-flash                                Qwen 3.8 Flash
+  group/hydrogen-3                                   hydrogen-3  low/medium/high/xhigh
+  auto/qwen-3.8-27b                                  Qwen3.8 27B  none/low/medium/xhigh
+  auto/gemini-4-hydrogen                             Gemini 4 Hydrogen  low/medium/high/xhigh
+  auto/claude-opus-5-5                               Claude Opus 5.5  low/medium/high
+  auto/claude-sonnet-5-5                             Claude Sonnet 5.5  low/medium/high
+  auto/gemini-pro-orchestrator-g1-pro                Orchestrator (Argon)
+  auto/gpt-oss-120b-medium                           GPT-OSS 120B (Medium)  low/medium/high
+  auto/claude-opus-4-6-thinking                      Claude Opus 4.6 (Thinking)  low/medium/high/max
+  auto/auto                                          Auto  low/high/max
+  Accio (阿里)
+  hub-accio/qwen-3-8-flash                           Qwen 3.8 Flash · x0.003
+  hub-accio/qwen-3-8-27b                             Qwen 3.8 27B · x0.013  none/low/medium/xhigh
+  hub-accio/glm-5-3-flash                            GLM 5.3 Flash · x0.03  max
+  hub-accio/deepseek-v4-1-flash                      DeepSeek V4.1 Flash · x0.09  high
+  hub-accio/minimax-m3                               MiniMax M3 · x0.08  adaptive
+  Antigravity (multi-account local agy CLI)
+  agy-acp/gemini-4-argon                             Gemini 4 Argon  low/medium/high
+  agy-acp/gemini-4-hydrogen                          Gemini 4 Hydrogen  low/medium/high/xhigh
+  agy-acp/claude-opus-5-5                            Claude Opus 5.5  low/medium/high
+  agy-acp/claude-sonnet-5-5                          Claude Sonnet 5.5  low/medium/high
+  agy-acp/gpt-oss-120b                               GPT-OSS 120B  medium
+  antigravity-bridge
+  antigravity-bridge/gemini-4-argon                  Gemini 4 Argon  low/medium/high
+  antigravity-bridge/gemini-4-hydrogen               Gemini 4 Hydrogen  low/medium/high/xhigh
+  antigravity-bridge/gemini-pro-orchestrator-g1-pro  Orchestrator (Argon)
+  antigravity-bridge/gemini-3.8-flash                Gemini 3.8 Flash  low/medium/high
+  antigravity-bridge/claude-opus-5-5                 Claude Opus 5.5  low/medium/high
+  antigravity-bridge/claude-sonnet-5-5               Claude Sonnet 5.5  low/medium/high
+  antigravity-bridge/gpt-oss-120b-medium             GPT-OSS 120B (Medium)
+  antigravity-bridge/claude-sonnet-4-6               Claude Sonnet 4.6 (Thinking)
+  antigravity-bridge/claude-opus-4-6-thinking        Claude Opus 4.6 (Thinking)  low/medium/high/max
+  WorkBuddy
+  workbuddy/auto                                     Auto  low/high/max
+  workbuddy/hy4std                                   Hy4  high
+  workbuddy/hy3                                      Hy3  high
+  workbuddy/hy3-x                                    Hy3 (X)  high
+  workbuddy/deepseek-v4.1-flash                      DeepSeek-V4.1-Flash  none/low/high/max
+  workbuddy/glm-5.3                                  GLM-5.3  low/high/max
+  workbuddy/glm-5.3-flash                            GLM-5.3-Flash  low/high/max
+  workbuddy/glm-5.3-flashx                           GLM-5.3-FlashX  low/high/max
+  workbuddy/space-bunny                              Space-Bunny  low/medium/high/xhigh/max
+  workbuddy/minimax-m3.1-flash                       MiniMax-M3.1-Flash  low/medium/high/xhigh/max
+  workbuddy/minimax-m3-pay                           MiniMax-M3  low/medium/high/max
+  WorkBuddy AI
+  workbuddy-ai/hy4free                               Hy4  high
+  workbuddy-ai/deepseek-v4.1-flash-sg                Deepseek-V4.1-Flash  none/low/high/max
+  workbuddy-ai/gpt-6-astra                           GPT-6-Astra  low/medium/high/xhigh/max/ultra
+  workbuddy-ai/gpt-6-luna                            GPT-6-Luna  low/medium/high/xhigh/max
+  workbuddy-ai/grok-4.7                              Grok-4.7  low/medium/high/xhigh
+  workbuddy-ai/gemini-3.8-flash                      Gemini-3.8-Flash  low/medium/high
+  workbuddy-ai/glm-5.3-flash                         GLM-5.3-Flash  low/high/max
+  workbuddy-ai/minimax-m3.1-flash                    MiniMax-M3.1-Flash  low/medium/high/xhigh/max
+  Trae CN
+  trae-cn/Doubao-Seed-2.1-Turbo                      Seed-2.1-Turbo  low/high
+  trae-cn/Doubao-Seed-2.1-Pro                        Seed-2.1-Pro-0915  low/high
+  trae-cn/Doubao-Seed-2.1-Pro-max                    Seed-2.1-Pro-0915 (Max)  low/high
+  trae-cn/Doubao-Seed-Evolving                       Seed-Evolving  none/low/high
+  trae-cn/Doubao-Seed-Evolving-max                   Seed-Evolving (Max)  none/low/high
+  trae-cn/Doubao_1_6                                 Seed-Code
+  trae-cn/glm-5.2_advisor_doubao                     GLM-5.2
+  trae-cn/glm-5.3-flash                              GLM-5.3-Flash  low/high/xhigh/max
+  trae-cn/glm-5.3-flash-max                          GLM-5.3-Flash (Max)  low/high/xhigh/max
+  trae-cn/glm-5.3-flashx                             GLM-5.3-FlashX  low/high/xhigh/max
+  trae-cn/glm-5.3-flashx-max                         GLM-5.3-FlashX (Max)  low/high/xhigh/max
+  trae-cn/glm-5.3                                    GLM-5.3  low/high/xhigh/max
+  trae-cn/glm-5.3-max                                GLM-5.3 (Max)  low/high/xhigh/max
+  trae-cn/kimi-k2.7-code                             Kimi-K2.7-Code
+  trae-cn/deepseek-v4.1-flash                        DeepSeek-V4.1-Flash  low/high/xhigh/max
+  trae-cn/deepseek-v4.1-flash-max                    DeepSeek-V4.1-Flash (Max)  low/high/xhigh/max
+  trae-cn/DeepSeek-V4-Flash-Official                 DeepSeek-V4-Flash  low/high/xhigh/max
+  trae-cn/DeepSeek-V4-Flash-Official-max             DeepSeek-V4-Flash (Max)  low/high/xhigh/max
+  trae-cn/DeepSeek-V4-Pro-Official                   DeepSeek-V4-Pro  low/high/xhigh/max
+  trae-cn/DeepSeek-V4-Pro-Official-max               DeepSeek-V4-Pro (Max)  low/high/xhigh/max
+  trae-cn/DeepSeek-V4-Pro                            high/xhigh/max
+  trae-cn/DeepSeek-V4-Pro-max                        DeepSeek-V4-Pro (Max)  high/xhigh/max
+  trae-cn/doubao-for-auto                          
+  trae-cn/kimi-k3.1-pro                              Kimi-K3.1-Pro  low/high/xhigh/max
+  Antigravity
+  antigravity/gemini-4-argon                         Gemini 4 Argon  low/medium/high
+  antigravity/gemini-4-hydrogen                      Gemini 4 Hydrogen  low/medium/high/xhigh
+  antigravity/gemini-pro-orchestrator-g1-pro         Orchestrator (Argon)
+  antigravity/gemini-3.8-flash                       Gemini 3.8 Flash  low/medium/high
+  antigravity/claude-opus-5-5                        Claude Opus 5.5  low/medium/high
+  antigravity/claude-sonnet-5-5                      Claude Sonnet 5.5  low/medium/high
+  antigravity/gpt-oss-120b-medium                    GPT-OSS 120B (Medium)  low/medium/high
+  antigravity/gemini-2.5-flash                       low/medium/high
+  antigravity/gemini-2.5-flash-lite                  low/medium/high
+  antigravity/gemini-3-flash                         Gemini 3 Flash  minimal/low/medium/high
+  antigravity/gemini-3.1-flash-image                 Gemini 3.1 Flash Image  minimal/high
+  antigravity/gemini-3.1-flash-lite                  Gemini 3.1 Flash Lite  minimal/low/medium/high
+  antigravity/gemini-3.5-flash-lite                  Gemini 3.5 Flash Lite  minimal/low/medium/high
+  antigravity/gemini-3.8-flash-tiered                Gemini 3.8 Flash (Tiered)  low/medium/high
+  antigravity/gemini-flash-worker-agy                Gemini 4 Hydrogen (Orchestrator)
+  antigravity/claude-sonnet-4-6                      Claude Sonnet 4.6 (Thinking)  low/medium/high/max
+  antigravity/claude-opus-4-6-thinking               Claude Opus 4.6 (Thinking)  low/medium/high/max
+  Trae Global
+  trae-global/gpt-6.1-terra-max                      GPT-6.1-Terra (Max)  none/low/medium/high/xhigh/max
+  trae-global/gpt-6-astra-max                        GPT-6-Astra (Max)  low/medium/high/xhigh/max
+  trae-global/gpt-6-luna                             GPT-6-Luna  none/low/medium/high/xhigh/max
+  Gemini CLI
+  gemini/gemini-3.8-flash                            Gemini 3.8 Flash  low/medium/high
+  gemini/gemini-3-flash-preview                      Gemini 3 Flash Preview  minimal/low/medium/high
+  Accio
+  accio/qwen-3-8-flash                               Qwen 3.8 Flash
+  accio/qwen-3-8-27b                                 Qwen 3.8 27B
+  accio/glm-5-3-flash                                GLM 5.3 Flash  max
+  accio/deepseek-v4-1-flash                          DeepSeek V4.1 Flash  high
+  accio/minimax-m3                                   MiniMax M3  adaptive
+  Kiro
+  kiro/auto                                          Auto  low/medium/high/xhigh/max
+  kiro/claude-sonnet-4.5                             low/medium/high/xhigh/max
+  kiro/claude-haiku-4.5                              low/medium/high/xhigh/max
+  kiro/deepseek-3.2                                  none/low/medium/high
+  kiro/minimax-m2.5                                
+  kiro/minimax-m2.1                                
+  kiro/glm-5                                       
+  kiro/qwen3-coder-next                            
+  Accio (阿里): 11 more models in its list, not exposed (not picked): glm-5-1, standard, qwen-3-5-a3b, kimi-k2-6, glm-5-3, glm-5-2 … 5 more
+    magpie provider models hub-accio +<model> exposes one
+  Antigravity (multi-account local agy CLI): 4 more models in its list, not exposed (not picked): gemini-3.8-flash, gemini-pro-orchestrator-g1-pro, claude-sonnet-4-6, claude-opus-4-6-thinking
+    magpie provider models agy-acp +<model> exposes one
+  WorkBuddy: 9 more models in its list, not exposed (not picked): glm-5.2, kimi-k3.1-pro-highspeed, kimi-k3.1-pro, kimi-k3-2, kimi-k2.8-preview, deepseek-v4-pro … 3 more
+    magpie provider models workbuddy +<model> exposes one
+  WorkBuddy AI: 14 more models in its list, not exposed (not picked): default-model, max-model, hy4std, gpt-6.1-sol, gpt-6-sol, gpt-5.6-sol … 8 more
+    magpie provider models workbuddy-ai +<model> exposes one
+  Trae CN: 66 more models in its list, not exposed (best in family: an older one of its family): Doubao-Seed-Code, glm-5.1, glm-5, glm-5.2, glm-5.2-max, DeepSeek-V4-Flash … 60 more
+    magpie provider models trae-cn +<model> exposes one
+  Trae Global: 42 more models in its list, not exposed (not picked): gpt-5.4, kimi-k2.5, Dola-Seed-2.0-Code, Dola-Seed-2.0-Code-max, gpt-6.1-sol, gpt-6.1-sol-max … 36 more
+    magpie provider models trae-global +<model> exposes one
+  Gemini CLI: 7 more models in its list, not exposed (not picked): gemini-3-pro-preview, gemini-3.5-flash, gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemini-2.5-pro, gemini-2.5-flash … 1 more
+    magpie provider models gemini +<model> exposes one
+  Accio: 11 more models in its list, not exposed (not picked): glm-5-1, standard, qwen-3-5-a3b, kimi-k2-6, glm-5-3, glm-5-2 … 5 more
+    magpie provider models accio +<model> exposes one
+  http://127.0.0.1:3425/v1

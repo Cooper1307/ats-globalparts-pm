@@ -21,7 +21,7 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 DIR = ROOT / "进度汇报"
 NAME_RE = re.compile(r"^(20\d{6})_")
 

@@ -20,7 +20,7 @@ import sys
 import time
 from datetime import datetime
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BATCH_DIR = os.path.join(ROOT, "全量导入_批次记录")
 PHP = r"D:\atslocal\php\php.exe"
 CLI = r"D:\atslocal\bin\wp-cli.phar"

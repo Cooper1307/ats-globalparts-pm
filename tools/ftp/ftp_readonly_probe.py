@@ -31,7 +31,7 @@ from ftplib import FTP_TLS, FTP, error_perm, error_temp
 HOST = 'gcam1322.siteground.biz'
 PORT = 21
 TIMEOUT = 15
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..',
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..',
                    '进度汇报', '20261112_线上只读核验结果.txt')
 
 _lines = []

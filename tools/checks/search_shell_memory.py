@@ -13,7 +13,7 @@ import argparse
 import os
 import sys
 
-WORKSPACE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WORKSPACE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MEMORY_DIR = os.path.join(WORKSPACE, ".codebuddy", "memory")
 INDEX_FILE = "_索引.md"
 

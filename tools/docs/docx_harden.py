@@ -67,7 +67,7 @@ DEFAULT_SUBJECT = "独立站 atsglobalparts.com · 乙方回传件的我方追�
 DEFAULT_CATEGORY = "内部文件-不可外传"
 
 SPIN = 100000
-PWD_FILE = Path(__file__).resolve().parent.parent / "公司资料" / "文档口令.md"
+PWD_FILE = Path(__file__).resolve().parent.parent.parent / "公司资料" / "文档口令.md"
 
 
 # ── 口令 ────────────────────────────────────────────────────────────────

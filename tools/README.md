@@ -9,15 +9,15 @@
 
 ```powershell
 $env:ATS_BACKUP_OUT = 'C:\ats-backups\db'
-python tools\local_backup.py --keep 10
-python tools\local_restore.py          # 演练能还原
+python tools\backup\local_backup.py --keep 10
+python tools\backup\local_restore.py          # 演练能还原
 ```
 
 跑法（`dry` 先打印改前改后，`real` 才写，之后再 `dry` 应为 0 命中）：
 
 ```cmd
 set PATH=D:\atslocal\mariadb-11.4.8-winx64\bin;%PATH%
-set REVIEW_MODE=dry&& D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-file D:\MyData\projects\02_独立站\tools\clean_demo_mega_menu.php --path=D:\ats-site\public_html --allow-root --user=1
+set REVIEW_MODE=dry&& D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-file D:\MyData\projects\02_独立站\tools\site_fix\clean_demo_mega_menu.php --path=D:\ats-site\public_html --allow-root --user=1
 ```
 
 | 脚本 | 改什么 | 退回 |
@@ -41,9 +41,9 @@ set REVIEW_MODE=dry&& D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-f
 两步，顺序不能反：
 
 ```cmd
-python tools\make_white_logo.py
+python tools\docs\make_white_logo.py
 set PATH=D:\atslocal\mariadb-11.4.8-winx64\bin;%PATH%
-set REVIEW_MODE=dry&& D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-file D:\MyData\projects\02_独立站\tools\fix_footer_logo_white.php --path=D:\ats-site\public_html --allow-root --user=1
+set REVIEW_MODE=dry&& D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-file D:\MyData\projects\02_独立站\tools\site_fix\fix_footer_logo_white.php --path=D:\ats-site\public_html --allow-root --user=1
 ```
 
 | 脚本 | 做什么 |
@@ -56,7 +56,7 @@ set REVIEW_MODE=dry&& D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-f
 退回：
 
 ```cmd
-set ATS_RESET=1&& set REVIEW_MODE=real&& D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-file D:\MyData\projects\02_独立站\tools\fix_footer_logo_white.php --path=D:\ats-site\public_html --allow-root --user=1
+set ATS_RESET=1&& set REVIEW_MODE=real&& D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-file D:\MyData\projects\02_独立站\tools\site_fix\fix_footer_logo_white.php --path=D:\ats-site\public_html --allow-root --user=1
 ```
 
 **判定口径两个坑**：脚本改 `_elementor_data` 不要用引用递归（`foreach (array)` 会生成副本，改不到原数组）；静态缓存会在前台访问时自动重建，`dry` 要按「缓存里是否还残留旧文件名」判定，不能按「缓存键在不在」，否则永远收敛不到 0。
@@ -67,10 +67,10 @@ set ATS_RESET=1&& set REVIEW_MODE=real&& D:\atslocal\php\php.exe D:\atslocal\bin
 
 | 脚本 | 用途 | 命令 |
 |---|---|---|
-| `make_vendor_scope_docx.py` | 生成《建站需求与效果确认单》docx（8 条，每条带「回复」空位） | `python -X utf8 tools/make_vendor_scope_docx.py` |
-| `append_tracked_followup.py` | 在**对方回传件**上以修订痕迹追加我方待补四项；自动调用 `docx_harden` 做保护与元数据 | `python -X utf8 tools/append_tracked_followup.py` |
-| **`docx_harden.py`** | **通用加固工具**：给任意 docx 加文档保护 + 写文件元数据 + 打印 SHA256 指纹。不重写正文，只改 `docProps` 与 `settings`（选了例外区时另在 `document.xml` 插两个空标记） | `python -X utf8 tools/docx_harden.py in.docx --out out.docx [--mode readonly] [--editable-after 锚点 --editable-before 锚点]` |
-| **`verify_returned_docx.py`** | **回传核验**：查对方回的件有没有抹掉我方修订（文字是否消失、修订数是否被削减、是否被标记删除） | `python -X utf8 tools/verify_returned_docx.py --mine 我方件 --returned 回传件` |
+| `make_vendor_scope_docx.py` | 生成《建站需求与效果确认单》docx（8 条，每条带「回复」空位） | `python -X utf8 tools/docs/make_vendor_scope_docx.py` |
+| `append_tracked_followup.py` | 在**对方回传件**上以修订痕迹追加我方待补四项；自动调用 `docx_harden` 做保护与元数据 | `python -X utf8 tools/docs/append_tracked_followup.py` |
+| **`docx_harden.py`** | **通用加固工具**：给任意 docx 加文档保护 + 写文件元数据 + 打印 SHA256 指纹。不重写正文，只改 `docProps` 与 `settings`（选了例外区时另在 `document.xml` 插两个空标记） | `python -X utf8 tools/docs/docx_harden.py in.docx --out out.docx [--mode readonly] [--editable-after 锚点 --editable-before 锚点]` |
+| **`verify_returned_docx.py`** | **回传核验**：查对方回的件有没有抹掉我方修订（文字是否消失、修订数是否被削减、是否被标记删除） | `python -X utf8 tools/docs/verify_returned_docx.py --mine 我方件 --returned 回传件` |
 | **`.codebuddy/skills/file-hardening/SKILL.md`** | **Skill（不在本目录）**：文件加固与防冒用的完整规则——四层保护、分格式能力矩阵、硬规则、踩坑清单、交付检查表、新会话启动指令 | AI 按需自动加载，或手动读取 |
 
 ### 文档保护：三档，别搞混
@@ -91,20 +91,20 @@ set ATS_RESET=1&& set REVIEW_MODE=real&& D:\atslocal\php\php.exe D:\atslocal\bin
 
 ```powershell
 # 加保护 + 写本项目标准元数据（推荐对外发只读版，WPS 兼容）
-python -X utf8 tools/docx_harden.py 待发.docx --out 待发_定稿.docx --mode readonly
+python -X utf8 tools/docs/docx_harden.py 待发.docx --out 待发_定稿.docx --mode readonly
 
 # 待填件：只读为主，只放开第三、四节（锚点用全文唯一的章节标题）
-python -X utf8 tools/docx_harden.py 待发.docx --out 待发_定稿.docx --mode readonly `
+python -X utf8 tools/docs/docx_harden.py 待发.docx --out 待发_定稿.docx --mode readonly `
     --editable-after "三、功能逐项确认" --editable-before "五、时间"
 
 # 只看现状与指纹
-python -X utf8 tools/docx_harden.py 待发_定稿.docx --show
+python -X utf8 tools/docs/docx_harden.py 待发_定稿.docx --show
 
 # 解除保护（对方卡住或自己要改）
-python -X utf8 tools/docx_harden.py 待发_定稿.docx --unprotect
+python -X utf8 tools/docs/docx_harden.py 待发_定稿.docx --unprotect
 
 # 只写元数据、不加锁
-python -X utf8 tools/docx_harden.py 待发.docx --no-protect
+python -X utf8 tools/docs/docx_harden.py 待发.docx --no-protect
 ```
 
 **共同约束**
@@ -118,15 +118,15 @@ python -X utf8 tools/docx_harden.py 待发.docx --no-protect
 **解除保护**（对方卡住或口令对不上时）：
 
 ```powershell
-python -X utf8 tools/append_tracked_followup.py --unprotect "定稿/xxx.docx"
+python -X utf8 tools/docs/append_tracked_followup.py --unprotect "定稿/xxx.docx"
 ```
 
 ## 域名与邮件
 
 | 脚本 | 用途 | 命令 |
 |---|---|---|
-| `check_domain_whois.py` | 三段式查域名：WHOIS（注册商） / **RDAP（注册局实时，锁以它为准）** / 解析（223.5.5.5 + 权威 SOA） | `python -X utf8 tools/check_domain_whois.py atsglobalparts.com` |
-| `probe_mail_receipt.py` | **只读**探测邮箱是否存在（只走到 RCPT 就断开，绝不发信） | `python -X utf8 tools/probe_mail_receipt.py` |
+| `check_domain_whois.py` | 三段式查域名：WHOIS（注册商） / **RDAP（注册局实时，锁以它为准）** / 解析（223.5.5.5 + 权威 SOA） | `python -X utf8 tools/checks/check_domain_whois.py atsglobalparts.com` |
+| `probe_mail_receipt.py` | **只读**探测邮箱是否存在（只走到 RCPT 就断开，绝不发信） | `python -X utf8 tools/checks/probe_mail_receipt.py` |
 
 > ⚠️ 别用 `nslookup ... 8.8.8.8` 代替第一条 —— 本机会误报「域名不存在」（代理/fake-ip 干扰）。
 
@@ -134,7 +134,7 @@ python -X utf8 tools/append_tracked_followup.py --unprotect "定稿/xxx.docx"
 
 | 脚本 | 用途 | 命令 |
 |---|---|---|
-| `transcribe_meeting.py` | 本地 CPU 转写录音（不依赖付费服务） | `python -X utf8 tools/transcribe_meeting.py <音频>` |
+| `transcribe_meeting.py` | 本地 CPU 转写录音（不依赖付费服务） | `python -X utf8 tools/checks/transcribe_meeting.py <音频>` |
 
 > 转写结果**必须核对说话人**：2026-10-30 那份曾把老板与负责人完全记反，见 `01_录音与沟通记录/清单核验探讨录音转写结果.md` 顶部说明。
 
@@ -142,7 +142,7 @@ python -X utf8 tools/append_tracked_followup.py --unprotect "定稿/xxx.docx"
 
 四个脚本共用一套约定：**模式从环境变量 `REVIEW_MODE` 读，只认 `dry` / `real`**。
 `dry` 只打印命中清单与条数、不写库；`real` 才写入并打印完成标记；正式跑后再 `dry` 应该是 0 命中。
-动库之前先跑 `python tools\local_backup.py` 备份，并用 `python tools\local_restore.py` 演一次能还原。
+动库之前先跑 `python tools\backup\local_backup.py` 备份，并用 `python tools\backup\local_restore.py` 演一次能还原。
 
 | 脚本 | 改什么 | 退回办法 |
 |---|---|---|
@@ -157,7 +157,7 @@ python -X utf8 tools/append_tracked_followup.py --unprotect "定稿/xxx.docx"
 set PATH=D:\atslocal\mariadb-11.4.8-winx64\bin;%PATH%
 set REVIEW_MODE=dry
 D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-file ^
-  D:\MyData\projects\02_独立站\tools\align_nav_vehicle_entries.php ^
+  D:\MyData\projects\02_独立站\tools\site_fix\align_nav_vehicle_entries.php ^
   --path=D:\ats-site\public_html --allow-root --user=1
 ```
 
@@ -176,11 +176,11 @@ D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-file ^
 
 ```powershell
 $env:ATS_PROBE_MODE = 'dry'
-python tools\verify_vendor_export.py
+python tools\data_ops\verify_vendor_export.py
 
 $env:ATS_FTP_USER = '...'; $env:ATS_FTP_PASS = '...'
 $env:ATS_PROBE_MODE = 'real'
-python tools\ftp_probe_upload.py
+python tools\ftp\ftp_probe_upload.py
 ```
 
 `ftp_probe_upload.py` 的连接照抄 `ftp_readonly_probe.py`：`FTP_TLS` → `connect(HOST,21)` → `login()` 单次调用，Python 3.13 的 `login()` 内部自己升级 TLS，手动再 `auth()` 会被服务器回 5xx。结果文件写在临时目录，不入 git。
@@ -198,7 +198,7 @@ python tools\ftp_probe_upload.py
 | 关掉浮动 EN 英国旗切换器 | `GTranslate` 选项的 `floating_language_selector` / `widget_look` |
 | 清空模板假地址假电话 | Header Builder 选项 `whb_header_383034` 的两个 infobox |
 
-跑法同上面的本地站脚本：`set REVIEW_MODE=dry` 看命中，改 `real` 才写，之后再 dry 应全 0。改站前先跑 `python tools\local_backup.py`。实测与退回办法见 `进度汇报/归档_202611/20261113_前端显示问题修复记录.md`。
+跑法同上面的本地站脚本：`set REVIEW_MODE=dry` 看命中，改 `real` 才写，之后再 dry 应全 0。改站前先跑 `python tools\backup\local_backup.py`。实测与退回办法见 `进度汇报/归档_202611/20261113_前端显示问题修复记录.md`。
 
 前端要看真实排版时，用本机 Chrome 无头渲染截图，不要只抓 HTML 文本：
 
@@ -225,7 +225,7 @@ C:\Progra~1\Google\Chrome\Application\chrome.exe --headless=new --disable-gpu ^
 
 **坑二**：`get_locale()` 与 `get_user_locale()` 是两条路——前台走 `get_locale()`（读 `WPLANG`），后台走 `get_user_locale()`（读用户 locale）。所以前台英文、后台中文可以共存；但未登录的登录页仍是英文。
 
-跑法同上面的脚本，改站前先跑 `python tools\local_backup.py`。实测与退回办法见 `进度汇报/20261114_站点语言与顶栏清理记录.md`。
+跑法同上面的脚本，改站前先跑 `python tools\backup\local_backup.py`。实测与退回办法见 `进度汇报/20261114_站点语言与顶栏清理记录.md`。
 
 ## 首页车种入口与站点修复（2026-11-14）
 
@@ -243,7 +243,7 @@ C:\Progra~1\Google\Chrome\Application\chrome.exe --headless=new --disable-gpu ^
 set PATH=D:\atslocal\mariadb-11.4.8-winx64\bin;%PATH%
 set REVIEW_MODE=dry
 D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-file ^
-  D:\MyData\projects\02_独立站\tools\build_home_vehicle_cards.php ^
+  D:\MyData\projects\02_独立站\tools\site_fix\build_home_vehicle_cards.php ^
   --path=D:\ats-site\public_html --allow-root --user=1
 ```
 
@@ -276,7 +276,7 @@ D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-file ^
 
 ```powershell
 $env:ATS_BACKUP_OUT = 'C:\ats-backups\db'
-python tools\local_backup.py --keep 10
+python tools\backup\local_backup.py --keep 10
 ```
 
 空闲检查会跟着实际输出盘走，自动建目录。凭据仍在 `wp-config.php` 里读进内存，不写备份文件之外的地方。
@@ -325,9 +325,9 @@ mcp_call_tool(magpie, call_tool, {"name": "magpie-vision__analyze_image",
 
 | 脚本 | 用途 | 命令 |
 |---|---|---|
-| `archive_old_reports.py` | 把 `进度汇报/` 里够老的日记按月归进 `归档_YYYYMM/`（默认 14 天前；4 份长期口径文件在 KEEP 名单里永不归档）。只移动不删除 | `python -X utf8 tools/archive_old_reports.py --dry` 先看，去掉 `--dry` 执行 |
-| `search_shell_memory.py` | 查 `.codebuddy/memory/` 壳经验库（金额写法、对外措辞等验证过的做法）。**动手前先查** | `python tools/search_shell_memory.py <关键词>` |
-| `cdisk_health_check.ps1` | C 盘余量体检，可用低于 15% 就该清一次（背景见 `C盘清理/`） | `powershell -File tools\cdisk_health_check.ps1` |
+| `archive_old_reports.py` | 把 `进度汇报/` 里够老的日记按月归进 `归档_YYYYMM/`（默认 14 天前；4 份长期口径文件在 KEEP 名单里永不归档）。只移动不删除 | `python -X utf8 tools/checks/archive_old_reports.py --dry` 先看，去掉 `--dry` 执行 |
+| `search_shell_memory.py` | 查 `.codebuddy/memory/` 壳经验库（金额写法、对外措辞等验证过的做法）。**动手前先查** | `python tools/checks/search_shell_memory.py <关键词>` |
+| `cdisk_health_check.ps1` | C 盘余量体检，可用低于 15% 就该清一次（背景见 `C盘清理/`） | `powershell -File tools\checks\cdisk_health_check.ps1` |
 
 `_sync_archive_refs.py` 是上轮归档配套的一次性引用同步脚本，已用完，留着备查不必再跑。
 

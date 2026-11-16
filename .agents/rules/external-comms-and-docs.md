@@ -6,7 +6,7 @@ description: 起草发给建站方、海外买家的邮件与 WhatsApp/微信消
 # 对外沟通与交付文件规矩
 
 ## 起草前与润色顺序
-1. 先跑 `python tools/search_shell_memory.py 对外` 查看工作区记录过的有效话术和金额口径。
+1. 先跑 `python tools/checks/search_shell_memory.py 对外` 查看工作区记录过的有效话术和金额口径。
 2. **先去 AI 味**：对外文案统一过一遍 `humanize` 技能，砍掉官腔、三段式排比、空洞升华和常见翻译腔。
 3. **再按场景加真实感**：
    - 微信 / WhatsApp / 阿里卖家 App 短消息：叠加 `human-typing` 与 `mobile-bubble-pacing-guard`（温和打招呼开场、短气泡、一条只说一件事）。
@@ -20,5 +20,5 @@ description: 起草发给建站方、海外买家的邮件与 WhatsApp/微信消
 4. **说人话**：对外和汇报都用日常大白话，不用空洞行业黑话。
 
 ## 确认单真源与文件防篡改
-- 改对外确认单文案，只改 `tools/make_vendor_scope_docx.py` 里的 `SECTIONS`，再执行 `python -X utf8 tools/make_vendor_scope_docx.py`（生成前先提醒站长关闭 WPS / Word 里正开着的同文件）；不要直接手改 `.docx`。
-- 发往外部的交付件按 `file-hardening` 技能优先发只读 PDF、加水印并记 SHA256；发出稿放 `定稿/`，对方回传放 `01_录音与沟通记录/乙方回传_日期/`，比对修订用 `tools/verify_returned_docx.py`。
+- 改对外确认单文案，只改 `tools/docs/make_vendor_scope_docx.py` 里的 `SECTIONS`，再执行 `python -X utf8 tools/docs/make_vendor_scope_docx.py`（生成前先提醒站长关闭 WPS / Word 里正开着的同文件）；不要直接手改 `.docx`。
+- 发往外部的交付件按 `file-hardening` 技能优先发只读 PDF、加水印并记 SHA256；发出稿放 `定稿/`，对方回传放 `01_录音与沟通记录/乙方回传_日期/`，比对修订用 `tools/docs/verify_returned_docx.py`。

@@ -18,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 # 2026-10-30 整理：录音原件已移入 01_录音与沟通记录/，这里做两处候选兼容旧位置
 _AUDIO_NAME = "新录音_20261029134028.mp3"
 _AUDIO_CANDIDATES = [

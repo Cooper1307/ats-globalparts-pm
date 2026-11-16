@@ -91,10 +91,10 @@
 
 | 要改什么 | 去哪改 | 生成方式 |
 |---|---|---|
-| 对外确认单的**文字** | `tools/make_vendor_scope_docx.py` 里的 `SECTIONS` | `python -X utf8 tools/make_vendor_scope_docx.py` |
+| 对外确认单的**文字** | `tools/docs/make_vendor_scope_docx.py` 里的 `SECTIONS` | `python -X utf8 tools/docs/make_vendor_scope_docx.py` |
 | 对外确认单的**文件** | `20261030_广州维谱噻特科技有限公司_建站需求与效果确认单.docx` | **由脚本生成，禁止手改** |
 | 对外发出的**定稿件** | `定稿/…_回传带修订痕迹.docx`（含文档属性：作者 Cooper Chen 陈露、备注 by ATS INTERNATIONAL TRADING） | 邮件附件取这里 |
-| 我方**追加待补**的修订件 | `定稿/20261030_广州维谱噻特科技有限公司_建站需求与效果确认单_回传带修订痕迹_我方待补.docx` | `python -X utf8 tools/append_tracked_followup.py`（在回传件上以 w:ins 追加，不改对方正文）。**文件名沿用对方同一前缀**，避免对方怀疑来源不同 |
+| 我方**追加待补**的修订件 | `定稿/20261030_广州维谱噻特科技有限公司_建站需求与效果确认单_回传带修订痕迹_我方待补.docx` | `python -X utf8 tools/docs/append_tracked_followup.py`（在回传件上以 w:ins 追加，不改对方正文）。**文件名沿用对方同一前缀**，避免对方怀疑来源不同 |
 
 **对外文档的编辑保护**：该修订件已加 `w:documentProtection w:edit="trackedChanges"`（仅允许修订）。
 效果：对方只能以修订方式写字，**关不掉修订、接受/拒绝不了我方痕迹**，要解除必须输口令。
@@ -256,13 +256,13 @@ Max 定了「结构层我方自己配」。下面这些是**已经在本地 `ats
 
 ```powershell
 # 重出对外确认单（改文案只改脚本 SECTIONS）
-python -X utf8 tools/make_vendor_scope_docx.py
+python -X utf8 tools/docs/make_vendor_scope_docx.py
 
 # 查域名真实状态（WHOIS / RDAP / 解析 三段）
-python tools/check_domain_whois.py atsglobalparts.com
+python tools/checks/check_domain_whois.py atsglobalparts.com
 
 # 只读探测收信
-python tools/probe_mail_receipt.py
+python tools/checks/probe_mail_receipt.py
 ```
 
 > ⚠️ 跑第一条前先关掉 Word / WPS 里打开的那份 docx；被占用时脚本会报「无法写入」并退出，不会写坏原文件。

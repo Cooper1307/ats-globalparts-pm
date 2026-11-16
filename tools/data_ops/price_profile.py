@@ -6,7 +6,7 @@ import re
 import statistics
 from collections import Counter
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 with open(os.path.join(ROOT, "配件导出_全量_221条.csv"), encoding="utf-8-sig") as f:
     a = list(csv.DictReader(f))

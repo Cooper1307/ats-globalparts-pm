@@ -29,7 +29,7 @@ import os
 import re
 from decimal import Decimal, ROUND_HALF_UP
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RAW_DIR = os.path.join(ROOT, "raw_export")
 DEVICE_CSV = os.path.join(ROOT, "整机导出_全部店铺_20261109.csv")
 

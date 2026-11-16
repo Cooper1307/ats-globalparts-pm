@@ -19,7 +19,7 @@ import re
 import sys
 import zipfile
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PKG = os.path.join(ROOT, '对外审校包_20261110')
 ZIP = os.path.join(ROOT, '对外审校包_20261110.zip')
 SUB = os.path.join(PKG, '01_待审文件')

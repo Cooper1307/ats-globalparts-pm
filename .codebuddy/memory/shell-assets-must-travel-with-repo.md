@@ -9,7 +9,7 @@
 
 ## 用过的壳
 1. `.gitignore`：把 `.codebuddy/memory/` 从"Agent 运行态不入库"段摘出来，并在原注释处写清改判原因（经验要跨任务、跨 AI 复用，必须随仓库走）+ 入库前已逐文件核过无口令、无个人手机号。
-2. `AGENTS.md` 开工先读第 8 条：`.codebuddy/memory/` 壳经验库，动手前先跑 `python tools/search_shell_memory.py <关键词>`，对外文案/金额单证/装工具/跑构建前必查。
+2. `AGENTS.md` 开工先读第 8 条：`.codebuddy/memory/` 壳经验库，动手前先跑 `python tools/checks/search_shell_memory.py <关键词>`，对外文案/金额单证/装工具/跑构建前必查。
 3. `操作指南/20261115_原型续作指令_给AIStudio.md` 第一轮读档清单插入一步：读 `.codebuddy/memory/_索引.md`。AI Studio 不 clone 仓库、走整仓导入，所以靠指令带它进去。
 
 ## 效果证据

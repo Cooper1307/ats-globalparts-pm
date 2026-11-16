@@ -24,7 +24,7 @@ PORT = 21
 TIMEOUT = 20
 LOCAL_ROOT = r'D:\ats-site\public_html'
 LOCAL_ZIP = r'D:\MyData\projects\02_独立站\建站方交付内容\atsglobalparts.com.zip'
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..',
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..',
                    '进度汇报', '20261112_线上文件大小核对.txt')
 
 _lines = []

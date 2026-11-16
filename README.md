@@ -59,7 +59,7 @@
 | `域名注册凭证/` | 域名相关的截图、证书、说明 |
 | `进度汇报/` | 每日进展与结论 |
 | `tools/` | 我方自检脚本：查域名、探收信、生成确认单、录音转写 |
-| `99_参考站快照/` | 三个参考站存下来的页面，做设计参考用 |
+| `D:\参考资料\独立站参考站快照/`（2026-11-16 移出工作区） | 三个参考站存下来的页面，做设计参考用 |
 | `公司资料/` | 证件、口令、密码。**只放本机，永不上传** |
 | `临时文件/` `手动修改版/` | 中转区，不参与任何引用 |
 | `.codebuddy/` | 规则、技能、计划存档，别删 |
@@ -88,13 +88,13 @@
 
 ```powershell
 # 查域名真实状态（注册局记录、锁、解析，三样一起看）
-python tools/check_domain_whois.py atsglobalparts.com
+python tools/checks/check_domain_whois.py atsglobalparts.com
 
 # 只问"能不能收信"，问完就走，不真的发
-python tools/probe_mail_receipt.py
+python tools/checks/probe_mail_receipt.py
 
 # 重出给对方的确认单（改文案改脚本，别改 docx）
-python -X utf8 tools/make_vendor_scope_docx.py
+python -X utf8 tools/docs/make_vendor_scope_docx.py
 ```
 
 站点本身在另一个仓库 `D:\ats-site`，起站、体检、还原都在那边：

@@ -10,7 +10,7 @@
 import re, urllib.request, urllib.error, ssl, os
 
 BASE = 'http://127.0.0.1:8080'
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..',
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..',
                    '进度汇报', '20261112_链接走查结果.txt')
 MAX_LINK_CHECK = 12          # 站内链接抽样上限，全量逐个访问太慢
 _lines = []
