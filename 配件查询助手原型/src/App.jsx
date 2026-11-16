@@ -390,7 +390,7 @@ export default function App() {
             </label>
             <label className="select-box">
               <span>排序</span>
-              <select value={sort} onChange={resetPage(setSort)}>
+              <select value={sort} onChange={(event) => resetPage(setSort)(event.target.value)}>
                 <option value="relevance">默认顺序</option>
                 <option value="priceAsc">价格从低到高</option>
                 <option value="priceDesc">价格从高到低</option>
@@ -403,13 +403,13 @@ export default function App() {
             <div className="filter-group">
               <span className="filter-label">商品分类</span>
               <div className="chips">
-                <button type="button" className={!category ? 'chip active' : 'chip'} onClick={resetPage(setCategory)('')}>全部</button>
+                <button type="button" className={!category ? 'chip active' : 'chip'} onClick={() => resetPage(setCategory)('')}>全部</button>
                 {meta?.categories.map((item) => (
                   <button
                     key={item.name}
                     type="button"
                     className={category === item.name ? 'chip active' : 'chip'}
-                    onClick={resetPage(setCategory)(item.name)}
+                    onClick={() => resetPage(setCategory)(item.name)}
                   >
                     {item.name}<small>{item.count}</small>
                   </button>
@@ -419,13 +419,13 @@ export default function App() {
             <div className="filter-group">
               <span className="filter-label">标题识别车型 <em>非原生字段</em></span>
               <div className="chips">
-                <button type="button" className={!vehicle ? 'chip active' : 'chip'} onClick={resetPage(setVehicle)('')}>不限</button>
+                <button type="button" className={!vehicle ? 'chip active' : 'chip'} onClick={() => resetPage(setVehicle)('')}>不限</button>
                 {meta?.vehicles.map((item) => (
                   <button
                     key={item.name}
                     type="button"
                     className={vehicle === item.name ? 'chip active' : 'chip'}
-                    onClick={resetPage(setVehicle)(item.name)}
+                    onClick={() => resetPage(setVehicle)(item.name)}
                   >
                     {item.name}<small>{item.count}</small>
                   </button>
@@ -434,7 +434,7 @@ export default function App() {
             </div>
             <label className="filter-group narrow">
               <span className="filter-label">载重</span>
-              <select value={capacity} onChange={resetPage(setCapacity)}>
+              <select value={capacity} onChange={(event) => resetPage(setCapacity)(event.target.value)}>
                 <option value="">不限</option>
                 {meta?.capacities.map((item) => (
                   <option key={item.name} value={item.name}>{item.name}（{item.count}）</option>
