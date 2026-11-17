@@ -250,7 +250,7 @@ if ($ACT === 'V') {
     echo "用户 = " . var_export($user, true) . "\n";
     echo "站点名 = " . var_export($name, true) . "\n";
     echo "网址 = " . var_export($home, true) . "\n";
-    echo "表数 = $tbls（含备份表）\n";
+    echo "表数 = {$tbls}（含备份表）\n";
     echo "备份表 = " . var_export(one_val($pdo, "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='" . $dbname . "' AND table_name LIKE '" . $BAK . "%'"), true) . " 张\n";
     done_block($id);
     exit;
