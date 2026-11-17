@@ -36,8 +36,8 @@ import getpass
 import urllib.request
 from ftplib import FTP_TLS, error_perm, error_temp
 
-HOST = 'gcam1322.siteground.biz'
-PORT = 21
+HOST = os.environ.get('ATS_FTP_HOST') or 'gcam1322.siteground.biz'
+PORT = int(os.environ.get('ATS_FTP_PORT') or 21)
 TIMEOUT = 25
 REMOTE_ROOT = '/atsglobalparts.com/public_html'
 BASE_HTTP = 'https://atsglobalparts.com'
@@ -45,9 +45,11 @@ MODE = os.environ.get('ATS_PING_MODE', 'dry')
 OUT = r'C:\Users\Lenovo\AppData\Local\Temp\ats_ping_result.txt'
 
 # 本地 php 源文件；上传后的文件名带日期，跑完立刻删
-LOCAL_PHP = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wp-ping-20261117.php')
-NAME = 'ats-ping-20261117.php'
-EXPECT_MARK = 'ATS_PING_OK'
+# 探针可用环境变量换：ATS_PING_LOCAL（本地文件名）/ ATS_PING_REMOTE（上传名）/ ATS_PING_MARK（成功标记）
+LOCAL_PHP = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                         os.environ.get('ATS_PING_LOCAL', 'wp-ping-20261117.php'))
+NAME = os.environ.get('ATS_PING_REMOTE', 'ats-ping-20261117.php')
+EXPECT_MARK = os.environ.get('ATS_PING_MARK', 'ATS_PING_OK')
 EXPECT_TITLE = 'Home Tools - My WordPress'
 
 _lines = []
@@ -179,7 +181,7 @@ def main():
     with open(LOCAL_PHP, 'rb') as fh:
         payload = fh.read()
     say('本地 php 字节数 = %d' % len(payload))
-    if b'wp-load.php' not in payload or b'ATS_PING_OK' not in payload:
+    if b'wp-load.php' not in payload or EXPECT_MARK.encode() not in payload:
         say('本地探针内容不符预期（缺 wp-load 或标记），停止')
         flush()
         return 2
@@ -226,7 +228,7 @@ def main():
         target = NAME
         if target in names:
             say('  同名文件已存在，换名字重试一次')
-            target = 'ats-ping-20261117-2.php'
+            target = NAME.rsplit('.', 1)[0] + '-2.' + NAME.rsplit('.', 1)[1]
             _active_name = target
             if target in names:
                 say('  换名后仍存在，停止，绝不覆盖')
