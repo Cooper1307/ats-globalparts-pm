@@ -96,6 +96,10 @@ def main():
         print('找不到补传单:', FTPLIST)
         return 2
     img_jobs = [x.strip() for x in FTPLIST.read_text(encoding='utf-8').splitlines() if x.strip()]
+    only = os.environ.get('ATS_FTP_ONLY', '')
+    if only:
+        img_jobs = [p for p in img_jobs if only.lower() in p.lower()]
+        print('过滤模式 ATS_FTP_ONLY=%r：只传 %d 项' % (only, len(img_jobs)))
     jobs = [MUPRO] + ['wp-content/uploads/' + p for p in img_jobs]
     total = sum((SITE_LOCAL / j).stat().st_size for j in jobs if (SITE_LOCAL / j).is_file())
     print('任务: mu-plugin 1 个 + 自制图 %d 张，本机合计 %.1f MB' % (len(img_jobs), total / 1048576))

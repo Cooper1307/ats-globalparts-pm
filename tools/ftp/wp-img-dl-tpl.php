@@ -65,7 +65,75 @@ function page_url($id, $act) {
 
 echo "ATS_IMG id=$id act=$ACT\n";
 
-/* ---------- D 下载原图 ---------- */
+/* ---------- D 下载原图（curl_multi 并行一批） ----------
+ * 逐张单连接实测慢（单连接 TLS 握手开销大，持续拉还降到 ~9s/张）。改成一批 PAR 张并发：
+ * curl_multi 对同一 host 会复用连接，把每批从「N×9秒」压到「≈1次往返」。批间检查时间预算。 */
+function dl_batch($batch, $UPLOADS) {
+    $out = array();
+    $mh = curl_multi_init();
+    $jobs = array();
+    foreach ($batch as $r) {
+        $path = $r[0]; $url = $r[1];
+        $target = $UPLOADS . '/' . $path;
+        $tdir = dirname($target);
+        if (!is_dir($tdir)) { @mkdir($tdir, 0755, true); }
+        $fp = @fopen($target . '.part', 'wb');
+        if (!$fp) { $out[] = array('path' => $path, 'ok' => false, 'reason' => '建文件失败'); continue; }
+        $ch = curl_init($url);
+        curl_setopt_array($ch, array(
+            CURLOPT_FILE => $fp,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_TIMEOUT => 30,
+            CURLOPT_CONNECTTIMEOUT => 12,
+            CURLOPT_SSL_VERIFYPEER => false,
+            CURLOPT_SSL_VERIFYHOST => 0,
+            CURLOPT_NOSIGNAL => 1,
+            CURLOPT_USERAGENT => 'Mozilla/5.0 (compatible; ATS-sync)',
+        ));
+        curl_multi_add_handle($mh, $ch);
+        $jobs[(int)$ch] = array('ch' => $ch, 'fp' => $fp, 'path' => $path, 'target' => $target);
+    }
+    if ($jobs) {
+        $active = 0;
+        do {
+            $status = curl_multi_exec($mh, $active);
+            if ($status === -1) { break; }   // CURLM_CALL_MULTI_PERFORM（老版本），再转一圈
+            if ($active > 0) { curl_multi_select($mh, 0.2); }
+        } while ($active > 0);
+        // 读完成消息把每条落账
+        while (($info = curl_multi_info_read($mh)) !== false) {
+            $h = $info['handle']; $k = (int)$h;
+            if (!isset($jobs[$k])) { continue; }
+            $j = $jobs[$k];
+            $code = curl_getinfo($j['ch'], CURLINFO_HTTP_CODE);
+            curl_multi_remove_handle($mh, $j['ch']);
+            curl_close($j['ch']);
+            fclose($j['fp']);
+            unset($jobs[$k]);
+            @clearstatcache(true, $j['target'] . '.part');
+            $isz = is_file($j['target'] . '.part') ? filesize($j['target'] . '.part') : 0;
+            if ($code == 200 && $isz > 1024 && @getimagesize($j['target'] . '.part') !== false) {
+                @rename($j['target'] . '.part', $j['target']);
+                $out[] = array('path' => $j['path'], 'ok' => true, 'reason' => '');
+            } else {
+                @unlink($j['target'] . '.part');
+                $out[] = array('path' => $j['path'], 'ok' => false, 'reason' => 'http=' . $code . '|bytes=' . $isz);
+            }
+        }
+        // 时间到点强杀仍未完成的：记失败（下一轮按路径重试，不算丢）
+        foreach ($jobs as $j) {
+            curl_multi_remove_handle($mh, $j['ch']);
+            curl_close($j['ch']);
+            fclose($j['fp']);
+            @unlink($j['target'] . '.part');
+            $out[] = array('path' => $j['path'], 'ok' => false, 'reason' => 'timeout');
+        }
+    }
+    curl_multi_close($mh);
+    return $out;
+}
+function curl_multi_errno_count($mh) { return true; } // 兼容占位：完成靠 info_read 判定
+
 if ($ACT === 'D') {
     $jf = jobs_file($dir, $id);
     if (!$jf) { echo "找不到作业单 ats-imgjobs-$id.csv\n"; exit(1); }
@@ -80,67 +148,47 @@ if ($ACT === 'D') {
     }
     $st = load_state($dir, $id);
     $done = $st['done']; $fail = $st['fail'];
-    echo '作业 ' . count($rows) . " 条，已完成 " . count($done) . "，已失败 " . count($fail) . "\n";
-
-    $t0 = microtime(true); $ok = 0; $skipped = 0; $newfail = 0; $i = 0;
     // fail 条目存的是「路径|原因」，去重要按路径算，否则重跑一轮就多记一条
     $failset = array(); foreach ($fail as $x) { $bp = strpos($x, '|'); $failset[$bp === false ? $x : substr($x, 0, $bp)] = 1; }
     $donerset = array(); foreach ($done as $x) { $donerset[$x] = 1; }
 
+    // 队列 = 未成功且未失败；其中磁盘上已是真图的（上一轮物理下好但没记账）先记成功，重启秒跳
+    $queue = array(); $preexist = 0;
     foreach ($rows as $r) {
-        $i++;
-        $path = $r[0]; $url = $r[1];
-        if (isset($donerset[$path]) || isset($failset[$path])) { continue; }
-
-        $target = $UPLOADS . '/' . $path;
-        $tdir = dirname($target);
-        $isbad = false;
-
-        // 已存在且是真图就跳过（可反复重跑不重复下载）
+        $p = $r[0];
+        if (isset($donerset[$p]) || isset($failset[$p])) { continue; }
+        $target = $UPLOADS . '/' . $p;
         if (is_file($target) && @getimagesize($target) !== false) {
-            $skipped++; $done[] = $path; $donerset[$path] = 1;
+            $done[] = $p; $donerset[$p] = 1; $preexist++;
         } else {
-            if (!is_dir($tdir)) { @mkdir($tdir, 0755, true); }
-            $fp = @fopen($target . '.part', 'wb');
-            if (!$fp) { $fail[] = $path . '|建文件失败'; $failset[$path] = 1; $newfail++; }
-            else {
-                $ch = curl_init($url);
-                curl_setopt_array($ch, array(
-                    CURLOPT_FILE => $fp,
-                    CURLOPT_FOLLOWLOCATION => true,
-                    CURLOPT_TIMEOUT => 40,
-                    CURLOPT_CONNECTTIMEOUT => 10,
-                    CURLOPT_SSL_VERIFYPEER => false,
-                    CURLOPT_USERAGENT => 'Mozilla/5.0 (compatible; ATS-sync)',
-                ));
-                $res = curl_exec($ch);
-                $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-                curl_close($ch);
-                fclose($fp);
-                clearstat_cache($target . '.part');
-                $isz = is_file($target . '.part') ? filesize($target . '.part') : 0;
-                if ($res !== false && $code == 200 && $isz > 1024 && @getimagesize($target . '.part') !== false) {
-                    @rename($target . '.part', $target);
-                    $ok++; $done[] = $path; $donerset[$path] = 1;
-                } else {
-                    @unlink($target . '.part');
-                    $fail[] = $path . '|http=' . $code . '|bytes=' . $isz;
-                    $failset[$path] = 1; $newfail++;
-                }
-            }
+            $queue[] = $r;
         }
-        if ($i % 15 === 0 || ($ok + $skipped + $newfail) % 60 === 0) {
-            save_state($dir, $id, array('done' => $done, 'fail' => $fail));
+    }
+    echo '作业 ' . count($rows) . " 条，已记账 " . count($done) . "，已失败 " . count($fail) . "，本轮磁盘已有 {$preexist}\n";
+    echo '待下载 ' . count($queue) . " 条\n";
+
+    $PAR = (int)(getenv('ATS_IMG_PAR') ?: 15);
+    if ($PAR < 1) { $PAR = 15; } if ($PAR > 30) { $PAR = 30; }
+    $t0 = microtime(true); $ok = 0; $newfail = 0; $li = 0; $total = count($queue); $batches = 0;
+    while ($li < $total) {
+        $batch = array_slice($queue, $li, $PAR);
+        $li += count($batch); $batches++;
+        $res = dl_batch($batch, $UPLOADS);
+        foreach ($res as $item) {
+            if ($item['ok']) { $done[] = $item['path']; $donerset[$item['path']] = 1; $ok++; }
+            else { $fail[] = $item['path'] . '|' . $item['reason']; $failset[$item['path']] = 1; $newfail++; }
         }
-        if (!$cli && microtime(true) - $t0 > 50) { break; }
+        save_state($dir, $id, array('done' => $done, 'fail' => $fail));
+        if (!$cli && (microtime(true) - $t0 > 55)) { break; }
     }
     save_state($dir, $id, array('done' => $done, 'fail' => $fail));
 
     $finished = (count($done) + count($fail)) >= count($rows);
-    echo "本轮：下载 {$ok}，已存在跳过 {$skipped}，失败 {$newfail}\n";
+    $el = max(microtime(true) - $t0, 1);
+    echo "本轮：并行 {$PAR}/批，批数 {$batches}，下载 {$ok}，失败 {$newfail}，用时 " . round($el) . " 秒（约 " . round($ok / $el, 1) . " 张/秒）\n";
     echo '进度：' . (count($done) + count($fail)) . ' / ' . count($rows) . "\n";
     if ($finished) {
-        echo "下载全部结束。下一步重建缩略图：" . ($cli ? page_url($id, 'G') : page_url($id, 'G')) . "\n";
+        echo "下载全部结束。下一步重建缩略图：" . page_url($id, 'G') . "\n";
         if ($fail) { echo "失败清单（前20）：\n  " . implode("\n  ", array_slice($fail, 0, 20)) . "\n"; }
         echo "IMG_D_DONE\n";
     } else {
@@ -150,7 +198,6 @@ if ($ACT === 'D') {
 }
 
 function clearstat_cache($f) {}
-function clearstat_cache_alias($f) { @clearstatcache(); }
 
 /* ---------- G 重建缩略图（需要 WordPress） ---------- */
 if ($ACT === 'G') {
