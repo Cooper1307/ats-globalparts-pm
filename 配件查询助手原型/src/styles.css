@@ -31,7 +31,23 @@ html { scroll-behavior: smooth; }
 #governance-section {
   scroll-margin-top: 88px;
 }
-body { margin: 0; background: #ffffff; color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  background: #ffffff;
+  /* 瑞士网格纸：48px 主格 + 12px 细格，极淡，只作质感不打扰内容 */
+  background-image:
+    linear-gradient(rgba(0, 66, 130, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 66, 130, 0.028) 1px, transparent 1px),
+    linear-gradient(rgba(0, 66, 130, 0.014) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 66, 130, 0.014) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px, 12px 12px, 12px 12px;
+  color: var(--ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+/* 卡片/纯白区块自带底色，盖住网格避免花 */
+.product-card, .showcase-visual-card, .swiss-btn-primary, .swiss-btn-secondary,
+.error-banner, .offline-banner, input, select, textarea, .ask-panel { background-color: #ffffff; }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -252,6 +268,17 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--accent);
+  text-transform: uppercase;
+}
+/* 瑞士编号：kicker 前竖杠强化栅格秩序 */
+.swiss-hero-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 11px;
+  background: var(--accent);
+  margin-right: 8px;
+  transform: translateY(1px);
 }
 .swiss-hero-main h1 {
   margin: 0 0 14px;
@@ -897,10 +924,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: border-color .15s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color .15s cubic-bezier(0.16, 1, 0.3, 1), transform .15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .15s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .product-card:hover {
   border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 43, 92, 0.09);
 }
 .card-image-button {
   padding: 16px;
@@ -925,7 +954,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
 .card-meta { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
 .meta-sep { color: #b9c3d1; }
-.sku { font-family: var(--mono); font-weight: 600; color: var(--accent); font-size: 12px; }
 .card-body h2 { font-size: 14.5px; font-weight: 600; line-height: 1.45; margin: 8px 0 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 42px; color: var(--ink); }
 .card-title-btn {
   border: 0;
@@ -943,8 +971,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   color: var(--muted);
   line-height: 1.45;
 }
-.card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; border-top: 1px solid var(--line-soft); padding-top: 12px; }
-.card-foot strong { font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.card-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: auto; border-top: 1px solid var(--line-soft); padding-top: 12px; }
+/* 瑞士数字风：价格大号 mono + 表格数字（tabular-nums），SKU 小号 mono 全大写字距 */
+.card-foot strong { font-family: var(--mono); font-size: 17px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.sku { font-family: var(--mono); font-weight: 600; color: var(--accent); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; }
 .card-foot-actions { display: flex; align-items: center; gap: 6px; }
 .card-detail-btn,
 .card-foot button {
