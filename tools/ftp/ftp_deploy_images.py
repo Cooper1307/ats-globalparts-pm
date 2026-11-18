@@ -74,7 +74,8 @@ def curl(url, timeout=115):
 
 
 def drive(url, label, max_rounds=400):
-    """反复访问直到出现完成语；出错立即返回失败。"""
+    """反复访问直到出现完成语。空响应/403 先连试 4 次（防火墙偶尔掐），仍不通才停。"""
+    empties = 0
     for i in range_rounds(max_rounds):
         time.sleep(4)   # 线上对连续请求会 403
         out = curl(url)
@@ -82,11 +83,18 @@ def drive(url, label, max_rounds=400):
         tail = lines[-1][:120] if lines else '(空响应)'
         print('  [%s 第%d轮] %s' % (label, i + 1, tail))
         if out == '' or 'Not Found' in out[:40]:
-            print('  线上没响应或 404，停。检查文件是否传上、是否被删。')
+            # 空响应多半是防火墙 403/掐线，不是任务死；连吃 4 次才认输
+            empties += 1
+            if empties < 4:
+                print('    线上暂时没响应（第%d次），等 %d 秒重试' % (empties, 10 * empties))
+                time.sleep(10 * empties)
+                continue
+            print('  连试 4 次都不响应，停。数据在断点上，重跑即续。')
             return False
-        if '找不到作业单' in out or '找不到 wp-load' in out or 'Fatal error' in out or 'Warning: ' in out and ' Undefined' in out:
+        if '找不到作业单' in out or '找不到 wp-load' in out or 'Fatal error' in out or ('Warning: ' in out and ' Undefined' in out):
             print('  ' + '\n  '.join(lines[-6:]))
             return False
+        empties = 0
         if '继续：' not in out:
             return True
     print('  轮次用完仍未完成，停')

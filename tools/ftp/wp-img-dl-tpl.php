@@ -215,8 +215,14 @@ if ($ACT === 'G') {
         . " WHERE pm.meta_key='_wp_attached_file' AND p.post_type='attachment'"
         . " AND pm.meta_value LIKE '2026/11/%'");
     $stf = $dir . '/ats-img-' . $id . '.gen';
-    $gen = is_file($stf) ? (array)json_decode(@file_get_contents($stf), true) : array();
-    $genset = array(); foreach ($gen as $x) { $genset[$x] = 1; }
+    $gen = array();
+    if (is_file($stf)) {
+        foreach (explode("\n", (string)@file_get_contents($stf)) as $ln) {
+            $ln = trim(str_replace('\\/', '/', $ln));   // 兼容旧 JSON 版里的 \/ 转义
+            if ($ln !== '' && $ln[0] !== '[' && $ln[0] !== '"') { $gen[] = $ln; }
+        }
+    }
+    $genset = array(); foreach ($gen as $x) { $genset[str_replace('\\/', '/', $x)] = 1; }
 
     $t0 = microtime(true); $made = 0; $missing = 0; $errn = 0; $hitlimit = false;
     foreach ($rows as $path) {
@@ -232,11 +238,11 @@ if ($ACT === 'G') {
         $meta = @wp_generate_attachment_metadata((int)$aid, $target);
         if ($meta) { update_post_meta((int)$aid, '_wp_attachment_metadata', $meta); $made++; }
         else { $errn++; }
-        $gen[] = $path; $genset[$path] = 1;
-        if (count($gen) % 20 === 0) { @file_put_contents($stf, json_encode($gen)); }
+        $gen[] = str_replace('\\/', '/', $path); $genset[str_replace('\\/', '/', $path)] = 1;
+        if (count($gen) % 10 === 0) { @file_put_contents($stf, implode("\n", $gen)); }
         if (!$cli && microtime(true) - $t0 > 45) { $hitlimit = true; break; }
     }
-    @file_put_contents($stf, json_encode($gen));
+    @file_put_contents($stf, implode("\n", $gen));
     // 完成 = 这一轮把整张表走完了（没被 45 秒截断）。缺图不算未完成——它们等 FTP 后下轮 G 再补
     $done_all = !$hitlimit;
     echo "本轮：重建 {$made}，图缺失 {$missing}，无附件/失败 {$errn}\n";
