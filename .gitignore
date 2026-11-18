@@ -202,3 +202,4 @@ yarn-error.log*
 
 # Claude Code 会话缓存（非项目文件）
 .deja/
+ai studio build模式/
