@@ -1,0 +1,48 @@
+站内链接走查结果（2026-11-12）
+只读检查，不改任何站点内容。数据来自 http://127.0.0.1:8080
+本地 PHP 为单线程服务，每页约 7~8 秒，链接为抽样检查。
+
+=== 1. 关键页面可达性（串行，每页约 8 秒） ===
+  /                                          200  bytes=190532
+  /shop/                                     200  bytes=285133
+  /contact-us/                               200  bytes=179975
+  /product-category/body/                    200  bytes=287373
+  /product-category/wheel/                   200  bytes=287139
+  /product-category/handle/                  200  bytes=287747
+=== 2. 站内链接去重=164，抽样检查前 12 条 ===
+    /                                                    200  bytes=190532
+    /?p=4439                                             200  bytes=179975
+    /cart/                                               200  bytes=260200
+    /comments/feed/                                      200  bytes=703
+    /compare/                                            200  bytes=185497
+    /contact-us/                                         200  bytes=179975
+    /feed/                                               200  bytes=1081
+    /my-account/                                         200  bytes=186142
+    /my-account/?action=register                         200  bytes=186216
+    /my-account/lost-password/                           200  bytes=184593
+    /parcel-panel/                                       200  bytes=182577
+    /product-category/body/                              200  bytes=287373
+  抽样中非 200=0
+=== 3. 询价按钮链路 ===
+  抽样商品页=/product/10-215-50-block-tread-760465/ 状态=200 bytes=295867
+  含询价按钮=True
+  含官方邮箱 mailto=True
+  邮件主题带货号/商品名=True
+=== 4. 首页残留检查（首页字节数=190025） ===
+  Fashion                ok
+  Hand Made              ok
+  Minimalism             ok
+  Electronics            ok
+  Cars                   ok
+  Deutsch                ok
+  Japan (JPY)            ok
+  手动托盘车                  ok
+  TO BE CONFIRMED        ok
+  This page is a draft   ok
+  100% compatible        ok
+  guaranteed             ok
+  zero risk              ok
+  fully tested           ok
+  Free Shipping          ok
+  in Stock               ok
+LINKCHECK_DONE
