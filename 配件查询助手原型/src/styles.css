@@ -2859,3 +2859,17 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   color: var(--muted);
   letter-spacing: 0.02em;
 }
+
+/* B2 车型 mono 编码：右上角与序号对称，专业识别感 */
+.showcase-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.showcase-vehicle-code {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}

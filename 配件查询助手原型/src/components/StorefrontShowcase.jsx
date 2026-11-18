@@ -120,6 +120,15 @@ export function VehicleAndCategoryShowcase({
             const imgSrc = item.sampleImage || sampleImage
             const isActive = activeVehicle === item.key
             const tileIndex = String(idx + 1).padStart(2, '0')
+            // B2 车型 mono 编码（对标参考站品牌标带的专业识别感；key 为中文品类名）
+            const VEHICLE_CODES = {
+              搬运车: 'PT-M',
+              电动托盘车: 'PT-E',
+              电动堆高车: 'ST-E',
+              高空作业车: 'LT-A',
+              叉车: 'CF',
+            }
+            const vehicleCode = VEHICLE_CODES[item.key] || `V${idx + 1}`
             return (
               <button
                 key={item.key}
@@ -129,6 +138,7 @@ export function VehicleAndCategoryShowcase({
               >
                 <div className="showcase-card-top">
                   <span className="showcase-card-index">{tileIndex}</span>
+                  <span className="showcase-vehicle-code">{vehicleCode}</span>
                 </div>
                 <div className="showcase-card-thumb">
                   {imgSrc ? (
