@@ -199,3 +199,6 @@ yarn-error.log*
 .gemini/
 .agents/*.local.*
 .agents/**/*.local.*
+
+# Claude Code 会话缓存（非项目文件）
+.deja/
