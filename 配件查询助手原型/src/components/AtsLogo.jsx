@@ -5,7 +5,8 @@
  * - variant="white"：页脚深蓝底使用纯白透明底原图 (/ats-logo-white.png，与 tools/make_white_logo.py 规则完全一致)
  */
 export default function AtsLogo({ variant = 'navy', className = '', height = 42 }) {
-  const src = variant === 'white' ? '/ats-logo-white.png' : '/ats-logo-navy.png'
+  // 静态嵌入到 /assistant/ 子目录时绝对根路径会找不到 logo，用 import.meta.env.BASE_URL 自动适配
+  const src = `${import.meta.env.BASE_URL}${variant === 'white' ? 'ats-logo-white.png' : 'ats-logo-navy.png'}`
 
   return (
     <img
