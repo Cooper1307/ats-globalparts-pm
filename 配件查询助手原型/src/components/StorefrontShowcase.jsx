@@ -197,6 +197,44 @@ export function AboutContactSection({ lang = 'zh', onOpenBasket }) {
         )}
       </div>
 
+      {/* B5 三栏服务卡（对标参考站 Online Q&A / Sales Service / Multi-Location，陈述句口径） */}
+      <div className="service-trio">
+        <div className="service-card">
+          <span className="service-num" aria-hidden="true">S1</span>
+          <h3>{lang === 'en' ? 'Bilingual Support' : '双语支持'}</h3>
+          <p>
+            {lang === 'en'
+              ? 'Catalog and quotation in English or Chinese — reply in whichever language you write in.'
+              : '目录与报价单均提供中英文版本——用哪种语言来询价，就用哪种语言回复。'}
+          </p>
+        </div>
+        <div className="service-card">
+          <span className="service-num" aria-hidden="true">S2</span>
+          <h3>{lang === 'en' ? 'Fitment Verification' : '适配核对'}</h3>
+          <p>
+            {lang === 'en'
+              ? 'Send a photo of the old part or its nameplate; we verify the match against the catalogue before quoting.'
+              : '发来旧件照片或铭牌照片，报价前先对照目录核实适配。'}
+          </p>
+        </div>
+        <div className="service-card">
+          <span className="service-num" aria-hidden="true">S3</span>
+          <h3>{lang === 'en' ? 'Warehouse in Wuhan' : '武汉现货仓'}</h3>
+          <p>
+            {lang === 'en'
+              ? 'Listed items are stocked and dispatched from our Wuhan warehouse.'
+              : '在售商品由武汉仓库备货发运。'}
+          </p>
+        </div>
+      </div>
+
+      {/* B7 物流方式文字带（不做第三方 logo 墙，避免商标合规风险） */}
+      <p className="shipping-line">
+        {lang === 'en'
+          ? 'Shipping via DHL / FedEx / SF Express / sea freight — quoted per order by destination.'
+          : '运输方式：DHL / FedEx / 顺丰国际 / 海运——按目的地逐单报价。'}
+      </p>
+
       <div className="contact-plain-block">
         <div className="swiss-head-left swiss-head-compact">
           <span className="swiss-section-num" aria-hidden="true">06</span>

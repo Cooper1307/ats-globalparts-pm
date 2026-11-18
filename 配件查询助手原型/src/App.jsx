@@ -507,6 +507,16 @@ export default function App() {
       )
   }, [lang])
 
+  // B4 最新上架横滑带：CSV 行序倒序 = 最新（server id = 行序），不随筛选变化
+  const [latest, setLatest] = useState([])
+  useEffect(() => {
+    const params = new URLSearchParams({ page: '1', pageSize: '8', sort: 'latest', lang })
+    fetch(`/api/products?${params}`)
+      .then((response) => response.json())
+      .then((data) => setLatest(data.items || []))
+      .catch(() => {})
+  }, [lang])
+
   useEffect(() => {
     const params = new URLSearchParams({
       page: String(page),
@@ -714,6 +724,12 @@ export default function App() {
 
       <div className="app-shell" id="top">
         <main>
+          {/* B1 顶栏三承诺带（对标 chenkenauto 顶栏，陈述句口径） */}
+          <div className="topbar-commit" aria-hidden="true">
+            <span>{lang === 'en' ? 'Bilingual catalog · EN / 中文' : '双语目录 · 中英对照'}</span>
+            <span>{lang === 'en' ? 'Photo-based part identification' : '旧件拍照核对适配'}</span>
+            <span>{lang === 'en' ? 'Quotes replied within 1 business day' : '询价下一工作日回复'}</span>
+          </div>
           {/* Swiss Asymmetric Editorial Hero Grid */}
           <section className="swiss-hero" aria-label={lang === 'en' ? 'Storefront Overview' : '首页总览'}>
             <div className="swiss-hero-main">
@@ -787,6 +803,42 @@ export default function App() {
             }}
             lang={lang}
           />
+
+          {/* B4 最新上架横滑带（对标参考站 Hot Selling，无假划线价） */}
+          {latest.length > 0 && (
+            <section className="latest-rail-section" aria-label={lang === 'en' ? 'Latest Listed' : '最新上架'}>
+              <div className="latest-rail-head">
+                <span className="swiss-section-num" aria-hidden="true">—</span>
+                <h2>{lang === 'en' ? 'Latest Listed' : '最新上架'}</h2>
+                <span className="latest-rail-note">
+                  {lang === 'en' ? 'most recently added SKUs' : '最近加入目录的货号'}
+                </span>
+              </div>
+              <div className="latest-rail" role="list">
+                {latest.map((p) => (
+                  <a
+                    key={p.sku}
+                    role="listitem"
+                    className="latest-card"
+                    href={`/?sku=${encodeURIComponent(p.sku)}`}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      setSelectedSku(p.sku)
+                    }}
+                  >
+                    <span className="latest-badge">New</span>
+                    <span className="latest-card-img">
+                      {p.images?.[0] ? <img src={p.images[0]} alt="" loading="lazy" /> : <span className="image-fallback">ATS</span>}
+                    </span>
+                    <span className="latest-card-sku">{p.sku}</span>
+                    <span className="latest-card-name">
+                      {(lang === 'en' ? p.cleanNameEn : p.cleanNameZh) || p.name}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
 
           <section
             id="catalog-section"

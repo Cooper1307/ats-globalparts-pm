@@ -2741,3 +2741,121 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     color: #004282;
   }
 }
+
+/* ===== 瑞士风第二轮（对标 chenkenauto，2026-11-18）===== */
+
+/* B1 顶栏三承诺带：mono 小字三段，下边线利落 */
+.topbar-commit {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  border-bottom: 1px solid var(--line);
+  padding: 7px 2px;
+  text-transform: uppercase;
+}
+@media (max-width: 720px) {
+  .topbar-commit { flex-direction: column; gap: 3px; font-size: 10.5px; }
+}
+
+/* B4 最新上架横滑带：1px 缝隙网格呼应第一轮，卡片可横滚 */
+.latest-rail-section { margin: 34px 0 0; }
+.latest-rail-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.latest-rail-head h2 { margin: 0; font-size: 20px; letter-spacing: -0.015em; }
+.latest-rail-note { font-size: 12.5px; color: var(--muted); }
+.latest-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 200px;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.latest-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  text-decoration: none;
+  padding: 14px 14px 16px;
+  transition: background-color 0.15s ease;
+}
+.latest-card:hover { background: var(--accent-soft); }
+.latest-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  background: #c02b2b;
+  padding: 2px 7px;
+}
+.latest-card-img {
+  height: 128px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+}
+.latest-card-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.latest-card-sku {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.latest-card-name {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* B5 三栏服务卡：mono 编号 + 无图纯排版 */
+.service-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin: 26px 0 0;
+}
+.service-card { background: #ffffff; padding: 18px 20px 20px; }
+.service-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+.service-card h3 { margin: 6px 0 8px; font-size: 15px; letter-spacing: -0.01em; }
+.service-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+@media (max-width: 720px) {
+  .service-trio { grid-template-columns: 1fr; }
+}
+
+/* B7 物流文字带：单行 mono 注脚 */
+.shipping-line {
+  margin: 16px 0 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}

@@ -295,6 +295,8 @@ app.get('/api/products', (req, res) => {
   if (sort === 'priceAsc') list = [...list].sort((a, b) => a.price - b.price)
   if (sort === 'priceDesc') list = [...list].sort((a, b) => b.price - a.price)
   if (sort === 'sku') list = [...list].sort((a, b) => a.sku.localeCompare(b.sku))
+  // Latest Listed 带：CSV 行序倒序（id = 行序，行序即上架顺序）
+  if (sort === 'latest') list = [...list].sort((a, b) => b.id - a.id)
 
   const size = Math.min(Math.max(Number(pageSize) || 24, 1), 100)
   const current = Math.max(Number(page) || 1, 1)
