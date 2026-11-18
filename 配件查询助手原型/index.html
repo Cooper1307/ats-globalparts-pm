@@ -4,10 +4,35 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>配件查询助手 · ATS INTERNATIONAL TRADING</title>
-    <meta name="description" content="配件查询助手原型：浏览与筛选 464 条商品，数据来自商品 CSV。" />
+    <meta name="description" content="ATS INTERNATIONAL TRADING 工业车辆整机与配件目录：浏览与筛选 464 条商品、AI 问件与官方 WhatsApp/邮箱批量询价。" />
+    <meta property="og:title" content="配件查询助手 · ATS INTERNATIONAL TRADING" />
+    <meta property="og:description" content="ATS INTERNATIONAL TRADING 工业车辆整机与配件目录：464 条商品检索、AI 问件与官方批量询价。" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#004282" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ATS Parts" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="/pwa-192x192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      window.addEventListener('unhandledrejection', function (event) {
+        var msg = event && event.reason && (event.reason.message || String(event.reason));
+        if (typeof msg === 'string' && msg.indexOf('WebSocket closed without opened') !== -1) {
+          event.preventDefault();
+        }
+      });
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
