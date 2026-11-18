@@ -495,26 +495,40 @@ export default function App() {
   }, [selectedSku])
 
   useEffect(() => {
-    fetch('/api/meta')
-      .then((response) => response.json())
+    // 静态数据模式：优先读 /assistant/data/（嵌入主站无 Node 服务时的数据源），404 则回落 Node API
+    fetch('/assistant/data/meta.json')
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error('no-static'))))
       .then(setMeta)
       .catch(() =>
-        setError(
-          lang === 'en'
-            ? 'Failed to load catalog metadata. Please check server status.'
-            : '无法读取商品目录信息，请检查服务是否启动',
-        ),
+        fetch('/api/meta')
+          .then((response) => response.json())
+          .then(setMeta)
+          .catch(() =>
+            setError(
+              lang === 'en'
+                ? 'Failed to load catalog metadata. Please check server status.'
+                : '无法读取商品目录信息，请检查服务是否启动',
+            ),
+          ),
       )
   }, [lang])
 
-  // B4 最新上架横滑带：CSV 行序倒序 = 最新（server id = 行序），不随筛选变化
+  // B4 最新上架横滑带：静态模式按 id 倒序取前 8，API 模式走 latest 排序
   const [latest, setLatest] = useState([])
   useEffect(() => {
-    const params = new URLSearchParams({ page: '1', pageSize: '8', sort: 'latest', lang })
-    fetch(`/api/products?${params}`)
-      .then((response) => response.json())
-      .then((data) => setLatest(data.items || []))
-      .catch(() => {})
+    fetch('/assistant/data/products.json')
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error('no-static'))))
+      .then((all) => {
+        const sorted = [...all].sort((a, b) => b.id - a.id).slice(0, 8)
+        setLatest(sorted)
+      })
+      .catch(() => {
+        const params = new URLSearchParams({ page: '1', pageSize: '8', sort: 'latest', lang })
+        fetch(`/api/products?${params}`)
+          .then((response) => response.json())
+          .then((data) => setLatest(data.items || []))
+          .catch(() => {})
+      })
   }, [lang])
 
   useEffect(() => {
@@ -535,25 +549,59 @@ export default function App() {
     let cancelled = false
     setLoading(true)
     setError('')
-    fetch(`/api/products?${params}`)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(lang === 'en' ? 'Failed to load product list' : '读取商品列表失败')
+
+    // 静态数据模式：products.json 全量在前端筛选/排序/分页（嵌入主站档）
+    const runStatic = async () => {
+      try {
+        const response = await fetch('/assistant/data/products.json')
+        if (!response.ok) throw new Error('no-static')
+        const all = await response.json()
+        const kw = keyword.trim().toLowerCase()
+        let list = all
+        if (kw) {
+          list = list.filter((p) =>
+            [p.sku, p.name, p.cleanNameEn, p.cleanNameZh, p.categories].some((v) =>
+              String(v || '').toLowerCase().includes(kw),
+            ),
+          )
         }
-        return response.json()
-      })
-      .then((data) => {
+        if (category) list = list.filter((p) => p.categories === category)
+        if (vehicle) list = list.filter((p) => p.vehicle === vehicle)
+        if (capacity) list = list.filter((p) => String(p.capacity || '').toLowerCase() === capacity.toLowerCase())
+        if (sort === 'priceAsc') list = [...list].sort((a, b) => a.price - b.price)
+        else if (sort === 'priceDesc') list = [...list].sort((a, b) => b.price - a.price)
+        else if (sort === 'sku') list = [...list].sort((a, b) => String(a.sku).localeCompare(b.sku))
+        else if (sort === 'latest') list = [...list].sort((a, b) => b.id - a.id)
+        const size = PAGE_SIZE
+        const startIdx = (page - 1) * size
         if (!cancelled) {
-          setResult(data)
+          setResult({ total: list.length, items: list.slice(startIdx, startIdx + size) })
           setLoading(false)
         }
-      })
-      .catch((err) => {
-        if (!cancelled) {
-          setError(err.message)
-          setLoading(false)
-        }
-      })
+      } catch (errStatic) {
+        // 静态数据不可用 → 回落 Node API
+        fetch(`/api/products?${params}`)
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error(lang === 'en' ? 'Failed to load product list' : '读取商品列表失败')
+            }
+            return response.json()
+          })
+          .then((data) => {
+            if (!cancelled) {
+              setResult(data)
+              setLoading(false)
+            }
+          })
+          .catch((err) => {
+            if (!cancelled) {
+              setError(err.message)
+              setLoading(false)
+            }
+          })
+      }
+    }
+    runStatic()
     return () => { cancelled = true }
   }, [keyword, category, subCategory, vehicle, capacity, governedOnly, cleanedOnly, sort, page, lang])
 
