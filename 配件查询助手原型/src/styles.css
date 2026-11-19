@@ -2560,6 +2560,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .swiss-hero { padding: 24px 0 26px; margin-bottom: 26px; }
   .filter-panel { padding: 0 14px 16px; }
   .filter-panel .swiss-section-head { margin: 0 -14px 14px; padding: 14px 14px 0; }
+  /* 375px: 横滑带卡片固定宽度，避免 grid 子项被内容撑宽导致图片与文字重叠 */
+  .latest-rail { grid-auto-columns: 72vw; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+  .latest-card { min-width: 0; max-width: 100%; scroll-snap-align: start; }
+  .latest-card-img { height: 110px; flex: 0 0 auto; }
+  .latest-card-name { flex: 0 0 auto; overflow-wrap: anywhere; }
 }
 
 @media (prefers-reduced-motion: reduce) {
