@@ -460,11 +460,47 @@ export default function App() {
     const params = new URLSearchParams(window.location.search)
     return params.get('sku') || ''
   })
-  const [lang, setLang] = useState('zh')
+  const [lang, setLang] = useState(() => {
+    // 语言状态也进 URL：?lang=en 直链进入即英文
+    const params = new URLSearchParams(window.location.search)
+    return params.get('lang') === 'en' ? 'en' : 'zh'
+  })
   const [basket, setBasket] = useState(loadSavedBasket)
   const [basketOpen, setBasketOpen] = useState(false)
   const [quoteMeta, setQuoteMeta] = useState({ customerCompany: '', destination: '' })
   const [basketNote, setBasketNote] = useState('')
+  // 网址同步：恢复 250ed3b 丢失的能力（筛选/页码/语言写进 URL，可分享、刷新不丢、后退恢复）
+  const urlParams = [
+    ['q', keyword],
+    ['category', category],
+    ['subCategory', subCategory],
+    ['vehicle', vehicle],
+    ['capacity', capacity],
+    ['sort', sort === 'relevance' ? '' : sort],
+    ['page', String(page)],
+    ['lang', lang === 'zh' ? '' : lang],
+    ['governedOnly', governedOnly ? '1' : ''],
+    ['cleanedOnly', cleanedOnly ? '1' : ''],
+  ]
+  const [hydrated, setHydrated] = useState(false)
+  // 初次挂载：从 URL 恢复筛选状态（只跑一次，在任何 fetch 之前生效）
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const get = (k, cur) => params.get(k) || cur
+    setKeyword(get('q', keyword))
+    setSearchInput(get('q', keyword))
+    setCategory(get('category', category))
+    setSubCategory(get('subCategory', subCategory))
+    setVehicle(get('vehicle', vehicle))
+    setCapacity(get('capacity', capacity))
+    setSort(get('sort', sort) || 'relevance')
+    setPage(Math.max(Number(params.get('page')) || 1, 1))
+    if (params.get('lang') === 'en') setLang('en')
+    if (params.get('governedOnly')) setGovernedOnly(true)
+    if (params.get('cleanedOnly')) setCleanedOnly(true)
+    setHydrated(true)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => {
     const trimmed = searchInput.trim()
@@ -483,6 +519,35 @@ export default function App() {
       // Ignore localStorage quota errors
     }
   }, [basket])
+
+  // 筛选状态变化写回 URL（sku 状态由其专属 effect 维护； hydrated 防止初次挂载覆盖恢复值）
+  useEffect(() => {
+    if (!hydrated) return
+    const url = new URL(window.location.href)
+    for (const [key, val] of urlParams) {
+      if (val) url.searchParams.set(key, String(val))
+      else url.searchParams.delete(key)
+    }
+    window.history.replaceState({}, '', url.toString())
+  }, [...urlParams.map(([, v]) => v), hydrated])
+
+  // 浏览器后退/前进：从地址栏恢复筛选状态
+  useEffect(() => {
+    const onPop = () => {
+      const params = new URLSearchParams(window.location.search)
+      setKeyword(params.get('q') || '')
+      setSearchInput(params.get('q') || '')
+      setCategory(params.get('category') || '')
+      setSubCategory(params.get('subCategory') || '')
+      setVehicle(params.get('vehicle') || '')
+      setCapacity(params.get('capacity') || '')
+      setSort(params.get('sort') || 'relevance')
+      setPage(Math.max(Number(params.get('page')) || 1, 1))
+      setLang(params.get('lang') === 'en' ? 'en' : 'zh')
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
 
   useEffect(() => {
     const url = new URL(window.location.href)
@@ -566,8 +631,13 @@ export default function App() {
           )
         }
         if (category) list = list.filter((p) => p.categories === category)
-        if (vehicle) list = list.filter((p) => p.vehicle === vehicle)
-        if (capacity) list = list.filter((p) => String(p.capacity || '').toLowerCase() === capacity.toLowerCase())
+        // 修复：products.json 用的是复数数组 vehicles（单数键不存在，线上筛选必返 0）；
+        // capacity 归一化去空格比小写，对齐 server.mjs 口径（"2 T" 应命中 "2T"）
+        if (vehicle) list = list.filter((p) => (p.vehicles || []).includes(vehicle))
+        if (capacity) {
+          const cap = capacity.toLowerCase().replace(/\s+/g, '')
+          list = list.filter((p) => String(p.capacity || '').toLowerCase().replace(/\s+/g, '') === cap)
+        }
         if (sort === 'priceAsc') list = [...list].sort((a, b) => a.price - b.price)
         else if (sort === 'priceDesc') list = [...list].sort((a, b) => b.price - a.price)
         else if (sort === 'sku') list = [...list].sort((a, b) => String(a.sku).localeCompare(b.sku))
