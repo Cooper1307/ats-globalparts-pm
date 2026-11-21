@@ -11,6 +11,7 @@ import {
 import { getDisplayProductName } from './config/quoteExport.js'
 import AtsLogo from './components/AtsLogo.jsx'
 import AskAssistant from './components/AskAssistant.jsx'
+import VisualPartLookupModal from './components/VisualPartLookupModal.jsx'
 import InquiryActions from './components/InquiryActions.jsx'
 import InquiryBasketDrawer from './components/InquiryBasketDrawer.jsx'
 import PrintQuoteSheet from './components/PrintQuoteSheet.jsx'
@@ -469,6 +470,7 @@ export default function App() {
   const [basketOpen, setBasketOpen] = useState(false)
   const [quoteMeta, setQuoteMeta] = useState({ customerCompany: '', destination: '' })
   const [basketNote, setBasketNote] = useState('')
+  const [visualLookupOpen, setVisualLookupOpen] = useState(false)
   // 网址同步：恢复 250ed3b 丢失的能力（筛选/页码/语言写进 URL，可分享、刷新不丢、后退恢复）
   const urlParams = [
     ['q', keyword],
@@ -580,12 +582,15 @@ export default function App() {
 
   // B4 最新上架横滑带：静态模式按 id 倒序取前 8，API 模式走 latest 排序
   const [latest, setLatest] = useState([])
+  // VisualPartLookup 静态模式数据源：静态全量 464（非空即启用前端本地规格匹配）
+  const [staticProducts, setStaticProducts] = useState([])
   useEffect(() => {
     fetch('/assistant/data/products.json')
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error('no-static'))))
       .then((all) => {
         const sorted = [...all].sort((a, b) => b.id - a.id).slice(0, 8)
         setLatest(sorted)
+        setStaticProducts(all)
       })
       .catch(() => {
         const params = new URLSearchParams({ page: '1', pageSize: '8', sort: 'latest', lang })
@@ -1380,6 +1385,20 @@ export default function App() {
           )}
 
           <div id="ask-section">
+            <div className="visual-lookup-entry">
+              <button
+                type="button"
+                className="swiss-btn-secondary"
+                onClick={() => setVisualLookupOpen(true)}
+              >
+                {lang === 'en' ? '📷 Photo / Spec Lookup' : '📷 拍照/按尺寸找件'}
+              </button>
+              <span className="visual-lookup-entry-hint">
+                {lang === 'en'
+                  ? 'Upload an old part photo or enter measured size & voltage — we match 464 SKUs.'
+                  : '上传旧件/铭牌照片，或输入实测尺寸与电压 — 自动匹配 464 条在售货号。'}
+              </span>
+            </div>
             <AskAssistant
               mode="global"
               lang={lang}
@@ -1511,6 +1530,17 @@ export default function App() {
         onSelectSku={(nextSku) => setSelectedSku(nextSku)}
         onAddToBasket={addToBasket}
         basketSkus={basketSkus}
+      />
+
+      <VisualPartLookupModal
+        open={visualLookupOpen}
+        lang={lang}
+        categories={meta?.categories?.map((c) => c.name) || []}
+        basketSkus={basketSkus}
+        catalogProducts={staticProducts}
+        onClose={() => setVisualLookupOpen(false)}
+        onSelectSku={(sku) => setSelectedSku(sku)}
+        onAddToBasket={addToBasket}
       />
 
       <InquiryBasketDrawer
