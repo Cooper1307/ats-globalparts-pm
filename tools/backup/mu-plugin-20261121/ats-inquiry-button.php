@@ -223,7 +223,20 @@ function ats_featured8_inject($html) {
             $price_html = '<span class="ats-f8-price">Price on Request</span>';
         }
         $img = wp_get_attachment_image_url($product->get_image_id(), 'woocommerce_thumbnail');
-        $name = esc_html(wp_trim_words($product->get_name(), 9, '…'));
+        // F3: 精简工业英文名（AI Studio CURATED_FEATURED_EN_TITLES 映射），无则回退原名截断
+        $curated = [
+          '1601846520989' => 'TZ09-D075 Electric Drive Wheel Assembly (EP ET153 Ref.)',
+          '210*70/83' => '210x70/83mm Polyurethane Drive Wheel (EP Electric Forklift Ref.)',
+          'Z130D750-24A1' => '24V Traction Drive Motor Z130D750-24A1 (HELI CBD15J-LI3 / Jialift SL15L3 Ref.)',
+          'ZDS-24V-6N.M' => '24V Electromagnetic Drive Brake ZDS-24V-6N.M (2T Pallet Truck Ref.)',
+          'A21B4-32081' => 'Steering Linkage Connecting Rod A21B4-32081 (HELI 3.5T Forklift Ref.)',
+          '1601851587117' => 'Steering Tiller Handle Arm Assembly (HELI CBD15/18/20J-Li3 Ref.)',
+          '12000002244266' => 'ATS 2T 304 Stainless Steel Manual Pallet Truck with Scale',
+          '1601737112223' => 'ATS 2T Manual Hydraulic Steel Pallet Truck',
+        ];
+        $sku_key = $product->get_sku();
+        $raw_name = ($sku_key && isset($curated[$sku_key])) ? $curated[$sku_key] : $product->get_name();
+        $name = esc_html(wp_trim_words($raw_name, 12, '…'));
         $url = esc_url(get_permalink($pid));
         $cards .= '<li class="ats-f8-card" style="list-style:none;background:#fff;border:1px solid #E8E8E8;border-radius:8px;overflow:hidden">'
             . '<a href="' . $url . '" style="text-decoration:none;display:block">'
