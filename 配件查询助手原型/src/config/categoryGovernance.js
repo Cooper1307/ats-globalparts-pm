@@ -40,7 +40,7 @@ export const GOVERNED_CATEGORIES = [
     titleEn: 'Electrical and Batteries',
     descCn: '锂电池、铅酸牵引电池、充电机、行走/转向/提升电机、控制器、接触器、电磁制动器与声光警示车灯',
     descEn: 'Lithium & lead-acid batteries, chargers, traction/steering motors, controllers, contactors & lights',
-    sampleImage: 'https://sc04.alicdn.com/kf/Hb3c1b43082534fe789c25bd9d85d8c73q.png',
+    sampleImage: 'https://sc04.alicdn.com/kf/H805d8a2c5ea34555bcd1f36ee28e586dD.png',
   },
   {
     key: '整机设备',
@@ -83,7 +83,7 @@ export const GOVERNED_VEHICLES = [
     titleEn: 'Lift Table & Aerial',
     descCn: '移动剪叉式高空作业平台、电动/手动液压升降平台车、蜘蛛吊与真空吸盘吊',
     descEn: 'Mobile scissor lifts, hydraulic lift tables, spider cranes & vacuum lifters',
-    sampleImage: 'https://sc04.alicdn.com/kf/H3d945645a7694cdc979b5546dde5cef6W.png',
+    sampleImage: 'https://sc04.alicdn.com/kf/H29780b951aa24338b95e4d5550cc069eQ.png',
   },
   {
     key: '叉车',
