@@ -12,6 +12,8 @@ import { getDisplayProductName } from './config/quoteExport.js'
 import AtsLogo from './components/AtsLogo.jsx'
 import AskAssistant from './components/AskAssistant.jsx'
 import VisualPartLookupModal from './components/VisualPartLookupModal.jsx'
+import { mergeBasketItems } from './config/buyerWorkflow.js'
+import BatchSkuLookupModal from './components/BatchSkuLookupModal.jsx'
 import InquiryActions from './components/InquiryActions.jsx'
 import InquiryBasketDrawer from './components/InquiryBasketDrawer.jsx'
 import PrintQuoteSheet from './components/PrintQuoteSheet.jsx'
@@ -471,6 +473,7 @@ export default function App() {
   const [quoteMeta, setQuoteMeta] = useState({ customerCompany: '', destination: '' })
   const [basketNote, setBasketNote] = useState('')
   const [visualLookupOpen, setVisualLookupOpen] = useState(false)
+  const [batchLookupOpen, setBatchLookupOpen] = useState(false)
   // 网址同步：恢复 250ed3b 丢失的能力（筛选/页码/语言写进 URL，可分享、刷新不丢、后退恢复）
   const urlParams = [
     ['q', keyword],
@@ -729,6 +732,10 @@ export default function App() {
       ]
     })
   }, [])
+  // 批量货号查询：整批加入询价篮（AI Studio 回流）
+  const addBatchToBasket = useCallback((incomingItems = []) => {
+    setBasket((prev) => mergeBasketItems(prev, incomingItems))
+  }, [])
 
   const updateBasketQty = useCallback((sku, nextQty) => {
     setBasket((prev) =>
@@ -975,7 +982,14 @@ export default function App() {
                   {lang === 'en' ? 'All Products & Replacement Parts' : '在售商品与配件目录'}
                 </h2>
               </div>
-              <span className="catalog-total-note">
+              <button
+                  type="button"
+                  className="catalog-batch-btn"
+                  onClick={() => setBatchLookupOpen(true)}
+                >
+                  {lang === 'en' ? 'Batch SKU Lookup' : '批量查货号'}
+                </button>
+                <span className="catalog-total-note">
                 {lang === 'en'
                   ? `${meta?.total ?? 464} items in catalogue`
                   : `共收录 ${meta?.total ?? 464} 件商品`}
@@ -1541,6 +1555,18 @@ export default function App() {
         onClose={() => setVisualLookupOpen(false)}
         onSelectSku={(sku) => setSelectedSku(sku)}
         onAddToBasket={addToBasket}
+      />
+
+      <BatchSkuLookupModal
+        open={batchLookupOpen}
+        lang={lang}
+        catalogProducts={staticProducts}
+        onClose={() => setBatchLookupOpen(false)}
+        onAddBatchToBasket={addBatchToBasket}
+        onInspectSku={(sku) => {
+          setBatchLookupOpen(false)
+          setSelectedSku(sku)
+        }}
       />
 
       <InquiryBasketDrawer
