@@ -21,8 +21,17 @@ function ats_render_inquiry_button() {
         . "Destination country: \n\n"
         . "Thank you.";
     $mail = 'mailto:maxtan@atstrading.cn?subject=' . rawurlencode($subject) . '&body=' . rawurlencode($body);
+    // 官方 WhatsApp：硬约束 1，只用官方号，不放个人手机号
+    $wa_text = "Hello ATS,\n\nI would like a quotation for:\n"
+        . "Part / SKU: " . ($sku ?: '-') . "\n"
+        . "Product: " . $name . "\n"
+        . "Quantity: \n"
+        . "Destination country: \n\n"
+        . "Thank you.";
+    $wa = 'https://wa.me/8615282651307?text=' . rawurlencode($wa_text);
     echo '<div class="ats-inquiry-wrap" style="margin:16px 0">';
     echo '<a class="button alt" href="' . esc_url($mail) . '" style="margin-right:10px">Request a Quote by Email</a>';
+    echo '<a class="button" href="' . esc_url($wa) . '" target="_blank" rel="noopener noreferrer" style="margin-right:10px">Quote via WhatsApp</a>';
     echo '<a class="button" href="' . esc_url($url) . '">Contact Us</a>';
     echo '<p style="font-size:12px;color:#666;margin-top:8px">For bulk orders, fitment checks and shipping quotes, please send us the part number and quantity.</p>';
     echo '</div>';
