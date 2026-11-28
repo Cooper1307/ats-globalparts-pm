@@ -920,6 +920,51 @@
     "status": 200,
     "secs": 2.5,
     "at": "2026-11-16 01:16:18"
+   },
+   "http://127.0.0.1:8080/assistant/": {
+    "status": 200,
+    "secs": 0.02,
+    "at": "2026-11-27 17:43:17"
+   },
+   "http://127.0.0.1:8080/product/24v-electromagnetic-brake-zds-24v-24v6nm/": {
+    "status": 200,
+    "secs": 3.99,
+    "at": "2026-11-27 17:43:21"
+   },
+   "http://127.0.0.1:8080/product/2ton-304-stainless-steel-manual-244266/": {
+    "status": 200,
+    "secs": 4.04,
+    "at": "2026-11-27 17:43:25"
+   },
+   "http://127.0.0.1:8080/product/electric-drive-wheel-assembly-tz09-520989/": {
+    "status": 200,
+    "secs": 7.09,
+    "at": "2026-11-27 17:43:32"
+   },
+   "http://127.0.0.1:8080/product/electric-pallet-truck-24v-drive-5024a1/": {
+    "status": 200,
+    "secs": 8.41,
+    "at": "2026-11-27 17:43:41"
+   },
+   "http://127.0.0.1:8080/product/ep-load-bearing-wear-resistant-107083/": {
+    "status": 200,
+    "secs": 4.92,
+    "at": "2026-11-27 17:43:45"
+   },
+   "http://127.0.0.1:8080/product/forklift-a21b4-32081-steering-linkage-432081/": {
+    "status": 200,
+    "secs": 3.45,
+    "at": "2026-11-27 17:43:49"
+   },
+   "http://127.0.0.1:8080/product/oem-steering-handle-arm-assembly-587117/": {
+    "status": 200,
+    "secs": 3.6,
+    "at": "2026-11-27 17:43:53"
+   },
+   "http://127.0.0.1:8080/product/ton-manual-hydraulic-pallet-truck-112223/": {
+    "status": 200,
+    "secs": 3.92,
+    "at": "2026-11-27 17:43:56"
    }
   },
   "图片": {
@@ -1132,6 +1177,96 @@
     "status": 200,
     "secs": 0.01,
     "at": "2026-11-16 01:56:31"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/H1635b2a2adc540d19779afd210e76fbbM-430x430.webp": {
+    "status": 200,
+    "secs": 0.01,
+    "at": "2026-11-27 17:43:56"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/H16e9eed88fa441ae86dd793f4a3489edh-430x430.webp": {
+    "status": 200,
+    "secs": 0.01,
+    "at": "2026-11-27 17:43:57"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/H1afcbd7ec2874aa6b774fce201f105e4d-430x430.webp": {
+    "status": 200,
+    "secs": 0.01,
+    "at": "2026-11-27 17:43:57"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/H1e050e0a30b540bbaa9b686c2ee4d109z-430x430.webp": {
+    "status": 200,
+    "secs": 0.0,
+    "at": "2026-11-27 17:43:57"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/H1e2979ce368a45e3a5cc8307c20716e2C-430x430.webp": {
+    "status": 200,
+    "secs": 0.0,
+    "at": "2026-11-27 17:43:57"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/H211b675dac954e86b5a9c0a3f8d52a32E-430x430.webp": {
+    "status": 200,
+    "secs": 0.03,
+    "at": "2026-11-27 17:43:57"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/H25fa03cbe1c547f5878ace6054eeb89cZ-430x430.webp": {
+    "status": 200,
+    "secs": 0.0,
+    "at": "2026-11-27 17:43:57"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/H29fd74a743104adea03c1489d12c9b7b4-800x800.png": {
+    "status": 200,
+    "secs": 0.01,
+    "at": "2026-11-27 17:43:57"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/H3efd660fa82644d7b2453a6e3a1a0128i-430x430.webp": {
+    "status": 200,
+    "secs": 0.0,
+    "at": "2026-11-27 17:43:57"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/H4abf2dc4cf684c67bba61e5d02aaaad9o-430x430.webp": {
+    "status": 200,
+    "secs": 0.0,
+    "at": "2026-11-27 17:43:57"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/H4d930c4306db4741a4e91c4e05ffe5cd0-430x430.webp": {
+    "status": 200,
+    "secs": 0.0,
+    "at": "2026-11-27 17:43:57"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/H54661a992d2e4b0c82e69eb8f04473a2t-430x430.webp": {
+    "status": 200,
+    "secs": 0.0,
+    "at": "2026-11-27 17:43:57"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/H5cf142a8e5bb4f3592cbfc3d71750a607-430x430.webp": {
+    "status": 200,
+    "secs": 0.0,
+    "at": "2026-11-27 17:43:57"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/H5fe33c50844546f5bf467d91e2f05ae9s-430x430.webp": {
+    "status": 200,
+    "secs": 0.0,
+    "at": "2026-11-27 17:43:57"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/H5fe33c50844546f5bf467d91e2f05ae9s-800x800.png": {
+    "status": 200,
+    "secs": 0.01,
+    "at": "2026-11-27 17:43:57"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/H7a3829b275794160b300153f8c67c6b9v-800x800.png": {
+    "status": 200,
+    "secs": 0.01,
+    "at": "2026-11-27 17:43:57"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/H7ed6b4e87ef8456b9fe6d2d358adcfe76-430x430.webp": {
+    "status": 200,
+    "secs": 0.0,
+    "at": "2026-11-27 17:43:57"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/H985ae90291c94754a9332d587a1b8a25b-430x430.webp": {
+    "status": 200,
+    "secs": 0.0,
+    "at": "2026-11-27 17:43:57"
    }
   },
   "站点地图索引": {
@@ -3604,7 +3739,7 @@
    }
   }
  },
- "finished": "2026-11-16 02:32:31",
+ "finished": "2026-11-27 17:43:57",
  "sitemap_urls": [
   "http://127.0.0.1:8080/",
   "http://127.0.0.1:8080/?mailpoet_page=captcha",

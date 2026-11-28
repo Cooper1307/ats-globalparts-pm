@@ -16,6 +16,7 @@ import { mergeBasketItems } from './config/buyerWorkflow.js'
 import BatchSkuLookupModal from './components/BatchSkuLookupModal.jsx'
 import InquiryActions from './components/InquiryActions.jsx'
 import InquiryBasketDrawer from './components/InquiryBasketDrawer.jsx'
+import SpecCompareDrawer from './components/SpecCompareDrawer.jsx'
 import PrintQuoteSheet from './components/PrintQuoteSheet.jsx'
 import CategoryGovernancePanel from './components/CategoryGovernancePanel.jsx'
 import LaunchReadinessCenter from './components/LaunchReadinessCenter.jsx'
@@ -470,6 +471,7 @@ export default function App() {
   })
   const [basket, setBasket] = useState(loadSavedBasket)
   const [basketOpen, setBasketOpen] = useState(false)
+  const [compareOpen, setCompareOpen] = useState(false)
   const [quoteMeta, setQuoteMeta] = useState({ customerCompany: '', destination: '' })
   const [basketNote, setBasketNote] = useState('')
   const [visualLookupOpen, setVisualLookupOpen] = useState(false)
@@ -838,6 +840,16 @@ export default function App() {
             </div>
 
             <PWAInstallButton lang={lang} />
+
+            <button
+              type="button"
+              className="basket-trigger-btn"
+              onClick={() => setCompareOpen(true)}
+              aria-label={lang === 'en' ? 'Compare specs' : '规格对比'}
+              style={{ marginRight: 8 }}
+            >
+              <span>{lang === 'en' ? 'Compare' : '对比'}</span>
+            </button>
 
             <button
               type="button"
@@ -1585,6 +1597,14 @@ export default function App() {
           setBasketOpen(false)
           setSelectedSku(sku)
         }}
+      />
+
+      <SpecCompareDrawer
+        open={compareOpen}
+        items={basket}
+        catalog={staticProducts}
+        lang={lang}
+        onClose={() => setCompareOpen(false)}
       />
 
       <PrintQuoteSheet
