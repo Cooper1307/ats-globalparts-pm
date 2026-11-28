@@ -18,9 +18,11 @@ export default function SpecCompareDrawer({
   const max = 4
 
   // 询价篮只存 sku/name/price/qty，规格字段按 sku 从目录补全（不编造）
+  // sku 归一化：忽略大小写与空格，兼容批量货号输入带来的写法差异
+  const normSku = (s) => String(s || '').toLowerCase().replace(/\s+/g, '')
   const enriched = useMemo(() => {
-    const bySku = new Map(catalog.map((p) => [p.sku, p]))
-    return items.map((it) => ({ ...(bySku.get(it.sku) || {}), ...it }))
+    const bySku = new Map(catalog.map((p) => [normSku(p.sku), p]))
+    return items.map((it) => ({ ...(bySku.get(normSku(it.sku)) || {}), ...it }))
   }, [catalog, items])
 
   const rows = useMemo(() => {
