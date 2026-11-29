@@ -50,9 +50,18 @@ def local_query(sql, host, port, user, db, env):
 
 
 def live_get(path):
-    op = urllib.request.build_opener(PROXY)
-    r = op.open(urllib.request.Request(LIVE + path, headers=UA), timeout=60)
-    return json.loads(r.read().decode('utf-8', 'replace'))
+    """直连优先，代理兜底：本机 Clash 时开时关，写死任一方式都会偶发失败。"""
+    url = LIVE + path
+    req = urllib.request.Request(url, headers=UA)
+    errors = []
+    for opener in (urllib.request.build_opener(urllib.request.ProxyHandler({})),
+                   urllib.request.build_opener(PROXY)):
+        try:
+            r = opener.open(req, timeout=60)
+            return json.loads(r.read().decode('utf-8', 'replace'))
+        except Exception as e:
+            errors.append(f'{type(e).__name__}: {str(e)[:90]}')
+    raise RuntimeError('线上读取失败（直连/代理均不通）: ' + ' | '.join(errors))
 
 
 def main():
