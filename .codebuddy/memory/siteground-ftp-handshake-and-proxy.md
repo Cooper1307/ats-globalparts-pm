@@ -34,3 +34,9 @@ Clash TUN 把域名解析成假 IP `198.18.x.x`（如 FTP 主机 `gcam1322.siteg
 同样地，git 走 7897 代理推源码仓报 `TLS connect error: unexpected eof`；`git -c http.proxy= push origin master` 直连反而成功（文档仓当时走代理成功，但出口状态会变，两个都试）。
 
 复用：本机 Clash 出问题时，先用 DNS-over-HTTPS 拿真 IP，别信系统 DNS 的 198.18 地址；FTP 用真 IP 建 socket，git 用 `-c http.proxy=` 直连试一次。HTTPS 访问站点走 7897 代理仍偶发 SSL 握手超时，重试即可。
+
+## 追加教训（2026-11-29 一次性写库脚本的 PHP 变量重名坑）
+
+一次性 PHP 写库脚本预检报"25 个 SKU 全不存在"，但单独探针查同一个 SKU 又能读到。原因：`foreach ($PLAN as $row) { $sku = get_var(... $sku ...); }` —— 查询输入和结果都叫 `$sku`，第一轮之后变量被结果（数字 ID）覆盖，下一轮拿错 key。改成 `$needle = $row[0]` 后一次通过。
+
+复用：一次性脚本里**循环变量和查询结果变量绝不能同名**；预检全失败时先单独探针查真值，再怀疑查询本身。复核用公开 Store API `/wp-json/wc/store/v1/products/<id>` 的 `attributes` 字段，25/25 逐件读回才算完成。
