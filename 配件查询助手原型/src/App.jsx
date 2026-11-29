@@ -3,6 +3,7 @@ import {
   OFFICIAL_CONTACT,
   formatPriceByLang,
   parseCleanSpecs,
+  capacityMatches,
   translateCapacity,
   translateCategory,
   translateSubCategory,
@@ -642,12 +643,9 @@ export default function App() {
         }
         if (category) list = list.filter((p) => p.categories === category)
         // 修复：products.json 用的是复数数组 vehicles（单数键不存在，线上筛选必返 0）；
-        // capacity 归一化去空格比小写，对齐 server.mjs 口径（"2 T" 应命中 "2T"）
+        // 载重按数值比较：2 T / 2000kg / 2t 视同，归一后筛选结果不减少
         if (vehicle) list = list.filter((p) => (p.vehicles || []).includes(vehicle))
-        if (capacity) {
-          const cap = capacity.toLowerCase().replace(/\s+/g, '')
-          list = list.filter((p) => String(p.capacity || '').toLowerCase().replace(/\s+/g, '') === cap)
-        }
+        if (capacity) list = list.filter((p) => capacityMatches(p.capacity, capacity))
         if (sort === 'priceAsc') list = [...list].sort((a, b) => a.price - b.price)
         else if (sort === 'priceDesc') list = [...list].sort((a, b) => b.price - a.price)
         else if (sort === 'sku') list = [...list].sort((a, b) => String(a.sku).localeCompare(b.sku))

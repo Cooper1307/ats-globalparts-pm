@@ -771,3 +771,21 @@ export function parseCleanSpecs(description = '', lang = 'zh') {
     notes,
   }
 }
+
+/**
+ * 载重筛选按数值比较：2 T / 2000kg / 2t 视同，避免归一后筛选结果减少。
+ * 解析失败时退回去空格小写精确匹配（如 "待确认"）。
+ */
+export function capacityKey(value) {
+  const s = String(value || '').toLowerCase().replace(/\s+/g, '')
+  const m = s.match(/^([\d.]+)(kg|t|tons?)$/)
+  if (!m) return s
+  const n = Number(m[1])
+  if (!Number.isFinite(n)) return s
+  return String(m[2] === 'kg' ? n : n * 1000)
+}
+
+export function capacityMatches(productCapacity, wanted) {
+  if (!wanted) return true
+  return capacityKey(productCapacity) === capacityKey(wanted)
+}

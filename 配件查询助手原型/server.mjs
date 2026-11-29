@@ -17,6 +17,7 @@ import {
   findCrossLinkedProducts,
   buildFindMoreFallback,
   buildProductJsonLd,
+  capacityMatches,
 } from './src/config/siteConfig.js'
 import {
   governProductCategory,
@@ -288,8 +289,7 @@ app.get('/api/products', (req, res) => {
     list = list.filter((product) => product.wasTitleCleaned)
   }
   if (capacity) {
-    const wanted = String(capacity).toLowerCase().replace(/\s+/g, '')
-    list = list.filter((product) => product.capacity.toLowerCase().replace(/\s+/g, '') === wanted)
+    list = list.filter((product) => capacityMatches(product.capacity, capacity))
   }
 
   if (sort === 'priceAsc') list = [...list].sort((a, b) => a.price - b.price)
