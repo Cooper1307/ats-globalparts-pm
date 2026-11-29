@@ -26,3 +26,11 @@
 1. **FTP 批量上传，每个文件前必须显式 `f.cwd(ROOT)` 重置目录**。第一次脚本传完 `assets/` 里的 bundle 后没切回上级，后续所有顶层文件全被塞进 `assets/`，还多出嵌套空目录。批量上传要么每文件重置目录，要么一律用绝对路径 `STOR /full/path/file`。
 2. **部署校验不能只比文件大小，必须 md5**。新旧 `index.html` 恰好都是 2139 字节，"大小一致"骗过了我，报了个假的"15/15 通过"，其实新版根本没上线。正确做法：本机文件 md5 与线上下载回来逐字节 md5 比对，全过才算成功。
 3. 上线后还要**HTTP 实测**：取 `index.html` 看它引用的 bundle 名是不是新的、再取那个 bundle 确认含新功能特征字符串——光看 FTP 目录不算数（还有 CDN/缓存）。
+
+## 追加教训（2026-11-29 假 IP 卡死 FTP / git）
+
+Clash TUN 把域名解析成假 IP `198.18.x.x`（如 FTP 主机 `gcam1322.siteground.biz` 解析成 `198.18.0.168`），FTP 连上后 `cwd(ROOT)` 直接读超时、读 banner 也是空。用 DNS-over-HTTPS（`https://dns.alidns.com/resolve?name=<host>&type=A`，绕过系统代理）查到真 IP（`35.215.67.227`），socket 直连真 IP 后 FTP 正常上传 15/15。
+
+同样地，git 走 7897 代理推源码仓报 `TLS connect error: unexpected eof`；`git -c http.proxy= push origin master` 直连反而成功（文档仓当时走代理成功，但出口状态会变，两个都试）。
+
+复用：本机 Clash 出问题时，先用 DNS-over-HTTPS 拿真 IP，别信系统 DNS 的 198.18 地址；FTP 用真 IP 建 socket，git 用 `-c http.proxy=` 直连试一次。HTTPS 访问站点走 7897 代理仍偶发 SSL 握手超时，重试即可。
