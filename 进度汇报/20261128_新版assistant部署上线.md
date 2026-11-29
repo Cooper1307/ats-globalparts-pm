@@ -18,9 +18,19 @@
 
 第二次改用：按正确绝对路径重新覆盖 15 个文件 + **md5 逐个比对** + HTTP 实测引用的是新 bundle，才真正确认上线。
 
-## 遗留（无害，待站长决定是否清）
+## 遗留死文件清理（2026-11-29 完成）
 
-第一次脚本在 `/assistant/assets/` 里留下了一堆**死文件**（误放的顶层副本、旧版 bundle 孤儿、嵌套空目录）。这些**不影响任何功能**——线上页面只加载正确的新 bundle，验证已证实。是否顺手清掉这些死文件需站长点头（属线上删除，未擅自执行）。
+第一次脚本误放在 `/assistant/assets/` 的 **19 个死文件**已清理：误放的顶层副本（index.html/各 logo/sw.js/manifest/pwa 图标/icon.svg）+ 8 个旧版 bundle 孤儿。
+
+- 白名单精确：只保留线上真正在用的 15 个文件，其余才删
+- 清理前全量备份 34/34 → `D:\ats-local-tmp\assistant_backup_before_clean_20261129`
+- 删除 19 个，误建的嵌套空目录（`assets/assets`、`assets/data`、`data/data`）一并清掉
+- **清理后线上目录**：`assets/` 只剩 `index-D3XIfyV2.css` + `index-DSXgv-Zd.js`；`data/` 只剩 `meta.json` + `products.json`；顶层 9 个文件
+- **功能复验**：index.html 200 → 引用新 bundle；新 JS 387258 字节含 `spec-compare-table`；CSS/JS/products.json/meta.json/sw.js/manifest/icon.svg 全部 200（ALL_OK）
+
+安全性：删前确认 `sw.js` 不引用任何 bundle 名、无写死资源清单，删除不影响 PWA 离线缓存。
+
+来源：`clean_dead.py clean` 输出（backed up 34/34、deleted 19、CLEAN_DONE）、`verify_clean.py`（ALL_OK）、`inspect_assistant.py` 目录树。置信度：高。
 
 ## 功能回顾
 
