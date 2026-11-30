@@ -965,6 +965,36 @@
     "status": 200,
     "secs": 3.92,
     "at": "2026-11-27 17:43:56"
+   },
+   "http://127.0.0.1:8080/product-category/uncategorized/": {
+    "status": 200,
+    "secs": 2.8,
+    "at": "2026-11-29 22:04:06"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/elementor/css/base-desktop.css?ver=6b03eee0d3f57": {
+    "status": 200,
+    "secs": 0.01,
+    "at": "2026-11-29 22:04:06"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/elementor/css/base-mobile.css?ver=6b03eee0d3f57": {
+    "status": 200,
+    "secs": 0.01,
+    "at": "2026-11-29 22:04:06"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/elementor/css/custom-frontend.min.css?ver=1795419872": {
+    "status": 200,
+    "secs": 0.01,
+    "at": "2026-11-29 22:04:06"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/elementor/css/post-1033.css?ver=1795419873": {
+    "status": 200,
+    "secs": 0.0,
+    "at": "2026-11-29 22:04:06"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/elementor/css/post-7.css?ver=1795419872": {
+    "status": 200,
+    "secs": 0.0,
+    "at": "2026-11-29 22:04:06"
    }
   },
   "图片": {
@@ -1267,6 +1297,61 @@
     "status": 200,
     "secs": 0.0,
     "at": "2026-11-27 17:43:57"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/Hac1839414a424a04bd603e51aa613aa82-430x430.webp": {
+    "status": 200,
+    "secs": 0.0,
+    "at": "2026-11-29 22:04:06"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/Hcd046a9149534ba6956df2c23449aafej-430x430.webp": {
+    "status": 200,
+    "secs": 0.0,
+    "at": "2026-11-29 22:04:06"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/Hcd046a9149534ba6956df2c23449aafej-800x800.png": {
+    "status": 200,
+    "secs": 0.02,
+    "at": "2026-11-29 22:04:06"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/Hd22876a9a8754c22806425bcefc647443-430x430.webp": {
+    "status": 200,
+    "secs": 0.0,
+    "at": "2026-11-29 22:04:06"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/Hd630f1492b434d2e91483b2aea13b53de-800x800.png": {
+    "status": 200,
+    "secs": 0.01,
+    "at": "2026-11-29 22:04:06"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/Hd729d71edba54413b4ab02e1d9dce40ah-430x430.webp": {
+    "status": 200,
+    "secs": 0.0,
+    "at": "2026-11-29 22:04:06"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/He24cd29b1fa7461697795aa622f4356cN-430x430.webp": {
+    "status": 200,
+    "secs": 0.0,
+    "at": "2026-11-29 22:04:06"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/He796f358f50049d0b13fe690e85e1093F-430x430.webp": {
+    "status": 200,
+    "secs": 0.0,
+    "at": "2026-11-29 22:04:06"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/Hec6d45ad382a47d4842cec2b534e25a8O-430x430.webp": {
+    "status": 200,
+    "secs": 0.0,
+    "at": "2026-11-29 22:04:06"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/Hec9f710e74fe4695879d95448260292cs-430x430.webp": {
+    "status": 200,
+    "secs": 0.0,
+    "at": "2026-11-29 22:04:06"
+   },
+   "http://127.0.0.1:8080/wp-content/uploads/2026/11/Hee71ac85e55646df8a753d0be67b8d84J-430x430.jpg": {
+    "status": 200,
+    "secs": 0.0,
+    "at": "2026-11-29 22:04:06"
    }
   },
   "站点地图索引": {
@@ -3739,7 +3824,7 @@
    }
   }
  },
- "finished": "2026-11-27 17:43:57",
+ "finished": "2026-11-29 22:04:06",
  "sitemap_urls": [
   "http://127.0.0.1:8080/",
   "http://127.0.0.1:8080/?mailpoet_page=captcha",
