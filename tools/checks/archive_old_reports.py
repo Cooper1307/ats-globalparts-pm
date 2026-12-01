@@ -1,9 +1,9 @@
 """把 进度汇报/ 里日期够老的日记按月归进 进度汇报/归档_YYYYMM/。
 
 用法（工作区根目录跑）：
-    python -X utf8 tools/archive_old_reports.py            # 默认归档 14 天前的
-    python -X utf8 tools/archive_old_reports.py --days 7  # 自定阈值
-    python -X utf8 tools/archive_old_reports.py --dry     # 只看会动哪些，不动手
+    python -X utf8 tools/checks/archive_old_reports.py            # 默认归档 14 天前的
+    python -X utf8 tools/checks/archive_old_reports.py --days 7  # 自定阈值
+    python -X utf8 tools/checks/archive_old_reports.py --dry     # 只看会动哪些，不动手
 
 规则：
 - 只动 进度汇报/ 根下、文件名以 8 位日期（YYYYMMDD）开头的文件；

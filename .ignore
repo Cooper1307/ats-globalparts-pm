@@ -39,3 +39,7 @@ desktop.ini
 *.wav
 *.m4a
 *.zip
+
+# AI Studio Build 第 4 轮导出（72MB / 825 文件）：硬约束 13 只读评估中，文件本身原样保留，
+# 只把搜索/AI 检索排除掉，避免旧代码与现行原型混在一起。
+ats-globalparts-pm (4)/
