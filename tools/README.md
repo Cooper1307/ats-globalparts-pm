@@ -34,7 +34,7 @@ set REVIEW_MODE=dry&& D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-f
 
 `local_restore.py` 的恢复演练只把商品 / 文章 / 用户三项当严格判定。`options` 会被 WordPress 自动增删（临时缓存、定时任务），只提示差值不参与判定，否则会误报 `RESTORE_FAIL`。
 
-实测与退回办法见 `进度汇报/20261114_四件前端收口记录.md`。
+实测与退回办法见 `进度汇报/归档_202611/20261114_四件前端收口记录.md`。
 
 ## 页脚白色 logo（2026-11-15）
 
@@ -61,7 +61,7 @@ set ATS_RESET=1&& set REVIEW_MODE=real&& D:\atslocal\php\php.exe D:\atslocal\bin
 
 **判定口径两个坑**：脚本改 `_elementor_data` 不要用引用递归（`foreach (array)` 会生成副本，改不到原数组）；静态缓存会在前台访问时自动重建，`dry` 要按「缓存里是否还残留旧文件名」判定，不能按「缓存键在不在」，否则永远收敛不到 0。
 
-详见 `进度汇报/20261115_页脚白色logo修复记录.md`。
+详见 `进度汇报/归档_202611/20261115_页脚白色logo修复记录.md`。
 
 ## 对外文档
 
@@ -225,7 +225,7 @@ C:\Progra~1\Google\Chrome\Application\chrome.exe --headless=new --disable-gpu ^
 
 **坑二**：`get_locale()` 与 `get_user_locale()` 是两条路——前台走 `get_locale()`（读 `WPLANG`），后台走 `get_user_locale()`（读用户 locale）。所以前台英文、后台中文可以共存；但未登录的登录页仍是英文。
 
-跑法同上面的脚本，改站前先跑 `python tools\backup\local_backup.py`。实测与退回办法见 `进度汇报/20261114_站点语言与顶栏清理记录.md`。
+跑法同上面的脚本，改站前先跑 `python tools\backup\local_backup.py`。实测与退回办法见 `进度汇报/归档_202611/20261114_站点语言与顶栏清理记录.md`。
 
 ## 首页车种入口与站点修复（2026-11-14）
 
@@ -254,7 +254,7 @@ D:\atslocal\php\php.exe D:\atslocal\bin\wp-cli.phar eval-file ^
 
 另外 `wp eval-file` 里不能用 `\n` 写死锚点（库里是 CRLF），要用单个 `<h2>` 之类不依赖换行的标记，并校验出现次数为 1。
 
-实测与截图见 `进度汇报/20261114_首页车种入口与站点修复记录.md`。
+实测与截图见 `进度汇报/归档_202611/20261114_首页车种入口与站点修复记录.md`。
 
 ## 商品卡片样式（2026-11-14 续）
 
@@ -292,7 +292,7 @@ python tools\backup\local_backup.py --keep 10
 
 **关键坑**：Elementor 会把渲染好的 HTML 存进 `_elementor_element_cache`，前台优先读缓存。改了 `_elementor_data` 而不删这个 meta，前台**不会变**。两个脚本 real 时都会 `delete_post_meta(1033, '_elementor_element_cache')`，并把缓存纳入命中判定。
 
-改站前备份 `C:\ats-backups\db\db_20261114_1930.sql`（D 盘紧张时写到 C 盘）。实测与退回办法见 `进度汇报/20261114_页脚演示残留修复记录.md`。
+改站前备份 `C:\ats-backups\db\db_20261114_1930.sql`（D 盘紧张时写到 C 盘）。实测与退回办法见 `进度汇报/归档_202611/20261114_页脚演示残留修复记录.md`。
 
 ## 设计 MCP 速查
 
@@ -304,7 +304,7 @@ mcp_call_tool(magpie, call_tool, {"name": "magpie-vision__analyze_image",
               "arguments": {"image": "<绝对路径>", "prompt": "..."}})
 ```
 
-实测可用：`magpie-vision__analyze_image`（读截图成文字）、`magpie-image__generate_image`（生成图）、`magpie-web-search__web_fetch`。未连接：`magpie-browser__browser`（要装 Magpie 浏览器扩展）、`rea__inspect_web_page`（要显式 CDP 地址）。配置说明与八步解析流程见 `进度汇报/20261114_设计MCP接入评估与工作流.md`。
+实测可用：`magpie-vision__analyze_image`（读截图成文字）、`magpie-image__generate_image`（生成图）、`magpie-web-search__web_fetch`。未连接：`magpie-browser__browser`（要装 Magpie 浏览器扩展）、`rea__inspect_web_page`（要显式 CDP 地址）。配置说明与八步解析流程见 `进度汇报/归档_202611/20261114_设计MCP接入评估与工作流.md`。
 
 ## 一次性资产（`tools/_rare/`，2026-11-16 治理归档）
 
