@@ -8,6 +8,9 @@ import {
   translateCategory,
   translateSubCategory,
   translateVehicle,
+  findCrossLinkedProducts,
+  buildProductJsonLd,
+  buildFindMoreFallback,
 } from './config/siteConfig.js'
 import { getDisplayProductName } from './config/quoteExport.js'
 import AtsLogo from './components/AtsLogo.jsx'
@@ -68,7 +71,7 @@ function ImageWithFallback({ src, alt, lang = 'zh' }) {
   )
 }
 
-function DetailDrawer({ sku, lang = 'zh', onClose, onSelectSku, onAddToBasket, basketSkus }) {
+function DetailDrawer({ sku, lang = 'zh', onClose, onSelectSku, onAddToBasket, basketSkus, staticProducts = [] }) {
   const [detail, setDetail] = useState(null)
   const [error, setError] = useState('')
   const [copiedLink, setCopiedLink] = useState(false)
@@ -83,6 +86,18 @@ function DetailDrawer({ sku, lang = 'zh', onClose, onSelectSku, onAddToBasket, b
     setCopiedLink(false)
     setActiveImageIdx(0)
     setDetailQty(1)
+    // 静态模式优先：嵌入主站无 Node，/api 会 404；命中本地全量就离线拼详情（同 server.mjs 同构）
+    const hit = staticProducts.find(
+      (p) => p.sku === sku || String(p.sku || '').toLowerCase() === String(sku).toLowerCase(),
+    )
+    if (hit) {
+      const mapped = staticProducts.map((p) => ({ ...p, group: p.categories }))
+      const base = { ...hit, group: hit.categories }
+      const crossLinked = findCrossLinkedProducts(mapped, base, 4)
+      const jsonLd = buildProductJsonLd(base)
+      if (!cancelled) setDetail({ ...base, crossLinked, jsonLd })
+      return () => { cancelled = true }
+    }
     fetch(`/api/products/${encodeURIComponent(sku)}`)
       .then((response) => {
         if (!response.ok) {
@@ -97,7 +112,7 @@ function DetailDrawer({ sku, lang = 'zh', onClose, onSelectSku, onAddToBasket, b
         if (!cancelled) setError(err.message)
       })
     return () => { cancelled = true }
-  }, [sku, lang])
+  }, [sku, lang, staticProducts])
 
   useEffect(() => {
     const existing = document.getElementById('ats-product-jsonld')
@@ -652,8 +667,19 @@ export default function App() {
         else if (sort === 'latest') list = [...list].sort((a, b) => b.id - a.id)
         const size = PAGE_SIZE
         const startIdx = (page - 1) * size
+        // 静态模式兜底：搜不到时给站内相近推荐 + 留资卡（形状同 server.mjs，纯站内不涉授权点 B）
+        let findMore = null
+        if (list.length === 0 && kw) {
+          findMore = buildFindMoreFallback(all, {
+            query: keyword.trim(),
+            category: String(category || ''),
+            vehicle: String(vehicle || ''),
+            lang,
+            limit: 6,
+          })
+        }
         if (!cancelled) {
-          setResult({ total: list.length, items: list.slice(startIdx, startIdx + size) })
+          setResult({ total: list.length, items: list.slice(startIdx, startIdx + size), findMore })
           setLoading(false)
         }
       } catch (errStatic) {
@@ -906,7 +932,7 @@ export default function App() {
               <dl className="swiss-ledger-rows">
                 <div>
                   <dt>{lang === 'en' ? 'Indexed Items' : '在售货号总数'}</dt>
-                  <dd>{meta?.total ?? 464} SKU</dd>
+                  <dd>{meta?.total ?? 460} SKU</dd>
                 </div>
                 <div>
                   <dt>{lang === 'en' ? 'Part Categories' : '配件部位分类'}</dt>
@@ -1419,8 +1445,8 @@ export default function App() {
               </button>
               <span className="visual-lookup-entry-hint">
                 {lang === 'en'
-                  ? 'Upload an old part photo or enter measured size & voltage — we match 464 SKUs.'
-                  : '上传旧件/铭牌照片，或输入实测尺寸与电压 — 自动匹配 464 条在售货号。'}
+                  ? 'Upload an old part photo or enter measured size & voltage — we match 460 in-stock SKUs.'
+                  : '上传旧件/铭牌照片，或输入实测尺寸与电压 — 自动匹配 460 条在售货号。'}
               </span>
             </div>
             <AskAssistant
@@ -1554,6 +1580,7 @@ export default function App() {
         onSelectSku={(nextSku) => setSelectedSku(nextSku)}
         onAddToBasket={addToBasket}
         basketSkus={basketSkus}
+        staticProducts={staticProducts}
       />
 
       <VisualPartLookupModal
